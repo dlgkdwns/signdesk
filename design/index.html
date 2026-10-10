@@ -298,6 +298,18 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none!importa
 .afeat p{margin-top:3px}
 .inq{padding:14px;border-radius:18px;background:var(--surface);margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.05)}
 textarea.inp{display:block;width:100%;font:inherit;font-size:16px}
+
+.hnotice{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--surface);text-align:left;min-height:64px;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+.hnotice.empty{background:transparent;border:1.5px dashed var(--divider);box-shadow:none;color:var(--ts)}
+.hn-i{font-size:22px;width:38px;height:38px;border-radius:12px;background:var(--chip);display:flex;align-items:center;justify-content:center;flex:none}
+.hn-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.hn-t b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hn-t .bs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-grid{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border-radius:18px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+.pm-cell{display:flex;align-items:center;gap:12px;padding:18px 14px;text-align:left;font-size:15px;font-weight:600;color:var(--tp);border-right:1px solid var(--divider);border-bottom:1px solid var(--divider);min-height:68px}
+.pm-cell:nth-child(2n){border-right:0}
+.pm-cell:active{background:var(--chip)}
+.pm-c{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--divider);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:19px;font-style:normal;line-height:1}
 </style>
 </head>
 <body>
@@ -804,9 +816,8 @@ const ALIAS={hwajangsil:'toilet bathroom wc lavatory loo',yakguk:'drugstore chem
 const homeList=chip=>chip==='all'?POPULAR.map(i=>CARD[i]).filter(Boolean):CARDS.filter(c=>c.deck===chip);
 const homeCard=c=>`<div class="hcard"><button class="him" data-act="peek" data-id="${c.id}" aria-label="${c.en}">${sign(c)}</button><button class="hheart" data-act="heart" data-id="${c.id}" aria-label="Like ${c.en}">${heartSvg(!!S.bm[c.id])}</button><div class="hb"><div class="hh">${c.h}</div><div class="bs ts">${c.en}</div></div></div>`;
 function homePop(){
-  const t=document.getElementById('home-pop-title'),g=document.getElementById('home-pop');if(!g)return;
+  const g=document.getElementById('home-pop');if(!g)return;
   const l=homeList(HOME.chip);
-  t.textContent=HOME.chip==='all'?"Let's Learn Sign Words":DECK[HOME.chip].name;
   g.innerHTML=l.slice(0,8).map(homeCard).join('');
 }
 R.home=()=>{
@@ -818,7 +829,7 @@ R.home=()=>{
   <label class="hsearch">${`<svg class="ic" viewBox="0 0 24 24"><path d="${SEARCH_P}"/></svg>`}<input id="hq" type="search" placeholder="Search signs, e.g. toilet or 카페" autocomplete="off" aria-label="Search signs"></label>
   <div id="home-res" style="display:none;margin-top:8px"></div>
   <div id="home-main">
-  <div class="hchips" id="hchips">${chips.map(c=>`<button class="hchip ${HOME.chip===c[0]?'on':''}" data-act="hchip" data-id="${c[0]}">${c[1]}</button>`).join('')}</div>
+  <div id="home-notice">${noticeHTML()}</div>
   <div class="hcar" id="hcar">
   <button class="hbanner" data-act="today" ${q.length?'':'disabled'}>
     <div class="hbt"><span class="hbtag">${first?'Welcome':'Today'}</span>
@@ -833,7 +844,8 @@ R.home=()=>{
   <div class="hsec"><h2>Korean Learning Hub</h2><button class="hmore" data-act="go" data-to="decks" aria-label="All decks">${ic('next')}</button></div>
   <div class="hbrands">${DECKS.slice(0,8).map(d=>`<button class="hbrand" data-act="deck" data-id="${d.id}"><i style="background:${DECK_COLOR[d.id]}">${d.icon}</i><span>${DECK_SHORT[d.id]}</span></button>`).join('')}</div>
   <div class="hsec"><h2 id="home-pop-title">Let's Learn Sign Words</h2><button class="hmore" data-act="go" data-to="popular" aria-label="More signs">${ic('next')}</button></div>
-  <div class="hpop" id="home-pop"></div>
+  <div class="hchips" id="hchips" style="margin-top:0">${chips.map(c=>`<button class="hchip ${HOME.chip===c[0]?'on':''}" data-act="hchip" data-id="${c[0]}">${c[1]}</button>`).join('')}</div>
+  <div class="hpop" id="home-pop" style="margin-top:14px"></div>
   </div></div>${tab('home')}`};
 R.home.cls='home';
 const HC={t:null,last:0};
@@ -1175,6 +1187,51 @@ AFTER.inqwrite=()=>{
 };
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+/* ============ ANNOUNCEMENTS ============
+   Post a notice by adding an entry to NOTICES below, or to design/notices.json (same fields).
+   Format: {"title":"...","body":"...","date":"2026-10-10"}. Newest first. Both are shown in the area under the search bar. */
+let NOTICES=[];
+async function loadNotices(){
+  try{const r=await fetch('notices.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(Array.isArray(j))NOTICES=j.concat(NOTICES)}}catch(e){}
+  const box=document.getElementById('home-notice');if(box)box.innerHTML=noticeHTML();
+}
+const noticeSorted=()=>NOTICES.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+function noticeHTML(){
+  const l=noticeSorted();
+  if(!l.length)return `<div class="hnotice empty"><span class="hn-i">📢</span><div class="hn-t"><b>Announcements</b><span class="bs ts">Announcements will appear here.</span></div></div>`;
+  const n=l[0];
+  return `<button class="hnotice" data-act="notices"><span class="hn-i">📢</span><div class="hn-t"><b>${esc(n.title)}</b><span class="bs ts">${esc(n.body||'').slice(0,80)}</span></div>${l.length>1?`<span class="pill">${l.length}</span>`:''}${ic('next')}</button>`;
+}
+function noticesOpen(){
+  const root=document.querySelector('.screen'),w=document.createElement('div');
+  w.innerHTML=`<div class="scrim" data-act="closeov"></div><div class="sheet" style="max-height:78%;overflow:auto"><h2 class="tl" style="font-size:22px;margin-bottom:8px">Announcements</h2>${noticeSorted().map(n=>`<div class="inq" style="box-shadow:none;background:var(--chip)"><b class="tm" style="font-size:16px">${esc(n.title)}</b><div class="cap ts" style="margin:2px 0 6px">${esc(n.date||'')}</div><p class="bs" style="white-space:pre-wrap;word-break:break-word">${esc(n.body||'')}</p></div>`).join('')}</div>`;
+  root.append(...w.children);
+}
+
+/* ============ EVENTS ============
+   Add an event to EVENTS below, or to design/events.json (same fields).
+   Format: {"title":"...","body":"...","start":"2026-10-10","end":"2026-10-31"}. The status (ongoing / upcoming / ended) is worked out from today's date. */
+let EVENTS=[];
+async function loadEvents(){
+  try{const r=await fetch('events.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(Array.isArray(j))EVENTS=j.concat(EVENTS)}}catch(e){}
+}
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function eventStatus(e){const t=todayStr();if(e.start&&t<e.start)return 'Upcoming';if(e.end&&t>e.end)return 'Ended';return 'Ongoing'}
+const EV_ORDER={Ongoing:0,Upcoming:1,Ended:2};
+R.notices=()=>{
+  const l=noticeSorted();
+  return `<div class="hdr"><button class="iconbtn" data-act="back">${ic('back')}</button><span class="t">Announcements</span></div>
+  <div class="scroll" style="padding-top:0">${l.length?l.map(n=>`<div class="inq"><b class="tm" style="font-size:16px">${esc(n.title)}</b><div class="cap ts" style="margin:2px 0 8px">${esc(n.date||'')}</div><p class="bs" style="white-space:pre-wrap;word-break:break-word">${esc(n.body||'')}</p></div>`).join(''):
+  `<div style="text-align:center;padding:90px 20px"><div style="font-size:56px">📢</div><h2 class="tm" style="margin:10px 0 4px">No announcements yet</h2><p class="bs ts">Announcements will appear here.</p></div>`}</div>`;
+};
+R.events=()=>{
+  const l=EVENTS.map(e=>({e,st:eventStatus(e)})).sort((a,b)=>EV_ORDER[a.st]-EV_ORDER[b.st]||String(a.e.start||'').localeCompare(String(b.e.start||'')));
+  const col={Ongoing:'var(--known)',Upcoming:'var(--primary)',Ended:'var(--ts)'};
+  return `<div class="hdr"><button class="iconbtn" data-act="back">${ic('back')}</button><span class="t">Events</span></div>
+  <div class="scroll" style="padding-top:0">${l.length?l.map(({e,st})=>`<div class="inq" style="${st==='Ended'?'opacity:.6':''}"><div class="row between"><b class="tm" style="font-size:16px">${esc(e.title)}</b><span class="pill" style="background:${col[st]}">${st}</span></div><div class="cap ts" style="margin:4px 0 8px">${esc(e.start||'')}${e.end?' ~ '+esc(e.end):''}</div><p class="bs" style="white-space:pre-wrap;word-break:break-word">${esc(e.body||'')}</p></div>`).join(''):
+  `<div style="text-align:center;padding:90px 20px"><div style="font-size:56px">🎁</div><h2 class="tm" style="margin:10px 0 4px">No events right now</h2><p class="bs ts">Events will appear here.</p></div>`}</div>`;
+};
+
 /* ============ STUDY ============ */
 let ses=null;
 R.study=()=>{
@@ -1408,7 +1465,8 @@ const A={
  qnew:()=>go('quizsel',{noHist:true},true),
  lang:()=>langOpen(true),
  heart:d=>{const id=d.id;if(S.bm[id]){delete S.bm[id];toast('Removed from likes')}else{S.bm[id]=Date.now();toast('Added to likes')}save();document.querySelectorAll('.hheart[data-id="'+id+'"]').forEach(b=>b.innerHTML=heartSvg(!!S.bm[id]))},
- hchip:()=>{/* category chips are display-only: they no longer change the sign cards below */},
+ hchip:d=>{HOME.chip=d.id;document.querySelectorAll('#hchips .hchip').forEach(b=>b.classList.toggle('on',b.dataset.id===d.id));homePop()},
+ notices:()=>noticesOpen(),
  'hl-save':()=>{const c=CARD[HL.id],sc=sceneOf(c);BOXES[HL.id]=(c.boxes||sc.boxes).map(b=>[b[0]/sc.w,b[1]/sc.h,b[2]/sc.w,b[3]/sc.h]);try{localStorage.setItem('gantan-boxes',JSON.stringify(BOXES))}catch(e){}toast('Box saved');hlJson()},
  'hl-reset':()=>{const c=CARD[HL.id];delete BOXES[HL.id];try{localStorage.setItem('gantan-boxes',JSON.stringify(BOXES))}catch(e){}if(c.real){const im=IMGS[c.img];applyReal(c,im)}else if(c.orig){c.boxes=c.orig.boxes}hlRender();toast('Reset')},
  'hl-prev':()=>{const l=hlCards(),i=l.findIndex(c=>c.id===HL.id);HL.id=l[(i-1+l.length)%l.length].id;document.getElementById('hl-card').value=HL.id;hlRender()},
@@ -1441,7 +1499,7 @@ const TR={ko:{
  'Entrances, exits, restrooms and door stickers you meet every day.':'매일 마주치는 입구, 출구, 화장실, 문 스티커.','No smoking, no entry, caution. Signs that keep you out of trouble.':'금연, 출입금지, 주의. 곤란을 피하게 해 주는 표지판.','Is the shop open? Is it on sale? Takeout or delivery?':'가게가 열렸나요? 할인 중인가요? 포장인가요, 배달인가요?',"Signs and menu boards at Korea's countless cafés.":'한국의 수많은 카페 간판과 메뉴판.','Types of eateries, from snack bars to BBQ and street tents.':'분식집부터 고깃집, 포장마차까지 음식점의 종류.','Cinema, karaoke, saunas, museums and parks.':'영화관, 노래방, 찜질방, 박물관, 공원.','Marts, markets, department stores and specialty shops.':'마트, 시장, 백화점, 전문점.','Pharmacy, hospital, bank, post office and more.':'약국, 병원, 은행, 우체국 등.','Hotels, guesthouses, hanok and pensions.':'호텔, 게스트하우스, 한옥, 펜션.','Subway, bus, train, taxi and airport signs.':'지하철, 버스, 기차, 택시, 공항 표지판.','Information desks, lockers, nursing rooms and Wi-Fi.':'안내 데스크, 보관함, 수유실, 와이파이.',
  'I read a little Hangul':'한글을 조금 읽어요','I read most Hangul':'한글을 대부분 읽어요','What do you want to read first?':'먼저 무엇을 읽고 싶나요?','Pick up to 3 topics.':'주제를 최대 3개 고르세요.','Start learning':'학습 시작',
  'All':'전체','Doors':'문','Rules':'규칙','Deals':'할인','Cafés':'카페','Food':'음식','Fun':'놀이','Health':'건강','Stay':'숙박','Transit':'교통','Info':'안내','Welcome':'환영해요','Today':'오늘',
- 'Search signs, e.g. toilet or 카페':'표지판 검색 (예: 화장실, toilet)','Pick categories':'카테고리를 고르세요',"Each sign's name is hidden. Type what it says.":'간판 이름이 가려져 있어요. 보이는 글자를 입력해 보세요.','All categories':'전체 카테고리','Clear':'선택 해제','Questions':'문제 수','Start quiz':'퀴즈 시작','Type the name on the sign':'간판의 이름을 입력하세요','Pass':'넘기기','Hint unlocked':'힌트가 열렸어요','Quiz results':'퀴즈 결과','Passed':'넘김','No answer':'답 없음','Retry the wrong ones':'틀린 문제 다시 풀기','New quiz':'새 퀴즈','Perfect score!':'만점이에요!','Great job!':'잘했어요!','Keep practicing!':'조금 더 연습해요!','No answers yet':'아직 답이 없어요','End this quiz?':'퀴즈를 끝낼까요?','Answers so far are shown in the results.':'지금까지의 답은 결과에서 볼 수 있어요.','End quiz':'퀴즈 종료','Pick at least one category':'카테고리를 하나 이상 고르세요','Answer':'답','Close':'닫기','Submit':'제출','Ranking':'랭킹','Show more':'더보기','Show less':'접기','Clicked':'클릭','Correct':'정답','Missed':'오답','Most clicked signs':'가장 많이 클릭한 간판','Most correct signs':'가장 많이 맞힌 간판','Most missed signs':'가장 많이 틀린 간판','What learners from around the world click, solve and miss most.':'전 세계 학습자들이 가장 많이 누르고, 맞히고, 틀리는 간판이에요.','Sample community data for this prototype, plus your own activity.':'프로토타입용 샘플 커뮤니티 데이터에 내 활동이 더해져 있어요.','Can you read the sign?':'간판을 읽을 수 있나요?','Names are hidden. Hints after 20 seconds.':'이름이 가려져 있어요. 20초 뒤에 힌트가 나와요.','New':'새로운','Weather signs are here':'날씨 간판이 새로 나왔어요','Rain, snow, fine dust and more.':'비, 눈, 미세먼지 등.','Menu':'메뉴','App':'어플','Full ranking':'랭킹 전체확인','Likes':'좋아요','Inquiries':'문의사항','Write':'글쓰기','Title':'제목','Message':'내용','Received':'접수됨','Delete':'삭제','Like':'좋아요','LIKE':'좋아요','UNLIKE':'좋아요 취소','↑ Like':'↑ 좋아요','Open menu':'메뉴 열기','Swipe up to like it':'위로 밀면 좋아요에 저장돼요','Added to likes':'좋아요에 추가했어요','Removed from likes':'좋아요에서 뺐어요','No likes yet':'좋아요한 카드가 없어요','Tap the heart on a card, or swipe up on it, to like it.':'카드의 하트를 누르거나 위로 밀면 좋아요에 저장돼요.','No inquiries yet':'문의사항이 없어요','Tap Write to send us a question or idea.':'글쓰기를 눌러 궁금한 점이나 의견을 남겨 주세요.','What is your question about?':'어떤 내용인가요?','Write your question or idea here':'궁금한 점이나 의견을 적어 주세요','Inquiry submitted':'문의사항을 등록했어요','Enter a title and a message':'제목과 내용을 입력해 주세요','Learn the Korean words you see on real signs.':'거리에서 마주치는 간판의 한국어 단어를 배워요.','Swipe cards':'카드 스와이프','Categories':'카테고리','Search words, pick a category and browse sign cards. Tap a card to see its meaning and hear it.':'단어를 검색하고 카테고리를 골라 간판 카드를 둘러봐요. 카드를 누르면 뜻을 보고 발음을 들을 수 있어요.','Swipe right if you know a sign, left if you do not, and up to like it. Tap a card to flip it and read the meaning.':'알면 오른쪽, 모르면 왼쪽, 마음에 들면 위로 밀어요. 카드를 누르면 뒤집혀서 뜻이 나와요.',"The sign's name is hidden. Type what you read. After 20 seconds you get the initial consonants as a hint, and answers are revealed at the end.":'간판 이름이 가려져 있어요. 읽은 글자를 입력하세요. 20초가 지나면 초성 힌트가 나오고, 정답은 마지막에 공개돼요.','See which signs learners click, solve and miss the most.':'학습자들이 가장 많이 누르고, 맞히고, 틀리는 간판을 볼 수 있어요.','Cards you hearted are saved here so you can study them again.':'하트를 누른 카드가 모여 있어요. 다시 보며 공부할 수 있어요.','Notices, warnings, weather, cafés, restaurants, entertainment, shopping, services, stays, transport and facilities: over 100 real sign words.':'안내문, 경고문, 날씨, 카페, 음식, 놀이, 쇼핑, 건강·서비스, 숙박, 교통, 안내시설까지 100개가 넘는 실제 간판 단어가 있어요.','Switch between English and 한국어 with the globe button.':'지구본 버튼으로 English와 한국어를 바꿀 수 있어요.','Write to us with questions or ideas.':'궁금한 점이나 의견을 보내 주세요.','Full ranking':'랭킹 전체확인','Korean Learning Hub':'한국어 배움터','Notices':'안내문','Warnings':'경고문','Weather':'날씨','Notices & Directions':'안내문과 방향','Warning Signs':'경고문','Weather & Alerts':'날씨·기상 특보','Forecast boards and weather warnings on streets and in stations.':'거리와 역에서 보는 일기예보와 기상 특보.',"Let's Learn Sign Words":'간판 단어를 알아보자','Study':'학습','No signs found.':'표지판을 찾지 못했어요.',
+ 'Search signs, e.g. toilet or 카페':'표지판 검색 (예: 화장실, toilet)','Pick categories':'카테고리를 고르세요',"Each sign's name is hidden. Type what it says.":'간판 이름이 가려져 있어요. 보이는 글자를 입력해 보세요.','All categories':'전체 카테고리','Clear':'선택 해제','Questions':'문제 수','Start quiz':'퀴즈 시작','Type the name on the sign':'간판의 이름을 입력하세요','Pass':'넘기기','Hint unlocked':'힌트가 열렸어요','Quiz results':'퀴즈 결과','Passed':'넘김','No answer':'답 없음','Retry the wrong ones':'틀린 문제 다시 풀기','New quiz':'새 퀴즈','Perfect score!':'만점이에요!','Great job!':'잘했어요!','Keep practicing!':'조금 더 연습해요!','No answers yet':'아직 답이 없어요','End this quiz?':'퀴즈를 끝낼까요?','Answers so far are shown in the results.':'지금까지의 답은 결과에서 볼 수 있어요.','End quiz':'퀴즈 종료','Pick at least one category':'카테고리를 하나 이상 고르세요','Answer':'답','Close':'닫기','Submit':'제출','Ranking':'랭킹','Show more':'더보기','Show less':'접기','Clicked':'클릭','Correct':'정답','Missed':'오답','Most clicked signs':'가장 많이 클릭한 간판','Most correct signs':'가장 많이 맞힌 간판','Most missed signs':'가장 많이 틀린 간판','What learners from around the world click, solve and miss most.':'전 세계 학습자들이 가장 많이 누르고, 맞히고, 틀리는 간판이에요.','Sample community data for this prototype, plus your own activity.':'프로토타입용 샘플 커뮤니티 데이터에 내 활동이 더해져 있어요.','Can you read the sign?':'간판을 읽을 수 있나요?','Names are hidden. Hints after 20 seconds.':'이름이 가려져 있어요. 20초 뒤에 힌트가 나와요.','New':'새로운','Weather signs are here':'날씨 간판이 새로 나왔어요','Rain, snow, fine dust and more.':'비, 눈, 미세먼지 등.','Menu':'메뉴','App':'어플','Full ranking':'랭킹 전체확인','Likes':'좋아요','Inquiries':'문의사항','Write':'글쓰기','Title':'제목','Message':'내용','Received':'접수됨','Delete':'삭제','Like':'좋아요','LIKE':'좋아요','UNLIKE':'좋아요 취소','↑ Like':'↑ 좋아요','Open menu':'메뉴 열기','Swipe up to like it':'위로 밀면 좋아요에 저장돼요','Added to likes':'좋아요에 추가했어요','Removed from likes':'좋아요에서 뺐어요','No likes yet':'좋아요한 카드가 없어요','Tap the heart on a card, or swipe up on it, to like it.':'카드의 하트를 누르거나 위로 밀면 좋아요에 저장돼요.','No inquiries yet':'문의사항이 없어요','Tap Write to send us a question or idea.':'글쓰기를 눌러 궁금한 점이나 의견을 남겨 주세요.','What is your question about?':'어떤 내용인가요?','Write your question or idea here':'궁금한 점이나 의견을 적어 주세요','Inquiry submitted':'문의사항을 등록했어요','Enter a title and a message':'제목과 내용을 입력해 주세요','Learn the Korean words you see on real signs.':'거리에서 마주치는 간판의 한국어 단어를 배워요.','Swipe cards':'카드 스와이프','Categories':'카테고리','Search words, pick a category and browse sign cards. Tap a card to see its meaning and hear it.':'단어를 검색하고 카테고리를 골라 간판 카드를 둘러봐요. 카드를 누르면 뜻을 보고 발음을 들을 수 있어요.','Swipe right if you know a sign, left if you do not, and up to like it. Tap a card to flip it and read the meaning.':'알면 오른쪽, 모르면 왼쪽, 마음에 들면 위로 밀어요. 카드를 누르면 뒤집혀서 뜻이 나와요.',"The sign's name is hidden. Type what you read. After 20 seconds you get the initial consonants as a hint, and answers are revealed at the end.":'간판 이름이 가려져 있어요. 읽은 글자를 입력하세요. 20초가 지나면 초성 힌트가 나오고, 정답은 마지막에 공개돼요.','See which signs learners click, solve and miss the most.':'학습자들이 가장 많이 누르고, 맞히고, 틀리는 간판을 볼 수 있어요.','Cards you hearted are saved here so you can study them again.':'하트를 누른 카드가 모여 있어요. 다시 보며 공부할 수 있어요.','Notices, warnings, weather, cafés, restaurants, entertainment, shopping, services, stays, transport and facilities: over 100 real sign words.':'안내문, 경고문, 날씨, 카페, 음식, 놀이, 쇼핑, 건강·서비스, 숙박, 교통, 안내시설까지 100개가 넘는 실제 간판 단어가 있어요.','Switch between English and 한국어 with the globe button.':'지구본 버튼으로 English와 한국어를 바꿀 수 있어요.','Write to us with questions or ideas.':'궁금한 점이나 의견을 보내 주세요.','Full ranking':'랭킹 전체확인','Announcements':'공지사항','Announcements will appear here.':'공지사항이 올라오면 여기에 보여요.','Events':'이벤트','No events right now':'진행 중인 이벤트가 없어요','Events will appear here.':'이벤트가 열리면 여기에 보여요.','Ongoing':'진행 중','Upcoming':'예정','Ended':'종료','No announcements yet':'공지사항이 없어요','Korean Learning Hub':'한국어 배움터','Notices':'안내문','Warnings':'경고문','Weather':'날씨','Notices & Directions':'안내문과 방향','Warning Signs':'경고문','Weather & Alerts':'날씨·기상 특보','Forecast boards and weather warnings on streets and in stations.':'거리와 역에서 보는 일기예보와 기상 특보.',"Let's Learn Sign Words":'간판 단어를 알아보자','Study':'학습','No signs found.':'표지판을 찾지 못했어요.',
  'All done for today!':'오늘 할 일을 모두 끝냈어요!','Signs':'표지판','Study this deck':'이 덱 학습하기','Review this deck':'이 덱 복습하기',
  'Signs learned':'익힌 표지판','Learning':'학습 중','Day streak':'연속 학습일','Best streak':'최고 기록','Last 7 days':'최근 7일','Start learning to see your progress.':'학습을 시작하면 기록이 보여요.','Decks':'덱','Study all':'전체 학습',
  'Nothing saved yet':'저장한 카드가 없어요','Swipe up on a card to save it for later.':'카드를 위로 밀면 나중에 보기에 저장돼요.',
@@ -1575,16 +1633,18 @@ const JUMPS=[['Flow',null],['S-01 Splash',()=>go('splash')],['S-02 Onboarding 1'
 /* ☰ MENU — to add an item, add one line here: [icon, label, action]. The sheet leaves room for more and scrolls when the list gets long.
    (For a Korean label also add the English text to TR.ko.) */
 const MENU=[
+ ['📢','Announcements',()=>go('notices')],
  ['📱','App',()=>go('about')],
  ['❓','Quiz',()=>go('quizsel')],
  ['🏆','Full ranking',()=>go('rank',{full:true})],
  ['❤️','Likes',()=>go('bookmarks')],
+ ['🎁','Events',()=>go('events')],
  ['💬','Inquiries',()=>go('inquiry')]
 ];
 function buildMenu(){
   const m=$('#menu');
   m.innerHTML=`<div class="pm-scrim" id="pm-scrim"></div><div class="pm-sheet" role="dialog" aria-label="Menu"><div class="pm-h"><b>Menu</b><button class="pm-x" id="pm-x" aria-label="Close menu">✕</button></div><div class="pm-body" style="padding-top:8px">`+
-   MENU.map((x,i)=>`<button class="pm-i" data-j="${i}"><span>${x[0]}&nbsp;&nbsp;${x[1]}</span></button>`).join('')+`</div></div>`;
+   `<div class="pm-grid">`+MENU.map((x,i)=>`<button class="pm-cell" data-j="${i}"><i class="pm-c">${x[0]}</i><span>${x[1]}</span></button>`).join('')+`</div></div></div>`;
 }
 function menuOpen(o){if(o&&typeof langOpen==='function')$('#langmenu').classList.remove('open');const m=$('#menu');m.classList.toggle('open',o);m.setAttribute('aria-hidden',o?'false':'true');$('#menubtn').setAttribute('aria-expanded',o?'true':'false')}
 buildMenu();
@@ -1602,6 +1662,8 @@ function fit(){
 }
 addEventListener('resize',fit);fit();
 go('splash',{anim:false});
+loadNotices();
+loadEvents();
 loadReal().then(n=>{if(n)console.log('real images loaded:',n)});
 </script>
 </body>
