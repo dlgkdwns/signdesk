@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 600" width="720" height="1200">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa6ee"/><stop offset=".7" stop-color="#bfe0fb"/><stop offset="1" stop-color="#eaf5ff"/></linearGradient>
+  <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9eef3"/><stop offset=".5" stop-color="#f7fafc"/><stop offset="1" stop-color="#d9e1e8"/></linearGradient>
+  <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7bef"/><stop offset=".55" stop-color="#1c56c4"/><stop offset="1" stop-color="#143f98"/></linearGradient>
+  <linearGradient id="glassC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fc6f2"/><stop offset=".45" stop-color="#3a7bc0"/><stop offset="1" stop-color="#1d4b86"/></linearGradient>
+  <linearGradient id="glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="lobby" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff1ff"/><stop offset="1" stop-color="#8fb4d4"/></linearGradient>
+  <linearGradient id="pave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9bec4"/><stop offset="1" stop-color="#7d838b"/></linearGradient>
+  <linearGradient id="cross" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4be28a"/><stop offset="1" stop-color="#0e9a4c"/></linearGradient>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".8"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient>
+  <filter id="b1"><feGaussianBlur stdDeviation="1.4"/></filter><filter id="b3"><feGaussianBlur stdDeviation="3"/></filter><filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="ds" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#0a2a55" flood-opacity=".45"/></filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="31"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+<rect width="360" height="600" fill="url(#sky)"/>
+<!-- clouds -->
+<g fill="#fff" opacity=".85" filter="url(#b3)"><ellipse cx="70" cy="40" rx="60" ry="14"/><ellipse cx="110" cy="30" rx="40" ry="14"/><ellipse cx="290" cy="64" rx="56" ry="12"/></g>
+<!-- main building -->
+<rect x="0" y="70" width="360" height="410" fill="url(#wall)"/>
+<g opacity=".5"><rect x="0" y="70" width="360" height="5" fill="#fff"/><rect x="0" y="230" width="360" height="3" fill="#b8c6d3"/></g>
+<!-- glass curtain wall -->
+<g>
+<rect x="18" y="246" width="324" height="140" fill="url(#glassC)"/>
+<path d="M18 246 L140 246 L18 360Z" fill="url(#glare)" opacity=".7"/><path d="M190 246 L260 246 L120 386 L60 386Z" fill="#fff" opacity=".12"/>
+<g stroke="#e9eef3" stroke-width="3"><path d="M72 246V386M126 246V386M180 246V386M234 246V386M288 246V386M18 292H342M18 340H342"/></g>
+<g opacity=".35" fill="#fff"><ellipse cx="60" cy="278" rx="26" ry="6"/><ellipse cx="210" cy="320" rx="40" ry="7"/></g>
+<rect x="18" y="246" width="324" height="140" fill="none" stroke="#c4d0db" stroke-width="3"/>
+</g>
+<!-- sign band -->
+<g filter="url(#ds)"><rect x="18" y="92" width="324" height="124" rx="6" fill="url(#band)"/></g>
+<rect x="18" y="92" width="324" height="40" rx="6" fill="#fff" opacity=".12"/>
+<rect x="26" y="100" width="308" height="108" rx="3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.4"/>
+<text x="180" y="186" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-weight="900" font-size="88" text-anchor="middle" fill="#071a4a" opacity=".45" transform="translate(2,3)" letter-spacing="3">병원</text>
+<text x="180" y="186" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-weight="900" font-size="88" text-anchor="middle" fill="#fff" letter-spacing="3">병원</text>
+<!-- green cross on band -->
+<g filter="url(#ds)"><path d="M300 40 h32 v-0 h0Z" fill="none"/></g>
+<g transform="translate(284,34)"><path d="M16 0 H40 V16 H56 V40 H40 V56 H16 V40 H0 V16 H16Z" fill="url(#cross)" stroke="#fff" stroke-width="3"/></g>
+<!-- entrance -->
+<rect x="0" y="386" width="360" height="94" fill="#e6ecf1"/>
+<g filter="url(#ds)"><path d="M70 372 H290 L300 390 H60Z" fill="#cfd8e0"/></g>
+<rect x="84" y="390" width="192" height="90" fill="#6d94b8"/>
+<rect x="88" y="394" width="184" height="86" fill="url(#lobby)"/>
+<path d="M180 394V480" stroke="#7da0c0" stroke-width="3"/>
+<g filter="url(#b1)" opacity=".7"><circle cx="150" cy="430" r="8" fill="#3b5a78"/><path d="M136 480 q1-34 14-36 q13 2 14 36Z" fill="#3b5a78"/></g>
+<path d="M88 394 L170 394 L88 470Z" fill="#fff" opacity=".4"/>
+<rect x="84" y="390" width="192" height="90" fill="none" stroke="#9fb4c6" stroke-width="4"/>
+<!-- red cross emergency + ambulance stripe -->
+<g><rect x="0" y="446" width="76" height="34" fill="#fff"/><rect x="0" y="458" width="76" height="8" fill="#d33"/><rect x="284" y="446" width="76" height="34" fill="#fff"/><rect x="284" y="458" width="76" height="8" fill="#d33"/></g>
+<!-- trees -->
+<g><ellipse cx="30" cy="410" rx="34" ry="34" fill="#2f8a47"/><ellipse cx="14" cy="424" rx="22" ry="24" fill="#3aa356"/><ellipse cx="332" cy="414" rx="30" ry="32" fill="#2f8a47"/><ellipse cx="348" cy="428" rx="20" ry="22" fill="#3aa356"/></g>
+<!-- pavement -->
+<rect y="480" width="360" height="120" fill="url(#pave)"/><rect y="480" width="360" height="5" fill="#d8dde2"/>
+<path d="M0 520 H360 M0 556 H360 M70 480 L30 600 M180 480 L170 600 M290 480 L330 600" stroke="#000" stroke-opacity=".12"/>
+<ellipse cx="180" cy="520" rx="110" ry="14" fill="#fff" opacity=".18" filter="url(#b3)"/>
+<rect width="360" height="600" fill="url(#vig)"/>
+<rect width="360" height="600" filter="url(#grain)" opacity=".12" style="mix-blend-mode:overlay"/>
+</svg>

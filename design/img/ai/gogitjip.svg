@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 600" width="720" height="1200">
+<defs>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2f1f"/><stop offset="1" stop-color="#2a1810"/></linearGradient>
+  <pattern id="planks" width="30" height="600" patternUnits="userSpaceOnUse"><rect width="30" height="600" fill="none"/><path d="M0 0V600" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/><path d="M14 0V600" stroke="#fff" stroke-opacity=".04"/></pattern>
+  <linearGradient id="lacquer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1b1b"/><stop offset=".5" stop-color="#150d0d"/><stop offset="1" stop-color="#0a0606"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c0"/><stop offset=".5" stop-color="#f0c968"/><stop offset="1" stop-color="#a87822"/></linearGradient>
+  <radialGradient id="lan" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".6" stop-color="#d4261c"/><stop offset="1" stop-color="#7d0f0b"/></radialGradient>
+  <radialGradient id="lanhalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff7043" stop-opacity=".85"/><stop offset="1" stop-color="#ff5722" stop-opacity="0"/></radialGradient>
+  <radialGradient id="room" cx=".5" cy=".7" r=".8"><stop offset="0" stop-color="#ffcf8a"/><stop offset=".5" stop-color="#e2762f"/><stop offset="1" stop-color="#4a1708"/></radialGradient>
+  <linearGradient id="noren" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3201a"/><stop offset="1" stop-color="#6f100c"/></linearGradient>
+  <linearGradient id="street" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3430"/><stop offset="1" stop-color="#110e0c"/></linearGradient>
+  <linearGradient id="refl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a3c" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a3c" stop-opacity="0"/></linearGradient>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+  <filter id="b1"><feGaussianBlur stdDeviation="1.4"/></filter>
+  <filter id="b3"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="ds" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity=".6"/></filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="11"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+<rect width="360" height="600" fill="url(#wood)"/>
+<rect width="360" height="470" fill="url(#planks)"/>
+<rect width="360" height="60" fill="#0b0605" opacity=".5"/>
+<!-- roof tile edge -->
+<path d="M0 0 H360 V34 Q180 52 0 34Z" fill="#1d2426"/><path d="M0 34 Q180 52 360 34 V42 Q180 60 0 42Z" fill="#0c1011"/>
+<!-- sign -->
+<g filter="url(#ds)"><rect x="30" y="86" width="300" height="102" rx="6" fill="url(#lacquer)"/></g>
+<rect x="30" y="86" width="300" height="102" rx="6" fill="none" stroke="#e0b252" stroke-width="2"/>
+<rect x="38" y="94" width="284" height="86" rx="3" fill="none" stroke="#e0b252" stroke-opacity=".35"/>
+<rect x="30" y="86" width="300" height="26" rx="6" fill="#fff" opacity=".05"/>
+<text x="180" y="162" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-weight="900" font-size="70" text-anchor="middle" fill="#000" opacity=".6" transform="translate(2,3)">고깃집</text>
+<text x="180" y="162" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-weight="900" font-size="70" text-anchor="middle" fill="url(#gold)" stroke="#7a5518" stroke-width=".8" letter-spacing="2">고깃집</text>
+<!-- lanterns -->
+<g>
+  <g id="lantern"><path d="M0 0V26" stroke="#222" stroke-width="2" transform="translate(52,56)"/>
+  <circle cx="52" cy="112" r="46" fill="url(#lanhalo)" opacity=".8"/></g>
+  <circle cx="308" cy="112" r="46" fill="url(#lanhalo)" opacity=".8"/>
+  <path d="M52 56V80M308 56V80" stroke="#222" stroke-width="2"/>
+  <rect x="42" y="78" width="20" height="7" rx="2" fill="#c9a032"/><rect x="298" y="78" width="20" height="7" rx="2" fill="#c9a032"/>
+  <ellipse cx="52" cy="112" rx="26" ry="32" fill="url(#lan)"/><ellipse cx="308" cy="112" rx="26" ry="32" fill="url(#lan)"/>
+  <path d="M30 100 q22 10 44 0 M27 114 q25 10 50 0 M30 128 q22 10 44 0 M286 100 q22 10 44 0 M283 114 q25 10 50 0 M286 128 q22 10 44 0" stroke="#7d0f0b" stroke-width="2" fill="none" opacity=".8"/>
+  <rect x="42" y="141" width="20" height="7" rx="2" fill="#c9a032"/><rect x="298" y="141" width="20" height="7" rx="2" fill="#c9a032"/>
+  <path d="M52 148 v20 M48 168 h8 M308 148 v20 M304 168 h8" stroke="#c9a032" stroke-width="2"/>
+  <ellipse cx="46" cy="104" rx="6" ry="12" fill="#fff" opacity=".18"/><ellipse cx="302" cy="104" rx="6" ry="12" fill="#fff" opacity=".18"/>
+</g>
+<!-- window with interior -->
+<rect x="22" y="206" width="316" height="262" rx="4" fill="#0d0706"/>
+<clipPath id="wc"><rect x="30" y="214" width="300" height="246"/></clipPath>
+<g clip-path="url(#wc)">
+  <rect x="30" y="214" width="300" height="246" fill="url(#room)"/>
+  <!-- ceiling exhaust hoods -->
+  <g><path d="M70 214 L84 250 H136 L150 214Z" fill="#2a2018"/><path d="M210 214 L224 250 H276 L290 214Z" fill="#2a2018"/>
+  <circle cx="110" cy="256" r="26" fill="#ffd9a0" opacity=".35" filter="url(#b3)"/><circle cx="250" cy="256" r="26" fill="#ffd9a0" opacity=".35" filter="url(#b3)"/></g>
+  <!-- tables with grills -->
+  <g>
+    <ellipse cx="110" cy="372" rx="62" ry="14" fill="#3a2316"/><rect x="48" y="372" width="124" height="14" fill="#2a190f"/>
+    <ellipse cx="110" cy="368" rx="22" ry="7" fill="#1a1210"/><ellipse cx="110" cy="366" rx="22" ry="7" fill="#d84a1a" opacity=".85"/>
+    <g fill="#8a1f1a"><ellipse cx="98" cy="364" rx="8" ry="3"/><ellipse cx="116" cy="363" rx="9" ry="3"/><ellipse cx="108" cy="368" rx="7" ry="2.5" fill="#c63a2a"/></g>
+    <ellipse cx="250" cy="372" rx="62" ry="14" fill="#3a2316"/><rect x="188" y="372" width="124" height="14" fill="#2a190f"/>
+    <ellipse cx="250" cy="368" rx="22" ry="7" fill="#1a1210"/><ellipse cx="250" cy="366" rx="22" ry="7" fill="#d84a1a" opacity=".85"/>
+  </g>
+  <!-- diners silhouettes -->
+  <g filter="url(#b1)" opacity=".9"><circle cx="70" cy="338" r="11" fill="#2a120a"/><path d="M50 392 q2-44 20-46 q18 2 20 46Z" fill="#2a120a"/><circle cx="150" cy="340" r="11" fill="#2a120a"/><path d="M130 392 q2-44 20-46 q18 2 20 46Z" fill="#2a120a"/>
+  <circle cx="230" cy="338" r="11" fill="#2a120a"/><path d="M210 392 q2-44 20-46 q18 2 20 46Z" fill="#2a120a"/><circle cx="296" cy="342" r="11" fill="#2a120a"/><path d="M276 392 q2-44 20-46 q18 2 20 46Z" fill="#2a120a"/></g>
+  <!-- smoke -->
+  <g filter="url(#b8)" opacity=".55"><ellipse cx="110" cy="290" rx="38" ry="22" fill="#ffe7c6"/><ellipse cx="250" cy="290" rx="38" ry="22" fill="#ffe7c6"/></g>
+  <rect x="30" y="214" width="300" height="246" fill="#fff" opacity=".04"/>
+  <path d="M30 214 L150 214 L30 380Z" fill="#fff" opacity=".1"/><path d="M200 214 L260 214 L120 460 L70 460Z" fill="#fff" opacity=".05"/>
+</g>
+<path d="M180 214V460" stroke="#0d0706" stroke-width="6"/><rect x="22" y="206" width="316" height="262" rx="4" fill="none" stroke="#0d0706" stroke-width="6"/>
+<!-- noren curtain over the top of window -->
+<g filter="url(#ds)"><path d="M26 204 H334 V250 H26Z" fill="url(#noren)"/></g>
+<g stroke="#4a0907" stroke-width="2"><path d="M80 204V250M134 204V250M188 204V250M242 204V250M296 204V250"/></g>
+<path d="M26 250 l0 -6 h308 l0 6" fill="#4a0907" opacity=".5"/>
+<g fill="#ffe6b3" opacity=".85" font-family="'Malgun Gothic',sans-serif" font-weight="800" font-size="20" text-anchor="middle"><circle cx="107" cy="228" r="9" fill="none" stroke="#ffe6b3" stroke-width="2"/><circle cx="215" cy="228" r="9" fill="none" stroke="#ffe6b3" stroke-width="2"/></g>
+<!-- street -->
+<rect y="468" width="360" height="132" fill="url(#street)"/><rect y="468" width="360" height="5" fill="#5a4a40"/>
+<path d="M0 520 H360 M0 556 H360" stroke="#000" stroke-opacity=".3"/>
+<rect x="22" y="473" width="316" height="110" fill="url(#refl)" filter="url(#b3)"/>
+<g filter="url(#b3)" opacity=".7"><ellipse cx="52" cy="500" rx="24" ry="8" fill="#ff6a3a"/><ellipse cx="308" cy="500" rx="24" ry="8" fill="#ff6a3a"/></g>
+<rect width="360" height="600" fill="url(#vig)"/>
+<rect width="360" height="600" filter="url(#grain)" opacity=".16" style="mix-blend-mode:overlay"/>
+</svg>

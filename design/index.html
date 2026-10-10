@@ -1,0 +1,1608 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>간판탐지 Interactive Design</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#FAF8F3;--surface:#FFFFFF;--tp:#1B1F2A;--ts:#5E6678;--primary:#2F6FED;--known:#2DB573;--unknown:#FF8A3D;
+  --bookmark:#F5B93A;--danger:#E5484D;--divider:#E8E4DA;--chip:#F0ECE2;--shadow:0 8px 24px rgba(0,0,0,.12);
+  --stage:#E9E5DB;--hbg:#ECECEE;--hfill:#DADADE;
+}
+:root[data-theme=dark]{
+  --bg:#12151C;--surface:#1C212B;--tp:#F2F4F8;--ts:#A3ACBD;--primary:#5C8FFF;--known:#4CCB8E;--unknown:#FFA467;
+  --bookmark:#FFCB5C;--danger:#FF6B70;--divider:#2A303C;--chip:#262C38;--shadow:0 0 0 1px #2A303C;--stage:#0A0C10;--hbg:#14161B;--hfill:#262A33;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;background:var(--stage);color:var(--tp);display:flex;align-items:center;justify-content:center;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+.shell{display:flex;gap:28px;align-items:center}
+.side{width:230px;max-height:92vh;overflow:auto;font-size:13px;color:var(--ts);display:none}
+.side h2{margin:0 0 4px;font-size:18px;color:var(--tp)}
+.side p{margin:0 0 12px;line-height:1.5}
+.side .grp{font-weight:700;margin:12px 0 4px;color:var(--tp);font-size:12px;letter-spacing:.04em}
+.side button{display:block;width:100%;text-align:left;padding:6px 10px;border-radius:8px;color:var(--tp)}
+.side button:hover{background:var(--chip)}
+.side kbd{background:var(--chip);border-radius:4px;padding:1px 6px;font-size:12px}
+@media(min-width:900px){.side{display:block}}
+.phone{position:relative;width:390px;height:844px;background:var(--bg);border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #0d0f14,0 30px 80px rgba(0,0,0,.35);transform-origin:center;--safe-top:44px;--safe-bot:20px}
+.statusbar{position:absolute;top:0;left:0;right:0;height:44px;display:flex;justify-content:space-between;align-items:center;padding:6px 28px 0;font-size:15px;font-weight:700;z-index:50;pointer-events:none}
+.statusbar.on-primary{color:#fff}
+@media(max-width:520px){
+  body{display:block}
+  .shell{display:block}
+  .phone{width:100vw;height:100dvh;border-radius:0;box-shadow:none;--safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px)}
+  .statusbar{display:none}
+}
+#app{position:absolute;inset:0}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:var(--safe-top);background:var(--bg);overflow:hidden}
+.screen.enter{animation:slide .28s cubic-bezier(.22,.8,.3,1)}
+@keyframes slide{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+.scroll{flex:1;overflow-y:auto;padding:8px 16px 24px}
+.scroll::-webkit-scrollbar{display:none}
+h1,h2,h3,p{margin:0}
+.tl{font-size:24px;line-height:32px;font-weight:700}.tm{font-size:18px;line-height:26px;font-weight:600}
+.body{font-size:16px;line-height:24px}.bs{font-size:14px;line-height:20px}.cap{font-size:12px;line-height:16px;font-weight:500}
+.ts{color:var(--ts)}
+.btn{height:52px;border-radius:16px;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.btn.pri{background:var(--primary);color:#fff}
+.btn.pri:disabled{opacity:.4;cursor:default}
+.btn.sec{background:var(--chip)}
+.btn.txt{height:44px;color:var(--primary)}
+.btn.dng{color:var(--danger);background:var(--chip)}
+.ic{width:24px;height:24px;fill:currentColor;flex:none}
+.card-s{background:var(--surface);border-radius:20px;box-shadow:var(--shadow)}
+:root:not([data-theme=dark]) .card-s{box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.row{display:flex;align-items:center}
+.between{justify-content:space-between}
+.hdr{display:flex;align-items:center;gap:8px;height:56px;padding:0 8px 0 4px;flex:none}
+.hdr .t{font-size:18px;font-weight:600;flex:1}
+.iconbtn{width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center}
+.iconbtn:active{background:var(--chip)}
+/* tab bar */
+.tabbar{flex:none;display:flex;background:var(--surface);border-top:1px solid var(--divider);padding:6px 8px calc(var(--safe-bot) + 4px)}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;color:var(--ts);border-radius:12px}
+.tabbar button.on{color:var(--primary)}
+.tabbar .cap{font-weight:600}
+/* chips */
+.chipx{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.dots{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.dots i{width:8px;height:8px;border-radius:4px;background:var(--divider)}
+.dots i.on{background:var(--primary);width:22px}
+/* deck card */
+.dcard{background:var(--surface);border-radius:20px;overflow:hidden;text-align:left;display:block}
+:root:not([data-theme=dark]) .dcard{box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.dcard .th{height:100px;overflow:hidden;position:relative}
+.dcard .th svg.sign,.thumb svg.sign{display:block}
+.dcard .bd{padding:10px 12px 12px}
+.bar{height:6px;border-radius:3px;background:var(--divider);overflow:hidden;margin:6px 0 4px}
+.bar>i{display:block;height:100%;background:var(--known);border-radius:3px}
+.hscroll{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:4px 16px 8px}
+.hscroll::-webkit-scrollbar{display:none}
+.hscroll .dcard{flex:none;width:160px}
+.lv{display:inline-flex;gap:3px}.lv i{width:6px;height:6px;border-radius:3px;background:var(--divider)}.lv i.on{background:var(--bookmark)}
+.sec-t{margin:20px 0 10px}
+/* study */
+.study-top{display:flex;align-items:center;gap:8px;height:56px;padding:0 12px 0 4px;flex:none}
+.prog{flex:1;height:8px;border-radius:4px;background:var(--divider);overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--primary);border-radius:4px;transition:width .3s}
+.stage{flex:1;position:relative;margin:4px 16px 0;perspective:1200px}
+.card{position:absolute;inset:0;border-radius:24px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.card.next{transform:scale(.94) translateY(10px);pointer-events:none;cursor:default}
+.card.pop{animation:pop .2s ease-out}
+@keyframes pop{from{transform:scale(.94) translateY(10px)}to{transform:none}}
+.flipper{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .4s ease-in-out}
+.card.flipped .flipper{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:24px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.face.back{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;padding:36px 24px 20px;text-align:center}
+.ph{position:relative;width:100%;height:100%;overflow:hidden;background:#111}
+.phbg{position:absolute;inset:-24px;background-size:cover;background-position:center;filter:blur(20px) brightness(.7)}
+.ph svg.sign{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hl{animation:hlp 1.4s ease-in-out infinite}
+@keyframes hlp{50%{stroke-opacity:.45}}
+.face .chipd{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.45);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;backdrop-filter:blur(6px)}
+.face .bmf{position:absolute;right:12px;top:10px;color:var(--bookmark);font-size:26px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.face .flip-hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-size:13px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.back .disp{font-size:44px;line-height:52px;font-weight:700;margin-top:30px;word-break:keep-all}
+.back .rom{color:var(--ts);margin-top:6px;font-size:17px}
+.back .en{margin-top:14px;font-size:22px;font-weight:600}
+.back .snd{width:56px;height:56px;border-radius:28px;background:var(--primary);color:#fff;margin:22px 0 14px;display:flex;align-items:center;justify-content:center}
+.back .note{color:var(--ts);font-size:14px;line-height:20px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.back .thumb{position:absolute;right:14px;top:14px;width:56px;height:56px;border-radius:12px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.ov{position:absolute;border:4px solid;border-radius:14px;padding:4px 10px;font-weight:800;font-size:22px;letter-spacing:.06em;opacity:0;display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.88);pointer-events:none;z-index:5}
+.ov .ic{width:26px;height:26px}
+.ov.know{left:18px;top:26px;color:var(--known);border-color:var(--known);transform:rotate(-10deg)}
+.ov.rev{right:18px;top:26px;color:var(--unknown);border-color:var(--unknown);transform:rotate(10deg)}
+.ov.save{left:50%;bottom:90px;margin-left:-62px;color:#B07A00;border-color:var(--bookmark)}
+.actions{flex:none;display:flex;justify-content:center;align-items:center;gap:20px;padding:14px 16px calc(var(--safe-bot) + 12px)}
+.ab{border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface);box-shadow:var(--shadow);border:2px solid transparent;transition:transform .1s}
+.ab:active{transform:scale(.9)}
+.ab.b64{width:64px;height:64px}.ab.b48{width:48px;height:48px}
+.ab.no{color:var(--unknown);border-color:var(--unknown)}.ab.yes{color:var(--known);border-color:var(--known)}
+.ab.bm{color:var(--bookmark);border-color:var(--bookmark)}.ab.bm.on{background:var(--bookmark);color:#fff}
+.ab.un{color:var(--ts)}.ab:disabled{opacity:.35;cursor:default}
+.ab .ic{width:30px;height:30px}.b48 .ic{width:24px;height:24px}
+.empty-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;text-align:center}
+/* overlays */
+.scrim{position:absolute;inset:0;background:rgba(10,12,18,.45);z-index:20;animation:fade .2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:21;background:var(--surface);border-radius:28px 28px 0 0;padding:24px 16px calc(var(--safe-bot) + 16px);box-shadow:0 -4px 20px rgba(0,0,0,.2);animation:up .26s cubic-bezier(.22,.8,.3,1)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.opt{width:100%;min-height:56px;border-radius:16px;background:var(--chip);padding:8px 16px;text-align:left;font-weight:600;font-size:16px;margin-top:10px;display:flex;align-items:center;justify-content:space-between;border:2px solid transparent}
+.opt.ok{background:color-mix(in srgb,var(--known) 20%,transparent);border-color:var(--known)}
+.opt.bad{background:color-mix(in srgb,var(--danger) 18%,transparent);border-color:var(--danger)}
+.dlg{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);z-index:21;background:var(--surface);border-radius:24px;padding:24px 20px 16px;animation:fade .2s;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.dlg .btn{margin-top:8px;height:48px}
+.toast{position:absolute;left:50%;transform:translateX(-50%);bottom:110px;background:#1B1F2A;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+.toast.on{opacity:1}
+/* splash / onboarding */
+.splash{background:var(--primary);color:#fff;align-items:center;justify-content:center;gap:14px}
+.logo{width:96px;height:96px;border-radius:26px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--primary);font-weight:800;font-size:40px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.onb{padding:0 24px calc(var(--safe-bot) + 20px)}
+.onb .hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{border-radius:18px;background:var(--surface);border:2px solid var(--divider);padding:14px 12px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.pick.on{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 10%,var(--surface))}
+.seg{display:flex;background:var(--chip);border-radius:14px;padding:3px;gap:2px}
+.seg button{flex:1;padding:9px 6px;border-radius:11px;font-size:14px;font-weight:600;color:var(--ts)}
+.seg button.on{background:var(--surface);color:var(--tp);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+/* lists */
+.item{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--divider);text-align:left;width:100%}
+.item .grow{flex:1}
+.thumb{width:72px;height:72px;border-radius:14px;overflow:hidden;flex:none}
+.pill{border-radius:999px;background:var(--primary);color:#fff;padding:2px 9px;font-size:12px;font-weight:700}
+.dot{width:10px;height:10px;border-radius:5px;flex:none}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:34px;height:34px;border-radius:17px;background:var(--chip);font-size:18px;font-weight:700}
+.stepper b{min-width:26px;text-align:center}
+.sw{width:50px;height:30px;border-radius:15px;background:var(--divider);position:relative;transition:.2s;flex:none}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:12px;background:#fff;transition:.2s}
+.sw.on{background:var(--known)}.sw.on::after{left:23px}
+.grp-t{margin:18px 4px 6px;font-size:13px;font-weight:700;color:var(--ts);text-transform:uppercase;letter-spacing:.05em}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat>div{padding:14px;border-radius:18px;background:var(--surface)}
+:root:not([data-theme=dark]) .stat>div{box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.stat b{font-size:28px;display:block}
+.chart{display:flex;align-items:flex-end;gap:8px;height:110px;padding:8px 4px 0}
+.chart>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.chart i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--divider);min-height:4px}
+.chart i.today{background:var(--primary)}
+.seg3{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin:8px 0}
+.seg3 i{display:block;height:100%}
+.celebrate{font-size:64px;animation:bob 1s infinite alternate ease-in-out}
+@keyframes bob{to{transform:translateY(-8px) rotate(4deg)}}
+.hand{position:absolute;left:50%;bottom:90px;font-size:44px;z-index:6;pointer-events:none;animation:hand 2s infinite ease-in-out}
+@keyframes hand{0%,100%{transform:translateX(-50px)}50%{transform:translateX(50px)}}
+.swipe-note{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:var(--tp);color:var(--bg);font-size:13px;font-weight:600;padding:6px 12px;border-radius:12px;z-index:8;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.flipper{transition:none}.screen.enter,.card.pop{animation:none}}
+.inp{width:100%;height:46px;border-radius:12px;border:1px solid var(--divider);background:var(--surface);color:var(--tp);padding:0 12px;font:inherit;font-size:16px}
+.json{background:var(--chip);border-radius:12px;padding:12px;font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-all;margin:0 0 10px;max-height:180px;overflow:auto}
+.crow{display:flex;gap:10px}.crow label{flex:1;font-size:12px;color:var(--ts)}.crow input{width:100%;height:40px;border:0;background:none;padding:0}
+
+.menubtn{position:absolute;top:7px;right:18px;z-index:90;height:30px;padding:0 12px;border-radius:15px;background:rgba(27,31,42,.82);color:#fff;font-size:15px;font-weight:700;letter-spacing:.02em;backdrop-filter:blur(6px);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.menubtn:active{transform:scale(.94)}
+.homebtn{right:70px;width:34px;padding:0;display:flex;align-items:center;justify-content:center}
+.menubtn.on-primary{background:rgba(255,255,255,.25)}
+@media(max-width:520px){.homebtn{right:10px;bottom:calc(var(--safe-bot) + 132px);width:40px}.menubtn{top:auto;bottom:calc(var(--safe-bot) + 84px);right:10px;width:40px;height:40px;padding:0;border-radius:20px;opacity:.85}}
+.pmenu{position:absolute;inset:0;z-index:100;display:none}
+.pmenu.open{display:block}
+.pmenu .pm-scrim{position:absolute;inset:0;background:rgba(10,12,18,.5);animation:fade .2s}
+.pmenu .pm-sheet{position:absolute;left:0;right:0;bottom:0;top:56px;background:var(--bg);border-radius:28px 28px 0 0;display:flex;flex-direction:column;box-shadow:0 -6px 24px rgba(0,0,0,.3);animation:up .26s cubic-bezier(.22,.8,.3,1)}
+.pm-h{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 8px}
+.pm-h b{font-size:20px}
+.pm-x{width:40px;height:40px;border-radius:20px;background:var(--chip);font-size:18px}
+.pm-sub{padding:0 20px 6px;font-size:13px;color:var(--ts)}
+.pm-body{flex:1;min-height:0;overflow-y:auto;padding:0 12px calc(var(--safe-bot) + 20px)}
+.pm-body::-webkit-scrollbar{display:none}
+.pm-g{margin:16px 8px 6px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ts);text-transform:uppercase}
+.pm-i{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:13px 14px;border-radius:14px;background:var(--surface);margin-bottom:6px;font-size:16px;font-weight:600}
+.pm-i small{font-size:12px;color:var(--ts);font-weight:500}
+.pm-i:active{background:var(--chip)}
+.pm-keys{margin:10px 8px 0;font-size:13px;line-height:1.7;color:var(--ts)}
+.pm-keys kbd{background:var(--chip);border-radius:4px;padding:1px 6px;font-size:12px;color:var(--tp)}
+
+.screen.home{background:var(--hbg)}
+.hsearch{display:flex;align-items:center;gap:10px;height:48px;border-radius:24px;background:var(--hfill);padding:0 16px;color:var(--ts)}
+.hsearch input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:var(--tp);outline:none}
+.hsearch input::-webkit-search-cancel-button{cursor:pointer}
+.hchips{display:flex;gap:10px;overflow-x:auto;margin:14px -16px 0;padding:0 16px}
+.hchips::-webkit-scrollbar{display:none}
+.hchip{flex:none;height:40px;padding:0 20px;border-radius:20px;background:var(--hfill);font-weight:600;font-size:15px;color:var(--tp)}
+.hchip.on{background:var(--tp);color:var(--bg)}
+.hbanner{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:16px;padding:20px;border-radius:22px;text-align:left;background:linear-gradient(135deg,#EFE2D1,#DCC4A8);color:#2a1d12;position:relative;overflow:hidden;min-height:140px}
+:root[data-theme=dark] .hbanner{background:linear-gradient(135deg,#3a2c22,#2a1f18);color:#f4e6d6}
+.hbanner:disabled{opacity:.7;cursor:default}
+.hbt{flex:1;min-width:0}
+.hbtag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.12)}
+.hbh{font-size:22px;line-height:28px;font-weight:800;margin-top:10px}
+.hbimg{flex:none;width:96px;height:124px;border-radius:16px;overflow:hidden;transform:rotate(6deg);box-shadow:0 10px 22px rgba(0,0,0,.28)}
+.hsec{display:flex;align-items:center;justify-content:space-between;margin:28px 0 14px}
+.hsec h2{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.hmore{width:36px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center;color:var(--ts)}
+.hmore:active{background:var(--hfill)}
+.hbrands{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 4px}
+.hbrand{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--tp)}
+.hbrand i{width:66px;height:66px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:transform .12s}
+.hbrand:active i{transform:scale(.92)}
+.hpop{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hcard{position:relative;background:var(--surface);border-radius:20px;overflow:hidden;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.him{display:block;width:100%;aspect-ratio:4/5;position:relative;background:#111}
+.hheart{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:18px;background:rgba(255,255,255,.94);color:#1b1f2a;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.hheart:active{transform:scale(.9)}
+.hb{padding:10px 12px 12px}
+.hh{font-size:18px;font-weight:800;line-height:24px}
+
+.langbtn{right:112px;width:34px;padding:0;display:flex;align-items:center;justify-content:center}
+.langmenu{position:absolute;top:44px;right:16px;z-index:95;width:216px;background:var(--surface);border-radius:18px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.28);display:none;animation:fade .15s}
+.langmenu.open{display:block}
+.lm-h{padding:10px 12px 6px;font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--ts);text-transform:uppercase}
+.lm-i{display:flex;align-items:center;gap:8px;width:100%;padding:12px;border-radius:12px;text-align:left;font-size:16px;font-weight:600}
+.lm-i small{flex:1;font-size:12px;color:var(--ts);font-weight:500}
+.lm-i b{width:18px;color:var(--primary);font-size:16px}
+.lm-i:hover,.lm-i:active{background:var(--chip)}
+.lm-i.on{background:color-mix(in srgb,var(--primary) 10%,transparent)}
+:root[lang=ko] body{word-break:keep-all}
+@media(max-width:520px){.langbtn{right:10px;bottom:calc(var(--safe-bot) + 180px);width:40px}.langmenu{top:auto;bottom:calc(var(--safe-bot) + 176px);right:58px}}
+
+.qcat{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-radius:18px;background:var(--surface);border:2px solid transparent;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.qcat i{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-style:normal;margin-bottom:4px}
+.qcat b{font-size:15px;line-height:20px}
+.qcat em{position:absolute;right:10px;top:10px;width:24px;height:24px;border-radius:12px;font-style:normal;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;color:#fff}
+.qcat.on{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 8%,var(--surface))}
+.qcat.on em{background:var(--primary)}
+.qhint{display:flex;align-items:center;gap:10px;padding:0 20px 4px;flex:none}
+.qhb{flex:1;height:5px;border-radius:3px;background:var(--divider);overflow:hidden}
+.qhb i{display:block;height:100%;width:100%;background:var(--unknown);border-radius:3px}
+.qhint .cap{min-width:92px;text-align:right;color:var(--ts)}
+.qstage{flex:1;position:relative;margin:4px 16px 0;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);min-height:0}
+.qchip{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(15,18,24,.88);color:#FFD23F;font-weight:900;font-size:26px;letter-spacing:.12em;padding:6px 18px;border-radius:14px;z-index:3}
+.qform{flex:none;display:flex;gap:10px;padding:12px 16px 0}
+.qin{flex:1;min-width:0;height:54px;border-radius:16px;border:2px solid var(--divider);background:var(--surface);color:var(--tp);padding:0 16px;font:inherit;font-size:18px;font-weight:600;outline:none}
+.qin:focus{border-color:var(--primary)}
+.qgo{width:54px;height:54px;border-radius:16px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center}
+.qgo .ic{width:28px;height:28px}
+.qpass{flex:none;display:flex;justify-content:center;padding:0 0 calc(var(--safe-bot) + 6px)}
+.qpass .btn{height:40px;width:auto;padding:0 20px;color:var(--ts)}
+
+.rk-row{content-visibility:auto;contain-intrinsic-size:auto 76px;display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 10px;border-radius:16px;background:var(--surface);margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+.rk-row.top{border:1.5px solid color-mix(in srgb,var(--bookmark) 60%,transparent)}
+.rk-n{width:34px;flex:none;text-align:center;font-size:20px;font-weight:800;color:var(--ts)}
+.rk-row.top .rk-n{font-size:26px}
+.rk-th{width:56px;height:56px;border-radius:12px;flex:none}
+.rk-row .grow{min-width:0}
+.rk-h{font-size:17px;font-weight:800;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-e{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-m{flex:none;width:86px;text-align:right;font-size:12px;line-height:16px;font-weight:700;color:var(--ts)}
+
+.hcar{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hcar::-webkit-scrollbar{display:none}
+.hcar.dragging{scroll-snap-type:none}
+.hcar .hbanner{flex:0 0 100%;width:auto;margin-top:0;scroll-snap-align:start}
+.hb2{background:linear-gradient(135deg,#DFE7FF,#B6C6F5)!important}
+.hb3{background:linear-gradient(135deg,#D9EFFF,#A8D5F6)!important}
+:root[data-theme=dark] .hb2{background:linear-gradient(135deg,#2a3354,#1c2340)!important}
+:root[data-theme=dark] .hb3{background:linear-gradient(135deg,#1f3a52,#17293b)!important}
+.hdots{display:flex;justify-content:center;gap:7px;margin-top:10px}
+.hdot{width:7px;height:7px;border-radius:4px;background:var(--hfill);padding:0;transition:width .2s,background .2s}
+.hdot.on{width:20px;background:var(--tp)}
+.scroll,.pm-body,.hchips,.hscroll,.hcar{overscroll-behavior:contain}
+body.dragging,body.dragging *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
+
+.afeat{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:18px;background:var(--surface);margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+.afeat i{font-style:normal;font-size:26px;width:40px;height:40px;border-radius:12px;background:var(--chip);display:flex;align-items:center;justify-content:center;flex:none}
+.afeat b{font-size:16px}
+.afeat p{margin-top:3px}
+.inq{padding:14px;border-radius:18px;background:var(--surface);margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+textarea.inp{display:block;width:100%;font:inherit;font-size:16px}
+</style>
+</head>
+<body>
+<div class="shell">
+    <div class="phone" id="phone">
+    <div class="statusbar" id="sb"><span id="clock" aria-label="Current time"></span><span></span></div>
+    <div id="app"></div>
+    <div class="toast" id="toast"></div>
+    <button class="menubtn langbtn" id="langbtn" aria-label="Language" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="display:block"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg></button>
+    <button class="menubtn homebtn" id="homebtn" aria-label="Go to Home"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" style="display:block"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></button>
+    <button class="menubtn" id="menubtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div class="langmenu" id="langmenu" role="menu" aria-label="Language"></div>
+    <div class="pmenu" id="menu" aria-hidden="true"></div>
+  </div>
+</div>
+<script>
+/* ============ DATA ============ */
+const DECKS=[
+ {id:'door',name:'Notices & Directions',icon:'🪧',lv:1,desc:'Entrances, exits, restrooms and door stickers you meet every day.'},
+ {id:'rule',name:'Warning Signs',icon:'⚠️',lv:2,desc:'No smoking, no entry, caution. Signs that keep you out of trouble.'},
+ {id:'weather',name:'Weather & Alerts',icon:'🌤️',lv:1,desc:'Forecast boards and weather warnings on streets and in stations.'},
+ {id:'cafe',name:'Café & Dessert',icon:'☕',lv:1,desc:'Signs and menu boards at Korea\'s countless cafés.'},
+ {id:'food',name:'Restaurants & Pubs',icon:'🍚',lv:1,desc:'Types of eateries, from snack bars to BBQ and street tents.'},
+ {id:'fun',name:'Entertainment & Sights',icon:'🎬',lv:1,desc:'Cinema, karaoke, saunas, museums and parks.'},
+ {id:'shopping',name:'Shopping',icon:'🛍️',lv:1,desc:'Marts, markets, department stores and specialty shops.'},
+ {id:'service',name:'Health & Services',icon:'💊',lv:2,desc:'Pharmacy, hospital, bank, post office and more.'},
+ {id:'shop',name:'Open, Closed & Deals',icon:'🏷️',lv:1,desc:'Is the shop open? Is it on sale? Takeout or delivery?'},
+ {id:'stay',name:'Places to Stay',icon:'🏨',lv:2,desc:'Hotels, guesthouses, hanok and pensions.'},
+ {id:'move',name:'Getting Around',icon:'🚇',lv:2,desc:'Subway, bus, train, taxi and airport signs.'},
+ {id:'info',name:'Info & Facilities',icon:'ℹ️',lv:2,desc:'Information desks, lockers, nursing rooms and Wi-Fi.'}
+];
+const IMGS={ai_cafe:{src:'img/ai/cafe.svg',w:360,h:600},ai_gogitjip:{src:'img/ai/gogitjip.svg',w:360,h:600},ai_cinema:{src:'img/ai/cinema.svg',w:360,h:600},ai_noraebang:{src:'img/ai/noraebang.svg',w:360,h:600},ai_hospital:{src:'img/ai/hospital.svg',w:360,h:600},ai_hotel:{src:'img/ai/hotel.svg',w:360,h:600},ai_pocha:{src:'img/ai/pocha.svg',w:360,h:600},ai_restroom:{src:'img/ai/restroom.svg',w:360,h:600},ai_open:{src:'img/ai/open.svg',w:360,h:600},ai_airport:{src:'img/ai/airport.svg',w:360,h:600},ph:{src:'img/pharmacy.png',w:400,h:317},cv:{src:'img/cvs.png',w:556,h:359},rs:{src:'img/restaurant.webp',w:1200,h:734},ex:{src:'img/exit.png',w:600,h:600}};
+const g=(deck,id,h,rom,en,note,gen)=>({deck,id,h,rom,en,note,gen});
+const st=(c1,props,o={})=>Object.assign({kind:'store',c1,c2:'#FFFFFF',props},o);
+const CARDS=[
+ /* Doors & Directions */
+ g('door','ipgu','입구','ipgu','Entrance','Entrance. 입 (enter) + 구 (opening). It marks the way in, and its opposite is 출구 (exit).',{kind:'plate',icon:'in',c1:'#1F3A5F'}),
+ {deck:'door',id:'chulgu',h:'출구',rom:'chulgu',en:'Exit',note:'Exit. 출 (go out) + 구 (opening). In subway stations it comes with a number, like 3번 출구 (Exit 3).',img:'ex',boxes:[[262,230,176,82]],crop:[30,110,540,380]},
+ g('door','bisanggu','비상구','bisanggu','Emergency exit','Emergency exit. 비상 (emergency) + 구 (exit). A green sign with a running figure; find it when you check into a hotel or enter a building.',{kind:'plate',icon:'run',c1:'#1B8A3E'}),
+ g('door','dangginseyo','당기세요','dangginseyo','Pull (the door)','Please pull. From the verb 당기다 (to pull) plus the polite ending -세요. Often a sticker on glass doors.',{kind:'door',c1:'#C62828'}),
+ g('door','miseyo','미세요','miseyo','Push (the door)','Please push. From the verb 밀다 (to push); the ㄹ drops before -세요. The opposite of 당기세요.',{kind:'door',c1:'#1D6FD8'}),
+ {deck:'door',id:'hwajangsil',h:'화장실',rom:'hwajangsil',en:'Restroom',note:'Restroom / toilet. 화장 (grooming) + 실 (room). Blue signs with two figures mark it. Probably the most useful word on your trip.',img:'ai_restroom',boxes:[[120,292,120,46]],crop:[0,0,360,600]},
+ g('door','gyedan','계단','gyedan','Stairs','Stairs. Seen in stairwells of malls and subway stations, usually with a stair pictogram.',{kind:'plate',icon:'stairs',c1:'#546E7A'}),
+ g('door','ellibeiteo','엘리베이터','ellibeiteo','Elevator','Elevator. The English word written in Hangul. Look for the up and down arrow buttons.',{kind:'plate',icon:'elev',c1:'#37474F'}),
+ /* Rules & Warnings */
+ g('rule','geumyeon','금연','geumyeon','No smoking','No smoking. 금 (prohibit) + 연 (smoke). Common in cafés, subway stations and apartment buildings.',{kind:'prohibit',icon:'cig'}),
+ g('rule','churipgeumji','출입금지','churipgeumji','No entry','No entry. 출입 (going in and out) + 금지 (prohibition). Do not go past the sign.',{kind:'prohibit',icon:'man'}),
+ g('rule','juchageumji','주차금지','juchageumji','No parking','No parking. 주차 (parking) + 금지 (prohibition). Seen in narrow alleys and in front of shops.',{kind:'prohibit',icon:'car'}),
+ g('rule','chwaryeonggeumji','촬영금지','chwaryeonggeumji','No photography','No photography. 촬영 (shooting photos or video) + 금지. Common in museums, theaters and some shops.',{kind:'prohibit',icon:'camera'}),
+ g('rule','juui','주의','juui','Caution','Caution / watch out. Yellow warning signs for wet floors, steps and similar hazards.',{kind:'warn',c1:'#FFC400',c2:'#111111'}),
+ g('rule','wiheom','위험','wiheom','Danger','Danger. A stronger warning than 주의, so keep away.',{kind:'warn',c1:'#D32F2F',c2:'#FFFFFF'}),
+ g('rule','gongsajung','공사중','gongsajung','Under construction','Under construction. 공사 (construction work) + 중 (in progress). Watch for it on sidewalks and building fronts.',{kind:'warn',c1:'#FF8F00',c2:'#111111'}),
+ /* Weather & Alerts */
+ g('weather','malgeum','맑음','malgeum','Clear / sunny','Clear / sunny. The noun form of 맑다 (to be clear). Used on forecast boards for clear skies.',{kind:'weather',icon:'sun',c1:'#2F8CFF',temp:'24°'}),
+ g('weather','heurim','흐림','heurim','Cloudy','Cloudy. The noun form of 흐리다 (to be overcast). The forecast word for a grey, overcast day.',{kind:'weather',icon:'cloud',c1:'#6B7C93',temp:'19°'}),
+ g('weather','bi','비','bi','Rain','Rain. A one-syllable word. When you see it in a forecast, carry an umbrella (우산).',{kind:'weather',icon:'rain',c1:'#3B6FD8',temp:'17°'}),
+ g('weather','nun','눈','nun','Snow','Snow. 눈 also means \'eye\', but on a forecast board it means snow.',{kind:'weather',icon:'snow',c1:'#5BA7E8',temp:'-2°'}),
+ g('weather','baram','바람','baram','Wind','Wind. Forecasts often show the wind speed in m/s next to it.',{kind:'weather',icon:'wind',c1:'#2E9BA8',temp:'15°'}),
+ g('weather','angae','안개','angae','Fog','Fog. Common on river and mountain roads in the early morning.',{kind:'weather',icon:'fog',c1:'#7A8794',temp:'11°'}),
+ g('weather','misemeonji','미세먼지','misemeonji','Fine dust','Fine dust (PM10/PM2.5). 미세 (tiny) + 먼지 (dust). Check the level before going out; masks are common on bad days.',{kind:'weather',icon:'dust',c1:'#A8742F',temp:'21°'}),
+ g('weather','pogyeom','폭염','pogyeom','Heat wave','Heat wave. 폭 (violent) + 염 (heat). In a summer heat wave warning, drink water and avoid the midday sun.',{kind:'weather',icon:'heat',c1:'#E5483A',temp:'38°'}),
+ g('weather','hanpa','한파','hanpa','Cold wave','Cold wave. 한 (cold) + 파 (wave). In a winter cold wave warning, dress warmly.',{kind:'weather',icon:'cold',c1:'#2F6FD8',temp:'-12°'}),
+ g('weather','taepung','태풍','taepung','Typhoon','Typhoon. A strong tropical storm in summer and autumn; shops may close and flights can be cancelled.',{kind:'weather',icon:'typhoon',c1:'#5A3FB8',temp:'26°'}),
+ /* Open, Closed & Deals */
+ {deck:'shop',id:'yeongeopjung',h:'영업중',rom:'yeongeopjung',en:'Open (for business)',note:'Open for business. 영업 (business) + 중 (in progress). Hung on shop doors while the shop is open.',img:'ai_open',boxes:[[80,126,200,66]],crop:[0,0,360,600]},
+ g('shop','junbijung','준비중','junbijung','Preparing (not open yet)','Getting ready (not open yet). 준비 (preparation) + 중. The shop is not serving customers right now.',{kind:'hanging',c1:'#455A64'}),
+ g('shop','hyumu','휴무','hyumu','Day off (closed)','Day off / closed. 휴 (rest) + 무 (work). Shops post 정기휴무 for their regular closing day.',{kind:'hanging',c1:'#6D4C41'}),
+ g('shop','isipsasi','24시','isipsasi','Open 24 hours','Open 24 hours. Read \'isipsa-si\' (24 o\'clock). Common on convenience stores and diners.',{kind:'led',c1:'#FF3B30',wall:'#15171d'}),
+ g('shop','pojang','포장','pojang','Takeout (packaging)','Takeout. Literally \'packaging\'. At cafés and restaurants it means food to go.',{kind:'led',c1:'#FFB300',wall:'#15171d'}),
+ g('shop','baedal','배달','baedal','Delivery','Delivery. Food delivery is huge in Korea; many restaurants post this sign or take orders by app.',{kind:'led',c1:'#34C3FF',wall:'#15171d'}),
+ g('shop','harin','할인','harin','Discount','Discount. 할 (divide, cut) + 인 (pull down): a price reduction. Look for it on sale banners.',{kind:'banner',c1:'#FFD54F'}),
+ g('shop','seil','세일','seil','Sale','Sale. The English word \'sale\' written in Hangul, often printed in big red letters.',{kind:'banner',c1:'#FFF176'}),
+ g('shop','muryo','무료','muryo','Free (of charge)','Free of charge. 무 (none) + 료 (fee). Used in free Wi-Fi, free samples and free delivery.',{kind:'banner',c1:'#FFE082',c2:'#1B8A3E'}),
+ /* Café & Dessert */
+ {deck:'cafe',id:'kape',h:'카페',rom:'kape',en:'Café',note:'Café. The French/English word \'café\' written in Hangul. You will see it everywhere in Korea.',img:'ai_cafe',boxes:[[96,72,168,86]],crop:[0,0,360,600]},
+ g('cafe','keopi','커피','keopi','Coffee','Coffee. The English word written in Hangul. 커피 전문점 means a coffee specialty shop.',st('#FFB547',['cup'],{dark:true,wall:'#17161d'})),
+ g('cafe','amerikano','아메리카노','amerikano','Americano','Americano. Espresso with water. The most ordered drink in Korea, usually served iced.',{kind:'chalk',icon:'cup',c1:'#2E3B34',wall:'#D9CDB4'}),
+ g('cafe','latte','라떼','latte','Latte','Latte. Short for 카페라떼 (café latte): espresso with steamed milk. Flavored versions are common.',{kind:'chalk',icon:'cup',c1:'#3B2F2F',wall:'#E3D5BF'}),
+ g('cafe','aiseu','아이스','aiseu','Iced','Iced. Say 아이스 to get your drink cold; many Koreans drink iced coffee even in winter.',{kind:'chalk',icon:'cup',c1:'#1F3B4D',wall:'#D6E2E8'}),
+ g('cafe','dijeoteu','디저트','dijeoteu','Dessert','Dessert. The English word written in Hangul. Seen at cafés that sell cakes and sweets.',st('#EC6FA0',['cake'],{wall:'#F5E1E8'})),
+ g('cafe','bingsu','빙수','bingsu','Shaved ice dessert','Shaved ice dessert, often topped with red beans or fruit. A summer favorite.',st('#4FB3E8',['bowl'],{wall:'#E1EEF4'})),
+ g('cafe','beikeori','베이커리','beikeori','Bakery','Bakery. The English word written in Hangul. Korean bakeries sell both bread and cakes.',st('#9A5B2C',['cake','cup'],{c2:'#FFF1DC',wall:'#EBD9C8'})),
+ g('cafe','keikeu','케이크','keikeu','Cake','Cake. The English word written in Hangul. Birthday cakes are sold at bakeries and many cafés.',{kind:'chalk',icon:'cake',c1:'#4A2C3A',wall:'#F0DCE4'}),
+ /* Restaurants & Pubs */
+ {deck:'food',id:'sikdang',h:'식당',rom:'sikdang',en:'Restaurant',note:'Restaurant. 식 (eating) + 당 (hall). A general word for a place to eat. Here it ends the shop name 조은식당 (Jo-eun Restaurant).',img:'rs',boxes:[[700,62,222,84]],crop:[440,0,540,540]},
+ g('food','matjip','맛집','matjip','Must-try restaurant','Famous good restaurant. 맛 (taste) + 집 (house). A place known for tasty food, often with a queue.',st('#B3261E',['bowl'],{deco:'lanterns',c2:'#FFE9A8',wall:'#E8DCC8'})),
+ g('food','hansik','한식','hansik','Korean food','Korean food. 한 (Korea) + 식 (meal). Signs for restaurants serving traditional Korean dishes.',st('#5D4037',['bowl'],{deco:'roof',c2:'#F7E9CF',wall:'#D9D0C0'})),
+ g('food','bunsik','분식','bunsik','Snack bar','Snack bar. A casual, cheap spot for tteokbokki, kimbap and ramyeon.',st('#F2A93B',['bowl'],{c2:'#2B1B0E',wall:'#F3E6D2'})),
+ g('food','chikin','치킨','chikin','Fried chicken','Fried chicken. From \'chicken\', but in Korea it usually means fried chicken, often with beer (치맥).',st('#E8452C',['chicken','beer'],{wall:'#E5E1D8'})),
+ {deck:'food',id:'gogitjip',h:'고깃집',rom:'gogitjip',en:'BBQ restaurant',note:'BBQ restaurant. 고기 (meat) + 집 (house). You grill the meat yourself at the table.',img:'ai_gogitjip',boxes:[[70,100,220,72]],crop:[0,0,360,600]},
+ g('food','gukbap','국밥','gukbap','Rice soup','Rice soup. 국 (soup) + 밥 (rice). A hearty comfort meal.',st('#5D4037',['bowl'],{c2:'#FFE0B2',wall:'#E2D8CA'})),
+ g('food','hoetjip','횟집','hoetjip','Raw fish restaurant','Raw fish restaurant. 회 (sliced raw fish) + 집. A fish tank in the window shows the fish is fresh.',st('#1565C0',['fish','fish'],{water:true,wall:'#D7E4EE'})),
+ {deck:'food',id:'pocha',h:'포장마차',rom:'pojangmacha',en:'Street tent bar',note:'Street tent bar. An orange tent selling snacks and soju, popular in the evening.',img:'ai_pocha',boxes:[[64,244,232,56]],crop:[0,0,360,600]},
+ g('food','hopeu','호프','hopeu','Pub (beer hall)','Beer pub. A casual pub for draft beer and snacks, often open late.',st('#FFC107',['beer'],{dark:true,wall:'#17161d'})),
+ /* Entertainment & Sights */
+ {deck:'fun',id:'yeonghwagwan',h:'영화관',rom:'yeonghwagwan',en:'Cinema',note:'Cinema. 영화 (movie) + 관 (hall). 극장 is another word for theater.',img:'ai_cinema',boxes:[[64,100,232,78]],crop:[0,0,360,600]},
+ {deck:'fun',id:'noraebang',h:'노래방',rom:'noraebang',en:'Karaoke room',note:'Karaoke room. 노래 (song) + 방 (room). You rent a private room by the hour.',img:'ai_noraebang',boxes:[[66,104,228,76]],crop:[0,0,360,600]},
+ g('fun','pcbang','PC방','pi-si-bang','PC café (internet cafe)','PC café (internet café). Read \'pi-si-bang\'. Computers are rented by the hour, popular for gaming.',st('#35B0FF',['monitor'],{dark:true,wall:'#0f1626'})),
+ g('fun','ograkshil','오락실','orakshil','Arcade','Arcade. 오락 (amusement) + 실 (room). Arcade machines and claw games.',st('#A66BFF',['monitor'],{dark:true,wall:'#161029'})),
+ g('fun','jjimjilbang','찜질방','jjimjilbang','Korean spa / sauna','Korean spa / sauna. A bathhouse with hot rooms for sweating and resting. Many are open late, some 24 hours.',st('#B5442A',['steam'],{c2:'#FFF2DC',wall:'#E3DDD2'})),
+ g('fun','bangmulgwan','박물관','bangmulgwan','Museum','Museum. 박물 (collected objects) + 관 (hall). Many are free or cheap and offer English guides.',st('#37474F',['book'],{deco:'columns',wall:'#D9DEE2'})),
+ g('fun','misulgwan','미술관','misulgwan','Art museum','Art museum. 미술 (fine art) + 관 (hall). A place to see exhibitions.',st('#6D4C41',['frame'],{deco:'columns',wall:'#E4DAD0'})),
+ g('fun','gongwon','공원','gongwon','Park','Park. 공 (public) + 원 (garden). Parks have walking paths and picnic areas, many along rivers.',{kind:'park',c1:'#6D4C41'}),
+ /* Shopping */
+ {deck:'shopping',id:'pyeonuijeom',h:'편의점',rom:'pyeonuijeom',en:'Convenience store',note:'Convenience store. 편의 (convenience) + 점 (shop). Chains like CU and GS25 are open late and on almost every street.',img:'cv',noMask:true,boxes:[[24,38,172,60],[356,34,118,58]],crop:[0,0,556,359]},
+ g('shopping','mateu','마트','mateu','Supermarket','Supermarket. From \'mart\'; a larger grocery store.',st('#2E8B57',['cart'],{wall:'#E6E2D6'})),
+ g('shopping','baekhwajeom','백화점','baekhwajeom','Department store','Department store. 백화 (a hundred goods) + 점 (shop). Big multi-floor stores with brands and food courts.',st('#4A148C',['bag'],{deco:'columns',wall:'#DEDAE6'})),
+ g('shopping','sijang','시장','sijang','Traditional market','Traditional market. Street food and local goods; bring some cash.',st('#2E7D32',['bag','flower'],{deco:'tent',c2:'#F1F8E9',wall:'#e6dfd0'})),
+ g('shopping','myeonseje','면세점','myeonsejeom','Duty-free shop','Duty-free shop. 면세 (tax exemption) + 점. You need your passport and flight ticket.',st('#0D47A1',['bag','plane'],{wall:'#DDE5EE'})),
+ g('shopping','hwajangpum','화장품','hwajangpum','Cosmetics','Cosmetics. 화장 (makeup) + 품 (goods). Korean beauty shops are everywhere in tourist areas.',st('#F06292',['flower'],{wall:'#F7E2E9'})),
+ g('shopping','seojeom','서점','seojeom','Bookstore','Bookstore. 서 (book) + 점 (shop). Look near subway stations and in malls.',st('#4E342E',['book'],{c2:'#FFF3E0',wall:'#E4D9CC'})),
+ g('shopping','setakso','세탁소','setakso','Laundry / dry cleaner','Laundry / dry cleaner. 세탁 (washing) + 소 (place). Drop off clothes for cleaning or pressing.',st('#0097A7',['shirt'],{wall:'#DCE9EC'})),
+ g('shopping','kkotjip','꽃집','kkotjip','Flower shop','Flower shop. 꽃 (flower) + 집 (house). Small shops on street corners.',st('#388E3C',['flower','flower'],{wall:'#E1EBDD'})),
+ /* Health & Services */
+ {deck:'service',id:'yakguk',h:'약국',rom:'yakguk',en:'Pharmacy',note:'Pharmacy. 약 (medicine) + 국 (office). Look for a bright sign above the entrance, often with a green cross.',img:'ph',boxes:[[160,3,162,72]],mask:[[214,194,66,62]],crop:[0,0,400,317]},
+ {deck:'service',id:'yak',h:'약',rom:'yak',en:'Medicine',note:'Medicine. A red 약 sign often hangs in front of pharmacies. It is also the first syllable of 약국.',img:'ph',boxes:[[214,194,66,62]],mask:[[160,3,162,72]],crop:[60,50,300,267]},
+ {deck:'service',id:'byeongwon',h:'병원',rom:'byeongwon',en:'Hospital',note:'Hospital. 병 (illness) + 원 (institution). Smaller clinics are called 의원 or use the specialty name.',img:'ai_hospital',boxes:[[86,110,188,86]],crop:[0,0,360,600]},
+ g('service','eunhaeng','은행','eunhaeng','Bank','Bank. Go here for an ATM or to exchange money.',st('#0F5C3A',['coin'],{deco:'columns',wall:'#DDE5E0'})),
+ g('service','ucheguk','우체국','ucheguk','Post office','Post office. Look for red signs; send letters and parcels here.',st('#D32F2F',['envelope'],{wall:'#E8DEDC'})),
+ g('service','hwanjeon','환전','hwanjeon','Currency exchange','Currency exchange. 환 (exchange) + 전 (money). Common in tourist areas like Myeongdong.',st('#F9A825',['coin'],{c2:'#2B1B0E',wall:'#EDE4D0'})),
+ g('service','miyongsil','미용실','miyongsil','Hair salon','Hair salon. 미용 (beauty care) + 실 (room). Look for a signboard with scissors.',st('#8E24AA',['scissors'],{wall:'#E8DDEB'})),
+ g('service','angyeongjeom','안경점','angyeongjeom','Optical shop','Optical shop. 안경 (glasses) + 점 (shop). Eyeglasses can be made quickly and affordably.',st('#455A64',['glasses'],{wall:'#DDE3E7'})),
+ /* Places to Stay */
+ {deck:'stay',id:'hotel',h:'호텔',rom:'hotel',en:'Hotel',note:'Hotel. The English word written in Hangul; it sounds just like the English.',img:'ai_hotel',boxes:[[96,148,168,74]],crop:[0,0,360,600]},
+ g('stay','motel','모텔','motel','Motel','Motel. A short-stay budget lodging, often with bright neon signs.',st('#FF5CC8',['bed'],{dark:true,wall:'#1A1020'})),
+ g('stay','geseuteuhauseu','게스트하우스','geseuteuhauseu','Guesthouse','Guesthouse. Popular with backpackers; rooms and common spaces are often shared.',st('#E07B39',['bed','key'],{wall:'#EADFCF'})),
+ g('stay','hanok','한옥','hanok','Traditional Korean house','Traditional Korean house. Look for tiled roofs and wooden frames; some are guesthouses you can stay in.',st('#6B4423',['key'],{deco:'roof',c2:'#F7E9CF',wall:'#D9D0C0'})),
+ g('stay','pension','펜션','pension','Pension (holiday house)','Pension (holiday house). In Korea it means a private house rented by groups, often outside the city.',st('#2E7D32',['tree','bed'],{wall:'#E1EBDD'})),
+ g('stay','risoteu','리조트','rijoteu','Resort','Resort. Large leisure complexes in places like Jeju and Gangwon.',st('#00ACC1',['tree','bed'],{wall:'#D8ECEF'})),
+ /* Getting Around */
+ g('move','hwanseung','환승','hwanseung','Transfer (between lines)','Transfer. 환 (switch) + 승 (ride). Follow the signs to change subway lines or buses.',{kind:'transit',c1:'#00A84D',num:'2',wall:'#DDE3E8'}),
+ g('move','jihacheol','지하철','jihacheol','Subway','Subway. 지하 (underground) + 철 (iron, as in railway). Look for it at station entrances.',{kind:'plate',icon:'train',c1:'#0B5EA8'}),
+ g('move','yeok','역','yeok','Station','Station. Written after a station\'s name, like 서울역 (Seoul Station).',{kind:'plate',icon:'train',c1:'#00497C'}),
+ g('move','jeongnyujang','정류장','jeongnyujang','Bus stop','Bus stop. 정류 (stopping) + 장 (place). Written on bus stop poles and shelters.',{kind:'plate',icon:'bus',c1:'#2563EB'}),
+ g('move','taeksi','택시','taeksi','Taxi','Taxi. The English word written in Hangul. Look for taxi stands and the rooftop sign of a cab.',{kind:'plate',icon:'taxi',c1:'#FFC400',c2:'#1B1B1B'}),
+ g('move','seunggangjang','승강장','seunggangjang','Platform','Platform. 승강 (boarding and alighting) + 장 (place). Usually followed by a platform number.',{kind:'transit',c1:'#F57C00',num:'1',wall:'#DDE3E8'}),
+ {deck:'move',id:'gonghang',h:'공항',rom:'gonghang',en:'Airport',note:'Airport. 공 (air) + 항 (port). Incheon and Gimpo are the main airports.',img:'ai_airport',boxes:[[138,94,144,66]],crop:[0,0,360,600]},
+ g('move','teomineol','터미널','teomineol','Bus terminal','Bus terminal. The English word written in Hangul. Express and intercity buses depart from here.',{kind:'plate',icon:'bus',c1:'#00695C'}),
+ g('move','gosokbeoseu','고속버스','gosokbeoseu','Express bus','Express bus. 고속 (high speed) + 버스. Intercity buses between major cities.',{kind:'plate',icon:'bus',c1:'#C62828'}),
+ g('move','gicha','기차','gicha','Train','Train. 기 (steam) + 차 (vehicle). KTX is the high-speed train; buy tickets at a 매표소 or in the app.',{kind:'plate',icon:'train',c1:'#283593'}),
+ /* Info & Facilities */
+ g('info','annae','안내','annae','Information','Information / guidance. Look for information desks at stations, malls and tourist sites.',{kind:'plate',icon:'info',c1:'#0B5EA8'}),
+ g('info','maepyoso','매표소','maepyoso','Ticket office','Ticket office. 매표 (selling tickets) + 소 (place). Buy tickets for trains, palaces and shows.',st('#6A1B9A',['ticket'],{wall:'#E4DDE8'})),
+ g('info','bogwanham','보관함','bogwanham','Lockers','Locker. 보관 (storage) + 함 (box). Coin or card lockers in stations hold your luggage.',{kind:'plate',icon:'locker',c1:'#455A64'}),
+ g('info','heupyeonsil','흡연실','heubyeonsil','Smoking room','Smoking room. 흡연 (smoking) + 실 (room). Smoking is allowed only in marked rooms or areas.',{kind:'plate',icon:'cig',c1:'#6D4C41'}),
+ g('info','suyusil','수유실','suyusil','Nursing room','Nursing room. 수유 (feeding a baby) + 실 (room). A private room for feeding and changing babies.',{kind:'plate',icon:'baby',c1:'#EC407A'}),
+ g('info','juchajang','주차장','juchajang','Parking lot','Parking lot. 주차 (parking) + 장 (place). Look for the blue P sign with 주차장 below it.',{kind:'plate',icon:'P',c1:'#1D5FD0'}),
+ g('info','wifi','와이파이','waipai','Wi-Fi','Wi-Fi. The English word written in Hangul. Free Wi-Fi is common in cafés and stations.',{kind:'plate',icon:'wifi',c1:'#00897B'}),
+ g('info','bunsilmul','분실물','bunsilmul','Lost property','Lost property. 분실 (losing) + 물 (item). Ask at the counter in a station or mall.',{kind:'plate',icon:'key',c1:'#5D4037'})
+];
+const CARD_KO={"ipgu": ["들어가는 곳", "'들 입(入)'과 '입 구(口)'가 합쳐진 말로, 건물이나 장소로 들어가는 문을 가리켜요. 반대말은 출구예요."], "chulgu": ["나가는 곳", "'날 출(出)'과 '입 구(口)'가 합쳐진 말이에요. 지하철역에서는 '3번 출구'처럼 번호와 함께 나와요."], "bisanggu": ["비상시에 쓰는 탈출구", "'비상'(위급한 때)과 '구'(출구)가 합쳐진 말이에요. 초록색 바탕에 달리는 사람이 그려진 표지로, 건물에 들어가면 위치를 미리 확인해 두세요."], "dangginseyo": ["문을 당기라는 뜻", "'당기다'에 높임 표현 '-세요'가 붙은 말로, 문을 몸 쪽으로 끌어당기라는 안내예요. 유리문에 스티커로 자주 붙어 있어요."], "miseyo": ["문을 밀라는 뜻", "'밀다'에 '-세요'가 붙은 말이에요(ㄹ이 빠져서 '미세요'). 문을 앞으로 밀라는 안내이고, 반대는 '당기세요'예요."], "hwajangsil": ["용변을 보는 곳", "'화장'(얼굴을 꾸밈)과 '실'(방)이 합쳐진 말로, 변기가 있는 공용 공간이에요. 파란색 표지에 남녀 그림이 함께 있어요. 여행 중 가장 자주 쓰게 될 단어예요."], "gyedan": ["층을 오르내리는 층층대", "건물이나 지하철역에서 층을 오르내릴 때 쓰는 계단이에요. 계단 그림과 함께 표시돼요."], "ellibeiteo": ["승강기", "영어 elevator를 한글로 적은 외래어로, '승강기'라고도 해요. 위·아래 화살표 버튼이 있어요."], "geumyeon": ["담배를 피우지 말라는 뜻", "'금지'의 '금'과 '담배 연기'의 '연'이 합쳐진 말이에요. 카페, 지하철역, 아파트 등에서 흔히 볼 수 있어요."], "churipgeumji": ["들어가면 안 된다는 뜻", "'출입'(드나듦)과 '금지'가 합쳐진 말이에요. 공사장이나 관계자 구역에서 볼 수 있으니 안으로 들어가지 마세요."], "juchageumji": ["차를 세우면 안 된다는 뜻", "'주차'(차를 세움)와 '금지'가 합쳐진 말이에요. 좁은 골목이나 가게 앞에서 자주 볼 수 있어요."], "chwaryeonggeumji": ["사진이나 영상을 찍으면 안 된다는 뜻", "'촬영'(사진·영상을 찍음)과 '금지'가 합쳐진 말이에요. 박물관, 공연장, 일부 가게에서 볼 수 있어요."], "juui": ["조심하라는 뜻", "마음에 두고 조심하라는 뜻이에요. 미끄러운 바닥이나 계단 같은 곳에 노란색 경고 표지로 붙어 있어요."], "wiheom": ["다칠 수 있는 위험한 상태", "다치거나 사고가 날 수 있다는 뜻이에요. '주의'보다 더 강한 경고이니 가까이 가지 마세요."], "gongsajung": ["공사를 하고 있는 중", "'공사'(건설 작업)와 '중'(진행 중)이 합쳐진 말이에요. 길이나 건물 앞에서 볼 수 있고, 지나갈 때 조심하세요."], "malgeum": ["구름이 거의 없는 날씨", "'맑다'를 명사로 만든 말이에요. 일기예보 전광판에서 구름이 거의 없는 날씨를 나타내요."], "heurim": ["구름이 많아 어두운 날씨", "'흐리다'를 명사로 만든 말이에요. 구름이 많이 껴서 하늘이 어두운 날씨를 말해요."], "bi": ["하늘에서 내리는 물방울", "한 글자짜리 쉬운 단어예요. 예보에 '비'가 보이면 우산을 챙기세요."], "nun": ["하늘에서 내리는 하얀 얼음 결정", "'눈'은 신체의 눈이라는 뜻도 있지만, 일기예보에서는 하늘에서 내리는 눈을 말해요."], "baram": ["공기가 움직이는 것", "공기가 움직이는 현상이에요. 일기예보에서는 풍속(초속 몇 미터)과 함께 나오는 경우가 많아요."], "angae": ["공기 중에 낀 짙은 수증기", "아주 작은 물방울이 공기 중에 떠서 앞이 잘 안 보이는 현상이에요. 이른 아침 강가나 산길에 자주 껴요."], "misemeonji": ["공기 중의 아주 작은 먼지", "'미세'(아주 작음)와 '먼지'가 합쳐진 말이에요. 외출 전에 수치를 확인하고, 나쁜 날에는 마스크를 많이 써요."], "pogyeom": ["매우 심한 더위", "'폭'(갑작스럽고 심함)과 '염'(더위)이 합쳐진 말이에요. 여름 폭염 특보가 내리면 물을 자주 마시고 한낮 외출을 피하세요."], "hanpa": ["갑자기 닥치는 매서운 추위", "'한'(추위)과 '파'(물결)가 합쳐진 말이에요. 겨울에 한파 특보가 내리면 따뜻하게 입고 나가세요."], "taepung": ["강한 바람과 많은 비를 동반한 폭풍", "여름과 가을에 찾아오는 강한 열대 폭풍이에요. 태풍이 오면 가게가 문을 닫고 비행기가 결항될 수 있어요."], "yeongeopjung": ["가게가 문을 열고 장사하는 중", "'영업'(장사)과 '중'(진행 중)이 합쳐진 말이에요. 가게가 문을 열었을 때 출입문에 걸어 두어요."], "junbijung": ["아직 장사를 시작하지 않은 상태", "'준비'와 '중'이 합쳐진 말이에요. 가게가 아직 열지 않았거나 잠시 쉬는 중이라는 뜻이에요."], "hyumu": ["일을 쉬는 날", "'휴'(쉼)와 '무'(일)가 합쳐진 말이에요. 가게마다 '정기휴무'라고 쉬는 요일을 알려 줘요."], "isipsasi": ["하루 종일 문을 연다는 뜻", "'이십사 시'라고 읽어요. 편의점이나 식당에서 하루 24시간 영업한다는 표시예요."], "pojang": ["음식을 싸서 가져간다는 뜻", "원래 '물건을 싸는 것'이라는 뜻인데, 식당과 카페에서는 음식을 싸서 가져가는 주문을 말해요. '포장돼요?'라고 물어볼 수 있어요."], "baedal": ["주문한 것을 집까지 가져다줌", "주문한 음식을 집이나 사무실로 가져다주는 서비스예요. 한국은 배달 문화가 발달해서 많은 식당이 배달을 해요."], "harin": ["값을 깎아 줌", "정해진 가격에서 값을 깎아 준다는 뜻이에요. 세일 현수막에 '30% 할인'처럼 자주 쓰여요."], "seil": ["정해진 기간 동안 값을 싸게 팔기", "영어 sale을 한글로 적은 말이에요. 큰 빨간 글씨로 가게 앞에 붙어 있는 경우가 많아요."], "muryo": ["돈을 내지 않아도 됨", "'무'(없음)와 '료'(요금)가 합쳐진 말이에요. 무료 와이파이, 무료 배송처럼 다양하게 쓰여요."], "kape": ["커피와 음료를 파는 가게", "영어 café를 한글로 적은 말이에요. 한국에는 카페가 정말 많아서 거리 어디서나 볼 수 있어요."], "keopi": ["볶은 원두로 만든 음료", "영어 coffee를 한글로 적은 말이에요. '커피 전문점'은 커피를 전문으로 파는 가게를 뜻해요."], "amerikano": ["에스프레소에 물을 탄 커피", "에스프레소에 물을 섞은 커피예요. 한국에서 가장 많이 주문하는 음료이고, 겨울에도 차갑게 마시는 사람이 많아요."], "latte": ["에스프레소에 우유를 넣은 커피", "'카페라떼'의 줄임말이에요. 에스프레소에 데운 우유를 넣은 커피이고, 바닐라 라떼 같은 종류도 많아요."], "aiseu": ["차갑게 마신다는 뜻", "영어 ice에서 온 말이에요. 음료 앞에 '아이스'를 붙이면 차갑게 나와요. 따뜻한 음료는 '핫' 또는 '따뜻한'이라고 해요."], "dijeoteu": ["식사 뒤에 먹는 달콤한 음식", "영어 dessert를 한글로 적은 말이에요. 케이크, 마카롱 같은 단 음식을 파는 카페에서 볼 수 있어요."], "bingsu": ["얼음을 갈아 만든 디저트", "곱게 간 얼음 위에 팥이나 과일을 올린 디저트예요. 여름에 특히 인기가 많아요."], "beikeori": ["빵과 케이크를 파는 가게", "영어 bakery를 한글로 적은 말이에요. 한국의 베이커리는 빵뿐 아니라 케이크도 함께 팔아요."], "keikeu": ["밀가루, 달걀, 설탕으로 만든 달콤한 빵", "영어 cake를 한글로 적은 말이에요. 생일 케이크는 베이커리나 카페에서 살 수 있어요."], "sikdang": ["음식을 파는 가게", "'식'(먹음)과 '당'(집)이 합쳐진 말로, 밥을 먹는 가게를 가리켜요. 사진 속 간판은 가게 이름 '조은식당'의 끝부분이에요."], "matjip": ["음식이 맛있기로 유명한 가게", "'맛'과 '집'이 합쳐진 말이에요. 음식이 맛있어서 소문이 난 식당을 말하고, 줄을 서는 경우도 많아요."], "hansik": ["한국 전통 음식", "'한'(한국)과 '식'(음식)이 합쳐진 말이에요. 밥, 국, 반찬이 나오는 한국 음식을 파는 식당에 붙어 있어요."], "bunsik": ["떡볶이, 김밥 같은 간단한 음식", "떡볶이, 김밥, 라면 같은 간단한 음식을 싸게 파는 가게예요. 학생들이 즐겨 찾아요."], "chikin": ["튀긴 닭 요리", "영어 chicken에서 온 말이지만 한국에서는 보통 튀긴 닭을 말해요. 맥주와 함께 먹는 '치맥' 문화가 유명해요."], "gogitjip": ["고기를 구워 먹는 식당", "'고기'와 '집'이 합쳐진 말이에요. 테이블에서 직접 고기를 구워 먹는 식당을 말해요."], "gukbap": ["국에 밥을 말아 먹는 음식", "'국'과 '밥'이 합쳐진 말이에요. 뜨끈한 국물에 밥이 들어간 든든한 한 끼예요."], "hoetjip": ["생선회를 파는 식당", "'회'(날생선)와 '집'이 합쳐진 말이에요. 가게 앞 수족관에 살아 있는 물고기를 두는 경우가 많아요."], "pocha": ["천막을 친 길거리 술집", "'포장'(천막)과 '마차'가 합쳐진 말이에요. 주황색 천막에서 안주와 소주를 파는 가게로, 저녁에 인기가 많아요."], "hopeu": ["맥주와 안주를 파는 술집", "생맥주와 안주를 파는 가벼운 술집이에요. 밤늦게까지 여는 곳이 많아요."], "yeonghwagwan": ["영화를 상영하는 곳", "'영화'와 '관'(건물)이 합쳐진 말이에요. '극장'이라고도 불러요."], "noraebang": ["노래를 부르는 방", "'노래'와 '방'이 합쳐진 말이에요. 친구들과 방을 시간 단위로 빌려 노래를 불러요."], "pcbang": ["컴퓨터를 빌려 쓰는 가게", "'피시방'이라고 읽어요. 시간 단위로 컴퓨터를 빌려 게임이나 인터넷을 하는 가게예요."], "ograkshil": ["게임기가 있는 가게", "'오락'과 '실'이 합쳐진 말이에요. 동전을 넣고 하는 게임기와 인형 뽑기가 있어요."], "jjimjilbang": ["뜨거운 방에서 땀을 빼는 목욕 시설", "뜨거운 방에서 땀을 빼고 쉬는 대중 목욕 시설이에요. 밤늦게까지, 또는 24시간 여는 곳이 많아요."], "bangmulgwan": ["유물과 자료를 전시하는 곳", "'박물'(여러 가지 물건)과 '관'이 합쳐진 말이에요. 입장료가 싸거나 무료인 곳이 많고 영어 안내도 있어요."], "misulgwan": ["그림과 조각 같은 미술품을 전시하는 곳", "'미술'과 '관'이 합쳐진 말이에요. 그림, 조각 등의 전시를 보러 가는 곳이에요."], "gongwon": ["누구나 쉬고 산책할 수 있는 공공 정원", "'공'(함께)과 '원'(동산)이 합쳐진 말이에요. 산책로와 쉼터가 있고, 강가에 있는 공원도 많아요."], "pyeonuijeom": ["생활용품과 간단한 음식을 파는 가게", "'편의'(편리함)와 '점'(가게)이 합쳐진 말이에요. CU, GS25 같은 체인이 거의 모든 거리에 있고 밤늦게까지 열어요."], "mateu": ["식료품과 생활용품을 파는 큰 가게", "영어 mart를 한글로 적은 말이에요. 편의점보다 크고 여러 가지 물건을 팔아요."], "baekhwajeom": ["여러 층에 다양한 물건을 파는 큰 상점", "'백 가지 물건'이라는 뜻의 '백화'와 '점'이 합쳐진 말이에요. 여러 층에 브랜드 매장과 식당가가 있어요."], "sijang": ["여러 가게가 모여 물건을 사고파는 곳", "상인들이 물건을 파는 전통 시장이에요. 길거리 음식도 많고 현금을 쓰는 곳이 많아요."], "myeonseje": ["세금이 면제된 물건을 파는 가게", "'면세'(세금을 면함)와 '점'이 합쳐진 말이에요. 여권과 출국 항공권을 보여 줘야 살 수 있어요."], "hwajangpum": ["얼굴과 피부를 가꾸는 제품", "'화장'(얼굴을 꾸밈)과 '품'(물건)이 합쳐진 말이에요. 명동 같은 관광지에는 화장품 가게가 아주 많아요."], "seojeom": ["책을 파는 가게", "'서'(책)와 '점'(가게)이 합쳐진 말이에요. 지하철역 근처나 쇼핑몰에서 찾을 수 있어요."], "setakso": ["빨래와 다림질을 해 주는 곳", "'세탁'(빨래)과 '소'(곳)가 합쳐진 말이에요. 옷을 맡기면 빨아서 다려 줘요."], "kkotjip": ["꽃을 파는 가게", "'꽃'과 '집'이 합쳐진 말이에요. 거리 모퉁이에서 작은 꽃집을 쉽게 볼 수 있어요."], "yakguk": ["약을 파는 곳", "'약'과 '국'(관청·가게)이 합쳐진 말이에요. 입구 위에 환한 간판이 있고 초록 십자가가 함께 있기도 해요."], "yak": ["병을 낫게 하는 물질", "병을 고치거나 아픔을 줄이는 물질이에요. 약국 앞에 빨간 '약' 표지가 걸려 있는 경우가 많아요."], "byeongwon": ["아픈 사람을 치료하는 곳", "'병'과 '원'(기관)이 합쳐진 말이에요. 규모가 작은 곳은 '의원'이나 진료과 이름으로 불러요."], "eunhaeng": ["돈을 맡기고 찾는 곳", "돈을 맡기거나 찾고 바꾸는 금융 기관이에요. ATM(현금 인출기)도 은행 안이나 옆에 있어요."], "ucheguk": ["편지와 택배를 보내는 곳", "편지와 소포를 부치는 곳이에요. 빨간색 간판과 빨간 우체통이 눈에 띄어요."], "hwanjeon": ["돈을 다른 나라 돈으로 바꿈", "'환'(바꿈)과 '전'(돈)이 합쳐진 말이에요. 명동 같은 관광지에서 환전소를 쉽게 찾을 수 있어요."], "miyongsil": ["머리를 자르고 꾸미는 곳", "'미용'(아름답게 꾸밈)과 '실'이 합쳐진 말이에요. 가위 그림이 있는 간판이 많고, 머리 손질을 받을 수 있어요."], "angyeongjeom": ["안경을 맞추고 파는 가게", "'안경'과 '점'(가게)이 합쳐진 말이에요. 안경을 빠르고 저렴하게 맞출 수 있어요."], "hotel": ["돈을 내고 묵는 숙박 시설", "영어 hotel을 한글로 적은 말이에요. 발음이 영어와 비슷해서 알아보기 쉬워요."], "motel": ["저렴하게 묵는 숙박 시설", "영어 motel을 한글로 적은 말이에요. 저렴하게 묵는 숙소로, 네온사인이 화려한 곳이 많아요."], "geseuteuhauseu": ["여행자가 묵는 소규모 숙소", "영어 guesthouse를 한글로 적은 말이에요. 배낭여행자가 많이 찾고, 방이나 공용 공간을 함께 쓰는 곳이 많아요."], "hanok": ["한국 전통 가옥", "기와지붕과 나무 기둥이 특징인 한국 전통 집이에요. 일부는 숙소로 운영돼서 하룻밤 묵을 수 있어요."], "pension": ["집 한 채를 빌려 묵는 숙박 시설", "영어 pension에서 온 말로, 한국에서는 휴양지의 독채 숙소를 말해요. 가족이나 친구들과 함께 빌려 묵는 경우가 많아요."], "risoteu": ["휴양을 위한 큰 숙박·놀이 시설", "영어 resort를 한글로 적은 말이에요. 제주나 강원도 같은 휴양지에 숙소와 놀이 시설이 함께 있어요."], "hwanseung": ["다른 노선으로 갈아탐", "'환'(바꿈)과 '승'(탐)이 합쳐진 말이에요. 지하철이나 버스를 갈아탈 때 이 표지를 따라가세요."], "jihacheol": ["땅속을 달리는 철도", "'지하'(땅 아래)와 '철'(철도)이 합쳐진 말이에요. 역 입구에서 볼 수 있어요."], "yeok": ["기차나 지하철이 서는 곳", "기차나 지하철이 멈추는 곳이에요. '서울역'처럼 이름 뒤에 붙어요."], "jeongnyujang": ["버스가 서는 곳", "'정류'(멈춤)와 '장'(곳)이 합쳐진 말이에요. 버스 정류장 표지판과 쉼터에 쓰여 있어요."], "taeksi": ["요금을 내고 타는 승용차", "영어 taxi를 한글로 적은 말이에요. 택시 승강장 표지와 택시 지붕의 등에서 볼 수 있어요."], "seunggangjang": ["열차를 타고 내리는 곳", "'승강'(타고 내림)과 '장'이 합쳐진 말이에요. 승강장 번호와 함께 나와요."], "gonghang": ["비행기가 뜨고 내리는 곳", "'공'(하늘)과 '항'(항구)이 합쳐진 말이에요. 인천공항과 김포공항이 대표적이에요."], "teomineol": ["버스가 출발하고 도착하는 큰 정류장", "영어 terminal을 한글로 적은 말이에요. 고속버스와 시외버스가 이곳에서 출발해요."], "gosokbeoseu": ["도시 사이를 빠르게 달리는 버스", "'고속'(빠른 속도)과 '버스'가 합쳐진 말이에요. 서울과 다른 도시를 오가는 장거리 버스예요."], "gicha": ["철길 위를 달리는 열차", "원래 '증기'로 달리던 차라는 뜻이에요. KTX는 고속열차이고, 표는 매표소나 앱에서 살 수 있어요."], "annae": ["길이나 정보를 알려 줌", "필요한 길이나 정보를 알려 준다는 뜻이에요. 역, 쇼핑몰, 관광지에 안내 데스크가 있어요."], "maepyoso": ["표를 파는 곳", "'매표'(표를 팖)와 '소'가 합쳐진 말이에요. 기차, 궁, 공연 표를 살 수 있어요."], "bogwanham": ["물건을 맡겨 두는 상자", "'보관'(맡아 둠)과 '함'(상자)이 합쳐진 말이에요. 역에서 짐을 잠깐 넣어 둘 수 있어요."], "heupyeonsil": ["담배를 피울 수 있는 방", "'흡연'(담배를 피움)과 '실'이 합쳐진 말이에요. 정해진 곳에서만 담배를 피울 수 있어요."], "suyusil": ["아기에게 젖이나 분유를 먹이는 방", "'수유'(젖을 먹임)와 '실'이 합쳐진 말이에요. 아기를 돌보는 사람이 쓸 수 있는 방이에요."], "juchajang": ["자동차를 세워 두는 곳", "'주차'와 '장'이 합쳐진 말이에요. 파란 P 표지 아래에 쓰여 있어요."], "wifi": ["무선 인터넷", "영어 Wi-Fi를 한글로 적은 말이에요. 카페와 역에서 무료 와이파이를 쉽게 찾을 수 있어요."], "bunsilmul": ["잃어버린 물건", "'분실'(잃어버림)과 '물'(물건)이 합쳐진 말이에요. 역이나 쇼핑몰의 분실물 센터에서 찾을 수 있어요."]};
+const CARD=Object.fromEntries(CARDS.map(c=>[c.id,c]));
+const DECK=Object.fromEntries(DECKS.map(d=>[d.id,d]));
+const STEPS=[1,3,7,14,30];
+
+/* ============ SIGN GENERATOR (text is rendered by code, so Hangul is always correct) ============ */
+const GFONT="font-family=\"Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif\" text-anchor=\"middle\"";
+let GEN_ID=0;
+const glen=t=>[...t].length;
+const lum=h=>{const n=parseInt(h.slice(1),16);return (n>>16)*.3+(n>>8&255)*.59+(n&255)*.11};
+const shade=(hex,a)=>{const n=parseInt(hex.slice(1),16);const f=v=>Math.max(0,Math.min(255,Math.round(v+a)));return '#'+[n>>16,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('')};
+function gT(x,y,fs,fill,t,o={}){return `<text x="${x}" y="${y}" font-size="${fs}" font-weight="${o.w||800}" fill="${fill}"${o.stroke?` stroke="${o.stroke}" stroke-width="${o.sw}" paint-order="stroke" stroke-linejoin="round"`:''}${o.op?` opacity="${o.op}"`:''} letter-spacing="${o.ls||0}" ${GFONT}>${t}</text>`}
+function gB(x,y,fs,n,ls=0){const w=n*fs+(n-1)*ls;return [x-w/2,y-fs*.84,w,fs*1.02]}
+const L=(c,w=7)=>`stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+const GI={
+ man:c=>`<circle cx="50" cy="16" r="11" fill="${c}"/><rect x="33" y="31" width="34" height="36" rx="9" fill="${c}"/><rect x="37" y="62" width="11" height="32" rx="4" fill="${c}"/><rect x="52" y="62" width="11" height="32" rx="4" fill="${c}"/>`,
+ woman:c=>`<circle cx="50" cy="16" r="11" fill="${c}"/><path d="M50 30 L74 72 H26Z" fill="${c}" stroke="${c}" stroke-width="8" stroke-linejoin="round"/><rect x="38" y="70" width="9" height="24" rx="4" fill="${c}"/><rect x="53" y="70" width="9" height="24" rx="4" fill="${c}"/>`,
+ wc:c=>`<g transform="translate(-24,0) scale(.9)">${GI.man(c)}</g><rect x="49" y="8" width="3" height="84" fill="${c}"/><g transform="translate(34,0) scale(.9)">${GI.woman(c)}</g>`,
+ stairs:c=>`<path d="M12 88 H34 V68 H54 V48 H74 V28 H92 V12 H66 V32 H46 V52 H26 V72 H12Z" fill="${c}"/>`,
+ elev:c=>`<rect x="18" y="8" width="64" height="84" rx="8" ${L(c)}/><path d="M50 20 L36 40 H64Z M50 80 L36 60 H64Z" fill="${c}"/>`,
+ run:c=>`<circle cx="62" cy="16" r="10" fill="${c}"/><g ${L(c,9)}><path d="M58 32 L48 58"/><path d="M58 36 L80 46"/><path d="M56 38 L38 40 L30 54"/><path d="M48 58 L66 74 L62 94"/><path d="M48 58 L34 72 L16 70"/></g>`,
+ in:c=>`<rect x="56" y="8" width="34" height="84" rx="3" ${L(c)}/><path d="M8 50 H58 M42 32 L60 50 L42 68" ${L(c,9)}/>`,
+ cig:c=>`<rect x="10" y="60" width="52" height="13" rx="3" fill="${c}"/><rect x="66" y="60" width="22" height="13" rx="3" fill="${c}"/><path d="M76 52 c-9-10 8-14 0-26" ${L(c,6)}/>`,
+ car:c=>`<path d="M10 66 V50 q0-8 8-8 H24 L34 24 H66 L76 42 H82 q8 0 8 8 V66Z" fill="${c}"/><circle cx="30" cy="70" r="10" fill="${c}" stroke="#fff" stroke-width="3"/><circle cx="70" cy="70" r="10" fill="${c}" stroke="#fff" stroke-width="3"/>`,
+ camera:c=>`<rect x="10" y="30" width="80" height="54" rx="9" fill="${c}"/><rect x="34" y="20" width="32" height="14" rx="4" fill="${c}"/><circle cx="50" cy="57" r="16" fill="#fff"/><circle cx="50" cy="57" r="9" fill="${c}"/>`,
+ P:c=>`<text x="50" y="84" font-size="100" font-weight="900" text-anchor="middle" fill="${c}" font-family="Arial,Helvetica,sans-serif">P</text>`,
+ bus:c=>`<rect x="12" y="16" width="76" height="62" rx="12" fill="${c}"/><rect x="20" y="26" width="60" height="22" rx="4" fill="#fff" opacity=".9"/><circle cx="30" cy="64" r="5" fill="#fff"/><circle cx="70" cy="64" r="5" fill="#fff"/><rect x="22" y="78" width="14" height="12" rx="3" fill="${c}"/><rect x="64" y="78" width="14" height="12" rx="3" fill="${c}"/>`,
+ train:c=>`<rect x="22" y="10" width="56" height="68" rx="16" fill="${c}"/><rect x="30" y="22" width="40" height="22" rx="5" fill="#fff" opacity=".9"/><circle cx="36" cy="62" r="5" fill="#fff"/><circle cx="64" cy="62" r="5" fill="#fff"/><path d="M32 78 L22 94 M68 78 L78 94" ${L(c)}/>`,
+ swap:c=>`<path d="M12 34 H82 M66 18 L84 34 L66 50 M88 68 H18 M34 52 L16 68 L34 84" ${L(c,9)}/>`,
+ info:c=>`<circle cx="50" cy="50" r="42" fill="${c}"/><circle cx="50" cy="28" r="6" fill="#fff"/><rect x="45" y="40" width="10" height="34" rx="3" fill="#fff"/>`,
+ locker:c=>`<rect x="14" y="14" width="72" height="76" rx="6" fill="none" stroke="${c}" stroke-width="6"/><path d="M50 14 V90 M14 52 H86" stroke="${c}" stroke-width="5"/><circle cx="40" cy="34" r="3" fill="${c}"/><circle cx="60" cy="34" r="3" fill="${c}"/><circle cx="40" cy="72" r="3" fill="${c}"/><circle cx="60" cy="72" r="3" fill="${c}"/>`,
+ baby:c=>`<rect x="36" y="32" width="28" height="56" rx="10" fill="${c}"/><rect x="42" y="14" width="16" height="16" rx="6" fill="${c}"/><path d="M44 52 H56 M44 64 H56" stroke="#fff" stroke-width="4" opacity=".7"/>`,
+ wifi:c=>`<path d="M8 40 a60 60 0 0 1 84 0 M22 54 a40 40 0 0 1 56 0 M36 68 a20 20 0 0 1 28 0" ${L(c,8)}/><circle cx="50" cy="82" r="6" fill="${c}"/>`,
+ sun:c=>`<g stroke="#FFC93C" stroke-width="6" stroke-linecap="round"><path d="M50 8V18M50 82V92M8 50H18M82 50H92M20 20L27 27M73 73L80 80M80 20L73 27M27 73L20 80"/></g><circle cx="50" cy="50" r="22" fill="#FFC93C"/>`,
+ cloud:c=>`<path d="M24 72 a17 17 0 0 1 3-33 a24 24 0 0 1 45 7 a15 15 0 0 1 -2 26z" fill="#EAF2FF"/>`,
+ rain:c=>`<path d="M24 56 a17 17 0 0 1 3-31 a24 24 0 0 1 45 6 a15 15 0 0 1 -2 25z" fill="#EAF2FF"/><g stroke="#6EC1FF" stroke-width="6" stroke-linecap="round"><path d="M32 68L28 82M50 68L46 86M68 68L64 82"/></g>`,
+ snow:c=>`<path d="M24 56 a17 17 0 0 1 3-31 a24 24 0 0 1 45 6 a15 15 0 0 1 -2 25z" fill="#EAF2FF"/><g fill="#CFE8FF"><circle cx="30" cy="74" r="5"/><circle cx="50" cy="84" r="5"/><circle cx="70" cy="74" r="5"/><circle cx="40" cy="92" r="3.5"/><circle cx="62" cy="92" r="3.5"/></g>`,
+ wind:c=>`<g fill="none" stroke="#EAF2FF" stroke-width="6" stroke-linecap="round"><path d="M10 36H60a10 10 0 1 0 -10 -10"/><path d="M10 54H78a12 12 0 1 1 -12 12"/><path d="M10 72H46a8 8 0 1 1 -8 8"/></g>`,
+ fog:c=>`<path d="M24 52 a17 17 0 0 1 3-31 a24 24 0 0 1 45 6 a15 15 0 0 1 -2 25z" fill="#DCE3EA"/><g stroke="#EAF2FF" stroke-width="6" stroke-linecap="round"><path d="M16 66H84M24 78H76M16 90H70"/></g>`,
+ dust:c=>`<path d="M24 56 a17 17 0 0 1 3-31 a24 24 0 0 1 45 6 a15 15 0 0 1 -2 25z" fill="#C9B79C"/><g fill="#8A6A3C"><circle cx="26" cy="70" r="3.5"/><circle cx="40" cy="80" r="4"/><circle cx="54" cy="70" r="3"/><circle cx="68" cy="82" r="4"/><circle cx="78" cy="70" r="3"/><circle cx="48" cy="92" r="3"/></g>`,
+ heat:c=>`<rect x="40" y="10" width="20" height="56" rx="10" fill="none" stroke="#EAF2FF" stroke-width="5"/><rect x="47" y="30" width="6" height="40" fill="#FF5A4A"/><circle cx="50" cy="76" r="15" fill="#FF5A4A"/><g stroke="#FFC93C" stroke-width="5" stroke-linecap="round"><path d="M76 14V20M76 40V46M62 30H68M84 30H90"/></g><circle cx="76" cy="30" r="6" fill="#FFC93C"/>`,
+ cold:c=>`<rect x="40" y="10" width="20" height="56" rx="10" fill="none" stroke="#EAF2FF" stroke-width="5"/><rect x="47" y="46" width="6" height="24" fill="#4FC3FF"/><circle cx="50" cy="76" r="15" fill="#4FC3FF"/><g stroke="#CFE8FF" stroke-width="4" stroke-linecap="round"><path d="M78 16V44M66 22L90 38M66 38L90 22"/></g>`,
+ typhoon:c=>`<g fill="none" stroke="#EAF2FF" stroke-width="7" stroke-linecap="round"><path d="M50 50 a5 5 0 1 1 5 5"/><path d="M55 55 a12 12 0 1 1 -12 -12"/><path d="M43 43 a20 20 0 1 1 20 20"/><path d="M63 63 a28 28 0 1 1 -28 -28"/></g>`,
+ key:c=>`<circle cx="28" cy="50" r="18" ${L(c,9)}/><path d="M44 50 H92 M76 50 V66 M88 50 V62" ${L(c,9)}/>`,
+ cup:c=>`<path d="M16 34 H70 V58 a22 22 0 0 1 -22 22 H38 a22 22 0 0 1 -22 -22Z" fill="${c}"/><path d="M70 40 h6 a10 10 0 0 1 0 22 h-6" ${L(c,6)}/><path d="M30 24 c-6-8 6-8 0-16 M46 24 c-6-8 6-8 0-16" ${L(c,5)}/><rect x="12" y="84" width="66" height="6" rx="3" fill="${c}"/>`,
+ cake:c=>`<path d="M10 80 V50 L90 34 V80Z" fill="${c}"/><path d="M10 50 L90 34" stroke="#fff" stroke-width="6" opacity=".6"/><circle cx="70" cy="26" r="7" fill="#e53935"/>`,
+ chicken:c=>`<circle cx="58" cy="38" r="26" fill="${c}"/><path d="M42 56 L20 80" ${L(c,10)}/><circle cx="14" cy="84" r="7" fill="${c}"/><circle cx="24" cy="90" r="6" fill="${c}"/>`,
+ bowl:c=>`<path d="M10 48 H90 a40 40 0 0 1 -80 0Z" fill="${c}"/><rect x="34" y="86" width="32" height="8" rx="3" fill="${c}"/><path d="M32 40 c-6-10 6-10 0-20 M52 40 c-6-10 6-10 0-20 M72 40 c-6-10 6-10 0-20" ${L(c,5)}/>`,
+ fish:c=>`<ellipse cx="46" cy="50" rx="34" ry="22" fill="${c}"/><path d="M74 50 L96 32 V68Z" fill="${c}"/><circle cx="30" cy="44" r="4" fill="#fff"/>`,
+ meat:c=>`<path d="M16 46 q0-24 32-24 q38 0 38 30 q0 28 -36 30 q-34 0 -34 -36Z" fill="${c}"/><circle cx="52" cy="50" r="11" fill="#fff" opacity=".5"/>`,
+ beer:c=>`<rect x="18" y="28" width="46" height="60" rx="6" fill="${c}"/><path d="M64 40 h10 a8 8 0 0 1 8 8 v14 a8 8 0 0 1 -8 8 h-10" ${L(c,8)}/><path d="M16 28 c0-16 50-16 50 0" fill="#fff" opacity=".9"/>`,
+ bottle:c=>`<rect x="40" y="6" width="20" height="16" rx="4" fill="${c}"/><path d="M40 20 H60 V34 q14 8 14 22 V90 H26 V56 q0-14 14-22Z" fill="${c}"/><rect x="34" y="52" width="32" height="24" fill="#fff" opacity=".35"/>`,
+ film:c=>`<rect x="10" y="22" width="80" height="56" rx="6" fill="${c}"/>`+[0,1,2,3,4].map(i=>`<rect x="${16+i*15}" y="26" width="8" height="8" fill="#fff" opacity=".8"/><rect x="${16+i*15}" y="66" width="8" height="8" fill="#fff" opacity=".8"/>`).join('')+`<path d="M42 40 L66 50 L42 60Z" fill="#fff"/>`,
+ mic:c=>`<rect x="36" y="8" width="28" height="44" rx="14" fill="${c}"/><path d="M24 40 a26 26 0 0 0 52 0" ${L(c)}/><rect x="46" y="64" width="8" height="18" fill="${c}"/><rect x="32" y="82" width="36" height="8" rx="4" fill="${c}"/>`,
+ monitor:c=>`<rect x="10" y="14" width="80" height="54" rx="6" fill="${c}"/><rect x="17" y="21" width="66" height="40" fill="#fff" opacity=".25"/><rect x="42" y="68" width="16" height="10" fill="${c}"/><rect x="28" y="78" width="44" height="8" rx="4" fill="${c}"/>`,
+ steam:c=>`<path d="M30 88 c-10-14 10-24 0-40 M50 88 c-10-14 10-24 0-40 M70 88 c-10-14 10-24 0-40" ${L(c,7)}/>`,
+ book:c=>`<path d="M10 22 H46 a4 4 0 0 1 4 4 V84 a4 4 0 0 0 -4 -4 H10Z M90 22 H54 a4 4 0 0 0 -4 4 V84 a4 4 0 0 1 4 -4 H90Z" fill="${c}"/>`,
+ frame:c=>`<rect x="12" y="16" width="76" height="68" rx="4" ${L(c,8)}/><path d="M22 74 L42 48 L56 64 L66 54 L80 74Z" fill="${c}"/><circle cx="68" cy="34" r="6" fill="${c}"/>`,
+ cart:c=>`<path d="M6 16 H22 L34 62 H78 L90 28 H28" ${L(c,8)}/><circle cx="40" cy="78" r="8" fill="${c}"/><circle cx="72" cy="78" r="8" fill="${c}"/>`,
+ bag:c=>`<rect x="20" y="36" width="60" height="54" rx="8" fill="${c}"/><path d="M36 38 v-10 a14 14 0 0 1 28 0 v10" ${L(c)}/>`,
+ plane:c=>`<path d="M50 6 L58 38 L94 58 V66 L58 56 L56 80 L68 88 V94 L50 90 L32 94 V88 L44 80 L42 56 L6 66 V58 L42 38Z" fill="${c}"/>`,
+ flower:c=>`<path d="M50 54 V94" ${L('#3a8a4a',7)}/><g fill="${c}"><circle cx="50" cy="22" r="14"/><circle cx="72" cy="38" r="14"/><circle cx="64" cy="62" r="14"/><circle cx="36" cy="62" r="14"/><circle cx="28" cy="38" r="14"/></g><circle cx="50" cy="46" r="9" fill="#FFD54F"/>`,
+ shirt:c=>`<path d="M34 12 L8 30 L22 48 L30 42 V90 H70 V42 L78 48 L92 30 L66 12 C62 24 38 24 34 12Z" fill="${c}"/>`,
+ cross:c=>`<path d="M38 10 H62 V38 H90 V62 H62 V90 H38 V62 H10 V38 H38Z" fill="${c}"/>`,
+ coin:c=>`<circle cx="50" cy="50" r="42" fill="${c}"/><text x="50" y="68" font-size="52" font-weight="900" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif">₩</text>`,
+ envelope:c=>`<rect x="8" y="22" width="84" height="58" rx="6" fill="${c}"/><path d="M10 26 L50 56 L90 26" fill="none" stroke="#fff" stroke-width="6"/>`,
+ scissors:c=>`<circle cx="28" cy="74" r="12" ${L(c,8)}/><circle cx="72" cy="74" r="12" ${L(c,8)}/><path d="M34 64 L74 12 M66 64 L26 12" ${L(c,8)}/>`,
+ glasses:c=>`<circle cx="28" cy="54" r="20" ${L(c,8)}/><circle cx="72" cy="54" r="20" ${L(c,8)}/><path d="M46 52 H54" ${L(c,8)}/>`,
+ bed:c=>`<rect x="8" y="50" width="84" height="22" rx="4" fill="${c}"/><rect x="8" y="30" width="12" height="54" rx="3" fill="${c}"/><rect x="24" y="36" width="26" height="14" rx="6" fill="#fff" opacity=".8"/><rect x="82" y="70" width="10" height="14" fill="${c}"/>`,
+ ticket:c=>`<path d="M8 28 H92 V44 a8 8 0 0 0 0 16 V76 H8 V60 a8 8 0 0 0 0 -16Z" fill="${c}"/><path d="M62 28 V76" stroke="#fff" stroke-width="3" stroke-dasharray="5 5"/>`,
+ tree:c=>`<circle cx="50" cy="34" r="26" fill="${c}"/><circle cx="30" cy="52" r="20" fill="${c}"/><circle cx="70" cy="52" r="20" fill="${c}"/><rect x="45" y="58" width="10" height="34" fill="#7a5230"/>`
+};
+GI.taxi=c=>`<rect x="36" y="6" width="28" height="13" rx="3" fill="${c}"/><g transform="translate(0,6)">${GI.car(c)}</g>`;
+function gIcon(name,x,y,s,col){const f=GI[name];return f?`<g transform="translate(${x-s/2},${y-s/2}) scale(${s/100})">${f(col)}</g>`:''}
+function gBack(s){
+  if(s.bgImage)return `<image href="${s.bgImage}" width="600" height="640" preserveAspectRatio="xMidYMid slice"/>`;
+  const dark=lum(s.wall)<90,l=dark?'#fff':'#000';
+  let o=`<rect width="600" height="640" fill="${s.wall}"/>`;
+  for(let y=30;y<600;y+=46)o+=`<rect y="${y}" width="600" height="2" fill="${l}" opacity=".06"/>`;
+  for(let r=0;r<13;r++)for(let x=(r%2)*60;x<600;x+=120)o+=`<rect x="${x}" y="${30+r*46}" width="2" height="46" fill="${l}" opacity=".05"/>`;
+  return o+`<rect y="590" width="600" height="60" fill="${dark?'#0a0b10':'#8f959d'}"/><rect y="590" width="600" height="6" fill="${dark?'#262a36':'#b5bbc3'}"/>`;
+}
+const propsRow=(pr,cx,cy,size,col)=>{const n=pr.length,gap=size+16,x0=cx-(n-1)*gap/2;return pr.map((p,i)=>gIcon(p,x0+i*gap,cy,size,col)).join('')};
+const GK={
+ plate:(s,n)=>{
+  if(s.icon){const fs=Math.min(112,340/n),y=486,c=s.c2;
+   return {svg:`<rect x="106" y="126" width="400" height="450" rx="30" fill="#000" opacity=".2"/><rect x="100" y="110" width="400" height="450" rx="30" fill="${s.c1}"/><rect x="114" y="124" width="372" height="422" rx="20" fill="none" stroke="${c}" stroke-width="3" opacity=".45"/>`+[[128,138],[472,138],[128,532],[472,532]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${c}" opacity=".5"/>`).join('')+gIcon(s.icon,300,235,s.icon==='wc'?210:180,c)+gT(300,y,fs,c,s.t),box:gB(300,y,fs,n)}}
+  const fs=Math.min(124,440/n),y=320+fs*.36;
+  return {svg:`<rect x="51" y="216" width="510" height="240" rx="26" fill="#000" opacity=".2"/><rect x="45" y="200" width="510" height="240" rx="26" fill="${s.c1}"/><rect x="60" y="215" width="480" height="210" rx="16" fill="none" stroke="${s.c2}" stroke-width="3" opacity=".45"/>`+gT(300,y,fs,s.c2,s.t),box:gB(300,y,fs,n)};
+ },
+ prohibit:(s,n)=>{const fs=Math.min(104,410/n),y=486,red='#D32F2F';
+  return {svg:`<rect x="294" y="320" width="12" height="290" fill="#8a9099"/><circle cx="300" cy="195" r="125" fill="#fff"/><circle cx="300" cy="195" r="112" fill="none" stroke="${red}" stroke-width="26"/>`+gIcon(s.icon,300,195,120,'#1b1b1b')+`<line x1="221" y1="116" x2="379" y2="274" stroke="${red}" stroke-width="24"/><rect x="80" y="370" width="440" height="170" rx="16" fill="#fff" stroke="${red}" stroke-width="8"/>`+gT(300,y,fs,red,s.t),box:gB(300,y,fs,n)}},
+ warn:(s,n)=>{const fs=Math.min(100,400/n),y=525,mk=lum(s.c1)>140?'#111':'#fff';
+  let sp='';for(let i=0;i<13;i++)sp+=`<path d="M${80+i*34} 410 h17 l-12 22 h-17z" fill="#111"/>`;
+  return {svg:`<path d="M300 40 L500 360 H100Z" fill="${s.c1}" stroke="#111" stroke-width="18" stroke-linejoin="round"/><rect x="288" y="150" width="24" height="110" rx="8" fill="${mk}"/><circle cx="300" cy="300" r="16" fill="${mk}"/><rect x="80" y="410" width="440" height="170" rx="16" fill="${s.c1}" stroke="#111" stroke-width="6"/>${sp}`+gT(300,y,fs,s.c2,s.t),box:gB(300,y,fs,n)}},
+ door:(s,n)=>{const fs=Math.min(78,300/n),y=345;
+  return {svg:`<rect x="50" y="30" width="500" height="570" rx="8" fill="#2b2f36"/><rect x="68" y="48" width="220" height="534" fill="#A9CBDD"/><rect x="312" y="48" width="220" height="534" fill="#A9CBDD"/><path d="M68 48 L160 48 L68 220Z M312 48 L420 48 L312 250Z M312 360 L532 140 L532 210 L312 430Z" fill="#fff" opacity=".22"/><rect x="258" y="270" width="14" height="190" rx="7" fill="#cfd4da" stroke="#8d949c" stroke-width="2"/><rect x="328" y="270" width="14" height="190" rx="7" fill="#cfd4da" stroke="#8d949c" stroke-width="2"/><rect x="100" y="246" width="400" height="136" rx="24" fill="${s.c1}"/><rect x="110" y="256" width="380" height="116" rx="16" fill="none" stroke="${s.c2}" stroke-width="3" opacity=".5"/>`+gT(300,y,fs,s.c2,s.t),box:gB(300,y,fs,n)}},
+ hanging:(s,n)=>{const fs=Math.min(100,240/n),y=320+fs*.36;
+  return {svg:`<rect x="60" y="40" width="480" height="550" rx="10" fill="#B9D3E2"/><rect x="60" y="40" width="480" height="550" rx="10" fill="none" stroke="#2b2f36" stroke-width="14"/><path d="M60 40 L190 40 L60 250Z" fill="#fff" opacity=".25"/><circle cx="300" cy="78" r="8" fill="#333"/><path d="M300 78 L190 195 M300 78 L410 195" stroke="#333" stroke-width="4" fill="none"/><rect x="156" y="206" width="300" height="270" rx="26" fill="#000" opacity=".2"/><rect x="150" y="190" width="300" height="270" rx="26" fill="${s.c1}"/><rect x="164" y="204" width="272" height="242" rx="18" fill="none" stroke="${s.c2}" stroke-width="3" opacity=".5"/><circle cx="190" cy="215" r="7" fill="#fff" opacity=".6"/><circle cx="410" cy="215" r="7" fill="#fff" opacity=".6"/>`+gT(300,y,fs,s.c2,s.t),box:gB(300,y,fs,n)}},
+ led:(s,n)=>{const pid='p'+(++GEN_ID),fs=Math.min(170,440/n),y=245+fs*.36,ls=6;
+  return {svg:`<defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0H6 M0 0V6" stroke="#000" stroke-width="1.8" opacity=".6"/></pattern></defs><rect x="24" y="116" width="552" height="258" rx="14" fill="#06070a" stroke="#3a3d46" stroke-width="8"/>`+gT(300,y,fs,s.c1,s.t,{stroke:s.c1,sw:18,op:.28,ls})+gT(300,y,fs,s.c1,s.t,{ls})+`<rect x="30" y="122" width="540" height="246" rx="10" fill="url(#${pid})"/><rect x="60" y="410" width="200" height="180" fill="#3a3524"/><rect x="72" y="422" width="176" height="156" fill="#ffd98a" opacity=".55"/><rect x="340" y="410" width="200" height="180" fill="#3a3524"/><rect x="352" y="422" width="176" height="156" fill="#ffd98a" opacity=".4"/>`,box:gB(300,y,fs,n,ls)}},
+ banner:(s,n)=>{const fs=Math.min(150,480/n),y=280+fs*.34,col=s.c2==='#FFFFFF'?'#D32F2F':s.c2;
+  let sp='';for(let i=0;i<14;i++)sp+=`<path d="M${24+i*40} 150 h20 l-8 14 h-20z" fill="#C62828" opacity=".8"/>`;
+  return {svg:`<rect x="40" y="0" width="14" height="600" fill="#6b7078"/><rect x="546" y="0" width="14" height="600" fill="#6b7078"/><path d="M47 30 V150 M553 30 V150" stroke="#333" stroke-width="4"/><rect x="30" y="156" width="552" height="260" rx="14" fill="#000" opacity=".18"/><rect x="24" y="150" width="552" height="260" rx="14" fill="${s.c1}" stroke="#C62828" stroke-width="10"/>${sp}`+gT(300,y,fs,col,s.t,{stroke:'#fff',sw:16})+`<path d="M60 380 l12-26 l12 26z M516 380 l12-26 l12 26z" fill="#C62828"/><rect x="70" y="450" width="200" height="140" fill="#cfc9bb"/><rect x="330" y="450" width="200" height="140" fill="#cfc9bb"/>`,box:gB(300,y,fs,n)}},
+ transit:(s,n)=>{const fs=Math.min(104,330/n),y=315+fs*.36;
+  return {svg:`<rect x="36" y="206" width="540" height="250" rx="22" fill="#000" opacity=".18"/><rect x="30" y="190" width="540" height="250" rx="22" fill="#fff" stroke="#c9ced6" stroke-width="3"/><path d="M52 190 H548 a22 22 0 0 1 22 22 V226 H30 V212 a22 22 0 0 1 22 -22z" fill="${s.c1}"/><circle cx="125" cy="330" r="64" fill="${s.c1}"/>`+gT(125,356,76,'#fff',s.num||'2',{w:900})+gT(372,y,fs,'#1b1f2a',s.t),box:gB(372,y,fs,n)}},
+ /* storefront scenes: sign + props that match the place */
+ weather:(s,n)=>{
+  const fs=Math.min(112,400/n),y=440,c1=s.c1||'#2F8CFF',temp=s.temp||'23°';
+  const glow=gT(300,y,fs,c1,s.t,{stroke:c1,sw:16,op:.3});
+  return {svg:`<rect x="0" y="0" width="600" height="590" fill="#9ED0FF"/><rect x="0" y="330" width="600" height="260" fill="#D3E8FA"/><g fill="#fff" opacity=".85"><ellipse cx="90" cy="60" rx="70" ry="18"/><ellipse cx="130" cy="48" rx="46" ry="16"/><ellipse cx="500" cy="100" rx="64" ry="16"/></g>`+
+   `<rect x="288" y="490" width="24" height="100" fill="#6b7078"/><rect x="250" y="580" width="100" height="14" rx="4" fill="#4b5058"/>`+
+   `<rect x="76" y="86" width="460" height="430" rx="30" fill="#000" opacity=".25"/><rect x="70" y="70" width="460" height="430" rx="30" fill="#0F1B33"/><rect x="70" y="70" width="460" height="62" rx="30" fill="${c1}"/><rect x="70" y="102" width="460" height="30" fill="${c1}"/><rect x="84" y="84" width="432" height="402" rx="20" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>`+
+   gT(130,118,40,'#fff',temp,{w:700})+gT(470,118,28,'#fff','Seoul',{w:600,op:.9})+gIcon(s.icon,300,270,200,'#fff')+glow+gT(300,y,fs,'#fff',s.t)+`<rect x="130" y="468" width="340" height="6" rx="3" fill="${c1}"/>`,box:gB(300,y,fs,n)};
+ },
+ store:(s,n)=>{
+  const dark=!!s.dark,deco=s.deco||'awning',pr=s.props||[],c1=s.c1,c2=s.c2||'#fff';
+  const fs=Math.min(104,430/n);let bandY=100,bandH=170,o='';
+  if(deco==='lanterns'){bandY=160;bandH=140}
+  if(deco==='tent'){bandY=210;bandH=110}
+  if(deco==='columns'){bandY=165;bandH=125}
+  if(deco==='roof'){bandY=190;bandH=120}
+  if(deco==='marquee'){bandY=90;bandH=170}
+  const y=bandY+bandH/2+fs*.36;
+  o+=`<rect x="14" y="40" width="572" height="550" fill="${dark?'#1d2030':(s.facade||'#F4EFE6')}"/>`;
+  const glow=dark?c1:'#fff';
+  if(deco==='tent'){
+    let w='';for(let i=0;i<10;i++)w+=`<path d="M300 66 L${10+i*58} 205 H${68+i*58}Z" fill="${i%2?'#fff':c1}"/>`;
+    o+=w+`<rect x="60" y="${bandY}" width="480" height="${bandH}" rx="10" fill="#5d4037"/>`+gT(300,y,fs,c2,s.t)
+      +`<rect x="50" y="440" width="500" height="46" rx="8" fill="#8d6e63"/><rect x="60" y="486" width="14" height="104" fill="#6d4c41"/><rect x="526" y="486" width="14" height="104" fill="#6d4c41"/>`+propsRow(pr,300,378,92,'#FFE0B2');
+    return {svg:o,box:gB(300,y,fs,n)};
+  }
+  if(deco==='roof'){
+    o+=`<path d="M0 170 Q300 60 600 170 L566 206 Q300 130 34 206Z" fill="#37474F"/><path d="M40 200 Q300 130 560 200" ${L('#263238',6)}/><rect x="90" y="${bandY+10}" width="420" height="${bandH-30}" rx="8" fill="${c1}"/><rect x="100" y="${bandY+20}" width="400" height="${bandH-50}" rx="4" fill="none" stroke="${c2}" stroke-width="3" opacity=".5"/>`+gT(300,y-6,fs,c2,s.t)
+      +`<rect x="70" y="330" width="460" height="260" fill="#8d6e63"/>`+[0,1,2].map(i=>`<rect x="${90+i*150}" y="350" width="130" height="220" fill="#f3e6c8"/><path d="M${90+i*150} 350 v220 M${155+i*150} 350 v220 M${90+i*150} 420 h130 M${90+i*150} 490 h130" stroke="#6d4c41" stroke-width="3"/>`).join('')+propsRow(pr,300,300,0,'#fff');
+    return {svg:o,box:gB(300,y-6,fs,n)};
+  }
+  /* lanterns */
+  if(deco==='lanterns')o+=[100,300,500].map(x=>`<path d="M${x} 40 V84" stroke="#333" stroke-width="3"/><rect x="${x-14}" y="82" width="28" height="8" rx="3" fill="#d4a017"/><ellipse cx="${x}" cy="118" rx="30" ry="36" fill="#D32F2F"/><path d="M${x-22} 100 q22 12 44 0 M${x-26} 120 q26 12 52 0 M${x-22} 140 q22 12 44 0" stroke="#7f1d1d" stroke-width="3" fill="none"/><rect x="${x-14}" y="150" width="28" height="8" rx="3" fill="#d4a017"/>`).join('');
+  /* pediment for columns */
+  if(deco==='columns'){
+    o+=`<path d="M24 165 L300 62 L576 165Z" fill="${shade(c1,-25)}"/><path d="M60 158 L300 74 L540 158Z" fill="none" stroke="#fff" stroke-width="3" opacity=".4"/>`+gIcon(pr[0]||'info',300,128,56,'#fff');
+  }
+  /* sign band */
+  if(dark){
+    o+=`<rect x="30" y="${bandY}" width="540" height="${bandH}" rx="22" fill="none" stroke="${c1}" stroke-width="18" opacity=".2"/><rect x="30" y="${bandY}" width="540" height="${bandH}" rx="22" fill="none" stroke="${c1}" stroke-width="5"/>`+gT(300,y,fs,c1,s.t,{stroke:c1,sw:16,op:.25})+gT(300,y,fs,'#fff',s.t,{stroke:c1,sw:2.5});
+  }else{
+    o+=`<rect x="36" y="${bandY+14}" width="540" height="${bandH}" rx="16" fill="#000" opacity=".18"/><rect x="30" y="${bandY}" width="540" height="${bandH}" rx="16" fill="${c1}"/><rect x="44" y="${bandY+14}" width="512" height="${bandH-28}" rx="10" fill="none" stroke="${c2}" stroke-width="3" opacity=".5"/>`+gT(300,y,fs,c2,s.t);
+  }
+  if(deco==='marquee'){for(let i=0;i<15;i++)o+=`<circle cx="${44+i*37.5}" cy="${bandY+9}" r="5" fill="#FFE082"/><circle cx="${44+i*37.5}" cy="${bandY+bandH-9}" r="5" fill="#FFE082"/>`}
+  const lower=bandY+bandH;
+  if(deco==='columns'){
+    for(let i=0;i<5;i++)o+=`<rect x="${52+i*110}" y="${lower+10}" width="40" height="${590-lower-10}" fill="${dark?'#2a2d3a':'#E9E3D6'}"/><rect x="${46+i*110}" y="${lower+6}" width="52" height="10" fill="#cfc8b8"/>`;
+    o+=`<rect x="250" y="${lower+90}" width="100" height="${590-lower-90}" rx="4" fill="${dark?'#2a2d3a':'#4e4a42'}"/><rect x="258" y="${lower+98}" width="84" height="${590-lower-98}" fill="#ffe9a8" opacity=".5"/>`;
+  }else{
+    if(deco==='awning'||deco==='lanterns'||deco==='marquee'){
+      if(deco!=='marquee')for(let i=0;i<8;i++)o+=`<path d="M${30+i*67.5} ${lower} h67.5 l-8 40 h-51.5z" fill="${i%2?(dark?'#2a2d3a':c1):'#fff'}" opacity=".92"/>`;
+    }
+    const wy=lower+(deco==='marquee'?24:50),wh=590-wy-20;
+    if(deco==='marquee'){
+      o+=[[40,'#3949AB'],[200,'#00897B'],[360,'#C62828']].map(([x,c])=>`<rect x="${x}" y="${wy}" width="150" height="${wh}" rx="6" fill="${c}"/><rect x="${x+8}" y="${wy+8}" width="134" height="${wh-16}" fill="#fff" opacity=".12"/>`+gIcon('film',x+75,wy+wh/2,70,'#fff')).join('');
+    }else{
+      o+=`<rect x="40" y="${wy}" width="310" height="${wh}" rx="8" fill="${s.water?'#5BB5E8':(dark?'#2c3042':'#BFD9E8')}"/><rect x="40" y="${wy}" width="310" height="${wh}" rx="8" fill="${dark?c1:'#ffe9a8'}" opacity="${dark?.1:.3}"/>`+propsRow(pr,195,wy+wh/2,Math.min(110,wh*.6),dark?c1:(s.water?'#F4F9FF':shade(c1,-10)));
+      o+=`<rect x="378" y="${wy+10}" width="190" height="${wh+10}" rx="8" fill="${dark?'#2a2d3a':'#5d4a3a'}"/><rect x="390" y="${wy+22}" width="166" height="${wh-14}" rx="4" fill="#ffe9a8" opacity=".5"/>`;
+    }
+  }
+  return {svg:o,box:gB(300,y,fs,n)};
+ },
+ chalk:(s,n)=>{const fs=Math.min(84,290/n),y=430;
+  return {svg:`<rect x="14" y="40" width="572" height="400" fill="#f1e8d6"/><rect x="40" y="70" width="330" height="330" rx="10" fill="#cfe3ee" opacity=".7"/>`+[120,210].map((x,i)=>gIcon('tree',x,330,100,'#6aa86d')).join('')+`<path d="M170 540 L136 604 M430 540 L464 604" stroke="#7b5a34" stroke-width="16" stroke-linecap="round"/><rect x="118" y="132" width="364" height="420" rx="12" fill="${s.c1}" stroke="#8a5a2b" stroke-width="20"/>`+gIcon(s.icon||'cup',300,250,120,'#F5F1E6')+`<path d="M170 342 q130 18 260 0" ${L('#F5F1E6',4)} opacity=".7"/><path d="M168 470 h26 M406 470 h26 M200 500 l8 -10 l8 10 M384 500 l8 -10 l8 10" ${L('#F5F1E6',3)} opacity=".6"/>`+gT(300,y,fs,'#F5F1E6',s.t),box:gB(300,y,fs,n)}},
+ park:(s,n)=>{const fs=Math.min(110,360/n),y=395;
+  return {svg:`<rect x="0" y="0" width="600" height="400" fill="#BFE3F5"/><ellipse cx="150" cy="420" rx="300" ry="110" fill="#8BC34A"/><ellipse cx="470" cy="440" rx="320" ry="120" fill="#7CB342"/><rect y="500" width="600" height="140" fill="#9ccc65"/>`+gIcon('tree',90,300,190,'#2E7D32')+gIcon('tree',500,310,170,'#388E3C')+`<rect x="130" y="450" width="14" height="140" fill="#5d4037"/><rect x="456" y="450" width="14" height="140" fill="#5d4037"/><rect x="100" y="300" width="400" height="200" rx="14" fill="#000" opacity=".15"/><rect x="94" y="290" width="412" height="200" rx="14" fill="${s.c1||'#6D4C41'}"/><rect x="108" y="304" width="384" height="172" rx="8" fill="none" stroke="#F7E9CF" stroke-width="3" opacity=".5"/>`+gT(300,y+30,fs,'#F7E9CF',s.t),box:gB(300,y+30,fs,n)}},
+ sky:(s,n)=>{const fs=Math.min(104,330/n),y=470;
+  return {svg:`<rect x="0" y="0" width="600" height="590" fill="#9ED3F5"/><ellipse cx="130" cy="110" rx="80" ry="26" fill="#fff" opacity=".9"/><ellipse cx="480" cy="80" rx="70" ry="22" fill="#fff" opacity=".9"/>`+gIcon('plane',380,180,200,'#ECEFF1')+`<rect y="540" width="600" height="100" fill="#78909C"/><rect x="60" y="300" width="480" height="240" rx="10" fill="#CFD8DC"/><rect x="80" y="320" width="440" height="60" fill="#90A4AE"/><rect x="100" y="400" width="400" height="140" fill="#B0BEC5"/><rect x="60" y="400" width="480" height="150" rx="14" fill="#000" opacity=".12"/><rect x="100" y="420" width="400" height="120" rx="14" fill="${s.c1}"/>`+gT(300,y+8,fs,'#fff',s.t),box:gB(300,y+8,fs,n)}}
+};
+function genScene(spec){
+  const s=Object.assign({kind:'plate',t:'입구',icon:'',c1:'#1F3A5F',c2:'#FFFFFF',wall:'#E6E1D6'},spec);
+  if(spec.kind==='transit'&&!spec.wall)s.wall='#DDE3E8';
+  const n=glen(s.t),r=(GK[s.kind]||GK.plate)(s,n);
+  return {w:600,h:640,svg:gBack(s)+r.svg,boxes:[r.box],bg:s.bgImage?`url(${s.bgImage})`:s.wall};
+}
+function sceneOf(c){
+  if(c.gen){const g=genScene(Object.assign({t:c.h},c.gen));return {w:g.w,h:g.h,inner:g.svg,boxes:g.boxes,bg:g.bg,crop:c.crop||[0,0,g.w,g.h]}}
+  const im=IMGS[c.img];
+  return {w:im.w,h:im.h,inner:`<image href="${im.src}" width="${im.w}" height="${im.h}"/>`,boxes:c.boxes,bg:`url(${im.src})`,crop:c.crop};
+}
+
+/* ============ REAL AI PHOTOS: files dropped into img/real/<card id>.(webp|jpg|png) replace the drawn scene ============ */
+const REAL_EXT=['webp','jpg','png'];
+let BOXES={};
+try{BOXES=JSON.parse(localStorage.getItem('gantan-boxes')||'{}')}catch(e){}
+const DEFAULT_BOX=[0.14,0.1,0.72,0.2];
+function boxesOf(id){const b=BOXES[id];if(!b)return [DEFAULT_BOX];return typeof b[0]==='number'?[b]:b}
+function applyReal(c,info){
+  if(!c.orig)c.orig={img:c.img,boxes:c.boxes,crop:c.crop,gen:c.gen};
+  IMGS['real_'+c.id]=info;c.img='real_'+c.id;c.gen=undefined;c.crop=[0,0,info.w,info.h];c.real=true;
+  c.boxes=boxesOf(c.id).map(b=>[b[0]*info.w,b[1]*info.h,b[2]*info.w,b[3]*info.h]);
+}
+function probeReal(c){return new Promise(res=>{let i=0;const next=()=>{if(i>=REAL_EXT.length)return res(false);const src='img/real/'+c.id+'.'+REAL_EXT[i++];const im=new Image();im.onload=()=>{applyReal(c,{src,w:im.naturalWidth,h:im.naturalHeight});res(true)};im.onerror=next;im.src=src};next()})}
+async function loadReal(){
+  try{const r=await fetch('img/real/boxes.json');if(r.ok){const j=await r.json();BOXES=Object.assign({},j,BOXES)}}catch(e){}
+  const hits=await Promise.all(CARDS.map(probeReal));return hits.filter(Boolean).length;
+}
+
+/* ============ SIGN VIEW WITH SPOTLIGHT ============ */
+let _u=0;
+function rr(x,y,w,h,r){return `M${x+r} ${y}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${h-2*r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w-2*r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h-2*r)}a${r} ${r} 0 0 1 ${r} ${-r}z`}
+function sign(c,o={}){
+  const sc=sceneOf(c),[cx,cy,cw,ch]=sc.crop,pad=Math.max(4,cw/80);
+  const padB=b=>[b[0]-pad,b[1]-pad,b[2]+2*pad,b[3]+2*pad];
+  const bx=sc.boxes.map(padB);
+  const r=pad*1.3,sw=Math.max(2,cw/120),id='k'+(++_u);
+  let layer='',chip='';
+  if(o.quiz){
+    const FF="font-family=\"Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif\" font-weight=\"900\" text-anchor=\"middle\" dominant-baseline=\"central\"";
+    const n=[...c.h].length;
+    const grow=b=>[b[0]-pad*1.6,b[1]-pad*.8,b[2]+pad*3.2,b[3]+pad*1.6];
+    const list=(c.noMask?[]:bx.map((b,i)=>[grow(b),i===0?o.hint:null,i===0])).concat((c.mask||[]).map(m=>[grow(padB(m)),null,false]));
+    layer=list.map(([b,label,main])=>{
+      const txt=label||(main?'?'.repeat(Math.min(n,6)):'?'),len=[...txt].length;
+      const fs=Math.min(b[3]*.72,b[2]/Math.max(1,len)*(label?.95:1.1)),ls=label?fs*.12:fs*.18;
+      return `<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="${r}" fill="#0f1218" fill-opacity="1" stroke="#fff" stroke-opacity=".5" stroke-width="${sw}" stroke-dasharray="${sw*3} ${sw*2}"/><text x="${b[0]+b[2]/2}" y="${b[1]+b[3]/2}" font-size="${fs}" fill="${label?'#FFD23F':'#fff'}" ${FF} letter-spacing="${ls}">${txt}</text>`}).join('');
+    if(c.noMask&&o.hint)chip=`<div class="qchip">${o.hint}</div>`;
+  }else{
+    const dim='M0 0H'+sc.w+'V'+sc.h+'H0Z'+bx.map(b=>rr(b[0],b[1],b[2],b[3],r)).join('');
+    layer=`<path d="${dim}" fill="#000" fill-opacity=".55" fill-rule="evenodd"/>`+bx.map(b=>`<path d="${rr(b[0],b[1],b[2],b[3],r)}" fill="none" stroke="#FFD23F" stroke-width="${sw*3.2}" stroke-opacity=".3"/><path class="hl" d="${rr(b[0],b[1],b[2],b[3],r)}" fill="none" stroke="#FFD23F" stroke-width="${sw}"/>`).join('');
+  }
+  return `<div class="ph"><div class="phbg" style="background:${sc.bg};background-size:cover;background-position:center"></div>
+  <svg class="sign" viewBox="${cx} ${cy} ${cw} ${ch}" preserveAspectRatio="xMidYMid meet"><defs><clipPath id="${id}"><rect x="${cx}" y="${cy}" width="${cw}" height="${ch}"/></clipPath></defs>
+  <g clip-path="url(#${id})">${sc.inner}${layer}</g></svg>${chip}</div>`;
+}
+
+/* ============ ICONS ============ */
+const P={
+ check:'M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z',
+ close:'M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z',
+ star:'M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z',
+ undo:'M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z',
+ vol:'M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z',
+ home:'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',
+ back:'M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z',
+ next:'M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z',
+ gear:'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z',
+ chart:'M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z',
+ rank:'M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z',
+ quiz:'M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z',
+ cards:'M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm1.5 4v2H15.5V7zm0 4v2h7v-2z',
+ flame:'M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z'
+};
+const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24"><path d="${P[n]}"/></svg>`;
+
+/* ============ STATE ============ */
+const KEY='gantan-design-v4';
+const defaults=()=>({inq:[],stats:{click:{},right:{},wrong:{}},onboarded:false,level:'little',picked:[],prog:{},bm:{},day:0,days:{},newToday:{},best:0,
+  set:{goal:10,newPerDay:10,quiz:'sometimes',autoplay:false,haptics:true,theme:'system',lang:'en'}});
+let S=defaults();
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(defaults(),JSON.parse(r))}catch(e){}
+if(!S.stats)S.stats={click:{},right:{},wrong:{}};
+if(!S.inq)S.inq=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function countStat(kind,id){const m=S.stats[kind];m[id]=(m[id]||0)+1;save()}
+const $=s=>document.querySelector(s);
+const app=$('#app'),phone=$('#phone');
+function applyTheme(){
+  const t=S.set.theme;const dark=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme=dark?'dark':'light';
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyTheme);
+applyTheme();
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2000)}
+function buzz(){if(S.set.haptics)try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}}
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const activeDecks=()=>S.picked.length?S.picked:DECKS.map(d=>d.id);
+const dayLabel=o=>new Date(Date.now()+(S.day+o)*864e5).toLocaleDateString('en',{weekday:'short'});
+
+function streak(){let d=S.day;if(!S.days[d])d--;let n=0;while(S.days[d]>0){n++;d--}if(n>S.best)S.best=n;return n}
+function deckStat(id){const cs=CARDS.filter(c=>c.deck===id);let k=0,l=0;cs.forEach(c=>{const p=S.prog[c.id];if(!p)return;p.st==='known'?k++:l++});return{total:cs.length,known:k,learning:l,fresh:cs.length-k-l}}
+function buildQueue(o={}){
+  const day=S.day;
+  if(o.bookmarks)return CARDS.filter(c=>S.bm[c.id]).sort((a,b)=>S.bm[b.id]-S.bm[a.id]).map(c=>c.id);
+  const pool=CARDS.filter(c=>o.deck?c.deck===o.deck:activeDecks().includes(c.deck));
+  if(o.practice)return shuffle(pool).slice(0,10).map(c=>c.id);
+  const due=pool.filter(c=>S.prog[c.id]&&S.prog[c.id].due<=day).slice(0,30);
+  const room=Math.max(0,S.set.newPerDay-(S.newToday[day]||0));
+  const fresh=pool.filter(c=>!S.prog[c.id]).slice(0,room);
+  const q=[];let i=0,j=0;
+  while(i<due.length||j<fresh.length){for(let k=0;k<3&&i<due.length;k++)q.push(due[i++].id);if(j<fresh.length)q.push(fresh[j++].id)}
+  return q;
+}
+
+/* ============ ROUTER ============ */
+const R={},AFTER={};let hist=[],cur=null;
+function go(name,p={},replace=false){
+  if(cur&&!replace&&!p.noHist)hist.push(cur);
+  cur={name,p};
+  app.innerHTML='';
+  const el=document.createElement('div');
+  el.className='screen '+(R[name].cls||'')+(p.anim===false?'':' enter');
+  el.innerHTML=R[name](p);app.appendChild(el);
+  $('#sb').classList.toggle('on-primary',name==='splash');$('#menubtn')&&$('#menubtn').classList.toggle('on-primary',name==='splash');$('#homebtn')&&$('#homebtn').classList.toggle('on-primary',name==='splash');
+  AFTER[name]&&AFTER[name](el,p);
+}
+function back(){const h=hist.pop();if(h)go(h.name,Object.assign({},h.p,{noHist:true,anim:false}));else go('home',{noHist:true})}
+const tab=(a)=>`<nav class="tabbar">
+ <button class="${a==='home'?'on':''}" data-act="tab" data-t="home">${ic('home')}<span class="cap">Home</span></button>
+ <button class="${a==='rank'?'on':''}" data-act="tab" data-t="rank">${ic('rank')}<span class="cap">Ranking</span></button>
+ <button class="${a==='quiz'?'on':''}" data-act="tab" data-t="quiz">${ic('quiz')}<span class="cap">Quiz</span></button>
+ <button class="${a==='progress'?'on':''}" data-act="tab" data-t="progress">${ic('chart')}<span class="cap">My progress</span></button></nav>`;
+
+/* ----- S-01 splash ----- */
+R.splash=()=>`<div class="logo">간판</div><div class="tl">간판탐지</div><div class="body" style="opacity:.85">Read the signs of Korea</div>`;
+R.splash.cls='splash';
+AFTER.splash=()=>{setTimeout(()=>{if(cur.name==='splash')go(S.onboarded?'home':'onb1',{},true)},1200)};
+
+/* ----- onboarding ----- */
+const dots=n=>`<div class="dots">${[0,1,2].map(i=>`<i class="${i===n?'on':''}"></i>`).join('')}</div>`;
+R.onb1=()=>`<div class="onb" style="display:flex;flex-direction:column;flex:1">
+ <div class="row" style="justify-content:flex-end;height:48px"><button class="btn txt" style="width:auto;padding:0 8px" data-act="go" data-to="onb3">Skip</button></div>
+ <div class="hero"><div style="width:300px;height:300px;border-radius:32px;overflow:hidden;box-shadow:var(--shadow)">${sign(CARD.yakguk)}</div>
+ <h1 class="tl" style="margin-top:12px">Read the signs of Korea</h1><p class="body ts">Learn real Korean signs in minutes. Swipe to learn.</p></div>
+ ${dots(0)}<button class="btn pri" data-act="go" data-to="onb2">Next</button></div>`;
+R.onb2=()=>`<div class="onb" style="display:flex;flex-direction:column;flex:1;padding-bottom:calc(var(--safe-bot) + 20px)">
+ <div class="row between" style="height:48px"><span></span><button class="btn txt" style="width:auto;padding:0 8px" data-act="go" data-to="onb3">Skip</button></div>
+ <p class="tm" style="text-align:center;margin-bottom:6px">Swipe right if you know it.<br>Left if you don't.</p>
+ <div class="stage" style="margin:8px 0 0" id="stage"></div>
+ <div class="row between" style="padding:10px 6px;font-weight:700"><span style="color:var(--unknown)">← Don't know</span><span style="color:var(--bookmark)">↑ Like</span><span style="color:var(--known)">Know →</span></div>
+ ${dots(1)}<button class="btn pri" id="onb2next" disabled data-act="go" data-to="onb3">Next</button></div>`;
+AFTER.onb2=()=>{ses={demo:true,q:['yakguk','sikdang','chulgu'],n:0,hist:null,handled:new Set(),init:new Set(),know:0,again:0,saved:0,againIds:[]};renderStage()};
+R.onb3=()=>`<div class="onb" style="display:flex;flex-direction:column;flex:1;overflow:auto">
+ <div style="height:24px"></div><h1 class="tl">What do you want to read first?</h1><p class="body ts" style="margin:6px 0 14px">Pick up to 3 topics.</p>
+ <div class="seg" id="lvseg"><button data-act="lvl" data-v="little" class="${S.level==='little'?'on':''}">I read a little Hangul</button><button data-act="lvl" data-v="most" class="${S.level==='most'?'on':''}">I read most Hangul</button></div>
+ <div class="grid2" style="margin:14px 0">${DECKS.map(d=>`<button class="pick ${S.picked.includes(d.id)?'on':''}" data-act="pick" data-id="${d.id}"><span style="font-size:28px">${d.icon}</span><b>${d.name}</b><span class="cap ts">${CARDS.filter(c=>c.deck===d.id).length} signs · Level ${d.lv}</span></button>`).join('')}</div>
+ <div style="flex:1"></div>${dots(2)}<button class="btn pri" data-act="finish" ${S.picked.length?'':'disabled'}>Start learning</button></div>`;
+
+/* ----- S-10 home ----- */
+function deckCard(d){const st=deckStat(d.id);return `<button class="dcard" data-act="deck" data-id="${d.id}">
+ <div class="th">${sign(CARDS.find(c=>c.deck===d.id))}</div>
+ <div class="bd"><div class="tm" style="font-size:16px;line-height:22px">${d.icon} ${d.name}</div>
+ <div class="bar"><i style="width:${st.known/st.total*100}%"></i></div>
+ <div class="row between cap ts"><span>${st.known}/${st.total}</span><span class="lv">${[1,2,3].map(i=>`<i class="${i<=d.lv?'on':''}"></i>`).join('')}</span></div></div></button>`}
+function ring(done,goal,size=84){const r=size/2-8,c=2*Math.PI*r,f=Math.min(1,done/goal);const ok=done>=goal;
+ return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--divider)" stroke-width="9"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${ok?'var(--known)':'var(--primary)'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c*f} ${c}" transform="rotate(-90 ${size/2} ${size/2})"/>
+ <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-weight="700" font-size="${ok?24:17}" fill="var(--tp)">${ok?'✓':done+'/'+goal}</text></svg>`}
+/* ----- S-10 home (marketplace-style) ----- */
+const HOME={chip:'all'};
+const DECK_COLOR={door:'#2F6FED',rule:'#E5484D',weather:'#4DA3FF',shop:'#F5A524',cafe:'#8B5E3C',food:'#E8452C',fun:'#8E44AD',shopping:'#2E8B57',service:'#00A6A6',stay:'#C28A2C',move:'#1D6FD8',info:'#546E7A'};
+const DECK_SHORT={door:'Notices',rule:'Warnings',weather:'Weather',shop:'Deals',cafe:'Cafés',food:'Food',fun:'Fun',shopping:'Shopping',service:'Health',stay:'Stay',move:'Transit',info:'Info'};
+const POPULAR=['hwajangsil','ipgu','yeongeopjung','yakguk','kape','pyeonuijeom','jihacheol','geumyeon','chulgu','sikdang','byeongwon','isipsasi','yeok','noraebang','yeonghwagwan','wifi'];
+const HEART_ON='M12 21s-7-4.35-9.5-8.5C.5 9 2.5 5 6.5 5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3 4 0 6 4 4 7.5C19 16.65 12 21 12 21z';
+const heartSvg=on=>`<svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="${HEART_ON}" fill="${on?'#E5484D':'none'}" stroke="${on?'#E5484D':'currentColor'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const SEARCH_P='M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z';
+const ALIAS={hwajangsil:'toilet bathroom wc lavatory loo',yakguk:'drugstore chemist medicine',yak:'drug pill',pyeonuijeom:'convenience store cu gs25 7-eleven',chulgu:'exit way out',ipgu:'entrance way in',jihacheol:'metro subway train',yeok:'station',taeksi:'cab taxi',kape:'coffee cafe',byeongwon:'hospital doctor clinic',eunhaeng:'bank atm money',hwanjeon:'money exchange',wifi:'wi-fi internet',isipsasi:'24 hours all night',yeongeopjung:'open',junbijung:'closed',hyumu:'closed day off',geumyeon:'smoking',gonghang:'airport plane flight'};
+const homeList=chip=>chip==='all'?POPULAR.map(i=>CARD[i]).filter(Boolean):CARDS.filter(c=>c.deck===chip);
+const homeCard=c=>`<div class="hcard"><button class="him" data-act="peek" data-id="${c.id}" aria-label="${c.en}">${sign(c)}</button><button class="hheart" data-act="heart" data-id="${c.id}" aria-label="Like ${c.en}">${heartSvg(!!S.bm[c.id])}</button><div class="hb"><div class="hh">${c.h}</div><div class="bs ts">${c.en}</div></div></div>`;
+function homePop(){
+  const t=document.getElementById('home-pop-title'),g=document.getElementById('home-pop');if(!g)return;
+  const l=homeList(HOME.chip);
+  t.textContent=HOME.chip==='all'?"Let's Learn Sign Words":DECK[HOME.chip].name;
+  g.innerHTML=l.slice(0,8).map(homeCard).join('');
+}
+R.home=()=>{
+  const done=S.days[S.day]||0,goal=S.set.goal,q=buildQueue(),sk=streak();
+  const first=!Object.keys(S.prog).length;
+  const cover=CARD[q[0]]||CARD.hwajangsil;
+  const chips=[['all','All'],...DECKS.map(d=>[d.id,DECK_SHORT[d.id]])];
+  return `<div class="scroll" style="padding-top:8px">
+  <label class="hsearch">${`<svg class="ic" viewBox="0 0 24 24"><path d="${SEARCH_P}"/></svg>`}<input id="hq" type="search" placeholder="Search signs, e.g. toilet or 카페" autocomplete="off" aria-label="Search signs"></label>
+  <div id="home-res" style="display:none;margin-top:8px"></div>
+  <div id="home-main">
+  <div class="hchips" id="hchips">${chips.map(c=>`<button class="hchip ${HOME.chip===c[0]?'on':''}" data-act="hchip" data-id="${c[0]}">${c[1]}</button>`).join('')}</div>
+  <div class="hcar" id="hcar">
+  <button class="hbanner" data-act="today" ${q.length?'':'disabled'}>
+    <div class="hbt"><span class="hbtag">${first?'Welcome':'Today'}</span>
+      <div class="hbh">${q.length?(first?'Learn your first '+q.length+' signs':q.length+' signs are waiting for you'):'All done for today!'}</div>
+      <div class="bs" style="opacity:.75;margin-top:6px">${done}/${goal} today · 🔥 ${sk}-day streak</div></div>
+    <div class="hbimg">${sign(cover)}</div>
+  </button>
+  <button class="hbanner hb2" data-act="tab" data-t="quiz"><div class="hbt"><span class="hbtag">Quiz</span><div class="hbh">Can you read the sign?</div><div class="bs" style="opacity:.75;margin-top:6px">Names are hidden. Hints after 20 seconds.</div></div><div class="hbimg">${sign(CARD.kape,{quiz:true})}</div></button>
+  <button class="hbanner hb3" data-act="deck" data-id="weather"><div class="hbt"><span class="hbtag">New</span><div class="hbh">Weather signs are here</div><div class="bs" style="opacity:.75;margin-top:6px">Rain, snow, fine dust and more.</div></div><div class="hbimg">${sign(CARD.misemeonji)}</div></button>
+  </div>
+  <div class="hdots" id="hdots"><button class="hdot on" aria-label="Slide 1"></button><button class="hdot" aria-label="Slide 2"></button><button class="hdot" aria-label="Slide 3"></button></div>
+  <div class="hsec"><h2>Korean Learning Hub</h2><button class="hmore" data-act="go" data-to="decks" aria-label="All decks">${ic('next')}</button></div>
+  <div class="hbrands">${DECKS.slice(0,8).map(d=>`<button class="hbrand" data-act="deck" data-id="${d.id}"><i style="background:${DECK_COLOR[d.id]}">${d.icon}</i><span>${DECK_SHORT[d.id]}</span></button>`).join('')}</div>
+  <div class="hsec"><h2 id="home-pop-title">Let's Learn Sign Words</h2><button class="hmore" data-act="go" data-to="popular" aria-label="More signs">${ic('next')}</button></div>
+  <div class="hpop" id="home-pop"></div>
+  </div></div>${tab('home')}`};
+R.home.cls='home';
+const HC={t:null,last:0};
+function homeCarousel(){
+  const car=document.getElementById('hcar');if(!car)return;
+  const slides=[...car.children],dots=[...document.querySelectorAll('#hdots .hdot')];
+  const step=()=>slides[1].offsetLeft-slides[0].offsetLeft;
+  const idx=()=>Math.max(0,Math.min(slides.length-1,Math.round(car.scrollLeft/step())));
+  const setDots=()=>{const i=idx();dots.forEach((d,k)=>d.classList.toggle('on',k===i))};
+  car.addEventListener('scroll',setDots,{passive:true});
+  car.addEventListener('pointerdown',()=>{HC.last=Date.now()});
+  car.addEventListener('touchstart',()=>{HC.last=Date.now()},{passive:true});
+  dots.forEach((d,k)=>d.addEventListener('click',()=>{HC.last=Date.now();car.scrollTo({left:k*step(),behavior:'smooth'})}));
+  clearInterval(HC.t);
+  HC.t=setInterval(()=>{
+    if(!document.body.contains(car)){clearInterval(HC.t);return}
+    if(Date.now()-HC.last<7000||DRAG.active)return;
+    car.scrollTo({left:((idx()+1)%slides.length)*step(),behavior:'smooth'});
+  },5000);
+  setDots();
+}
+AFTER.home=()=>{
+  homePop();homeCarousel();
+  const inp=document.getElementById('hq');
+  inp.addEventListener('input',()=>{
+    const t=inp.value.trim().toLowerCase(),main=document.getElementById('home-main'),res=document.getElementById('home-res');
+    if(!t){main.style.display='';res.style.display='none';return}
+    const hits=CARDS.filter(c=>c.h.includes(t)||c.rom.toLowerCase().includes(t)||c.en.toLowerCase().includes(t)||DECK[c.deck].name.toLowerCase().includes(t)||(ALIAS[c.id]||'').includes(t)||(LANG==='ko'&&((CARD_KO[c.id]||[''])[0]).includes(t))).slice(0,30);
+    main.style.display='none';res.style.display='';
+    res.innerHTML=hits.length?hits.map(c=>`<button class="item" data-act="peek" data-id="${c.id}"><div class="thumb">${sign(c)}</div><div class="grow"><div class="tm">${c.h}</div><div class="bs ts">${c.en} · ${DECK[c.deck].name}</div></div>${ic('next')}</button>`).join(''):`<p class="bs ts" style="text-align:center;padding:48px 0">No signs found.</p>`;
+  });
+};
+R.decks=()=>`<div class="hdr"><button class="iconbtn" data-act="back">${ic('back')}</button><span class="t">All decks</span></div>
+ <div class="scroll" style="padding-top:0"><div class="grid2">${DECKS.map(d=>`<div>${deckCard(d)}</div>`).join('')}</div></div>`;
+R.decks.cls='home';
+R.popular=()=>{const l=HOME.chip==='all'?POPULAR.map(i=>CARD[i]).filter(Boolean):homeList(HOME.chip);
+ return `<div class="hdr"><button class="iconbtn" data-act="back">${ic('back')}</button><span class="t">${HOME.chip==='all'?"Let's Learn Sign Words":DECK[HOME.chip].name}</span></div>
+ <div class="scroll" style="padding-top:0"><div class="hpop">${l.map(homeCard).join('')}</div></div>`};
+R.popular.cls='home';
+
+/* ----- S-11 deck detail ----- */
+R.deck=({id})=>{
+  const d=DECK[id],st=deckStat(id),cs=CARDS.filter(c=>c.deck===id);
+  return `<div class="hdr"><button class="iconbtn" data-act="back">${ic('back')}</button><span class="t">${d.name}</span></div>
+  <div class="scroll" style="padding-top:0"><div style="height:170px;border-radius:20px;overflow:hidden">${sign(cs[0])}</div>
+  <p class="bs ts" style="margin:12px 0 2px">${d.desc}</p><p class="cap ts">${cs.length} signs · Level ${d.lv}</p>
+  <div class="seg3"><i style="flex:${st.fresh||.01};background:var(--divider)"></i><i style="flex:${st.learning||.01};background:var(--unknown)"></i><i style="flex:${st.known||.01};background:var(--known)"></i></div>
+  <div class="row between cap ts"><span>New ${st.fresh}</span><span>Learning ${st.learning}</span><span>Known ${st.known}</span></div>
+  <div class="tm sec-t">Signs</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${cs.map(c=>`<button class="thumb" style="width:100%;height:auto;aspect-ratio:1;position:relative" data-act="peek" data-id="${c.id}"><div style="${S.prog[c.id]?'':'filter:blur(6px)'};width:100%;height:100%">${sign(c)}</div>${S.prog[c.id]?'':'<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;text-shadow:0 1px 6px #000">?</span>'}</button>`).join('')}</div></div>
+  <div style="padding:12px 16px calc(var(--safe-bot) + 12px)"><button class="btn pri" data-act="study-deck" data-id="${id}">${st.known===st.total?'Review this deck':'Study this deck'}</button></div>`};
+
+/* ----- S-30 progress ----- */
+R.progress=()=>{
+  let learned=0,learning=0;CARDS.forEach(c=>{const p=S.prog[c.id];if(!p)return;(p.st==='known'||p.step>=1)?learned++:learning++});
+  const sk=streak();const arr=[6,5,4,3,2,1,0].map(o=>S.days[S.day-o]||0);const mx=Math.max(1,...arr);
+  const none=!Object.keys(S.prog).length;
+  return `<div class="hdr"><span class="t tl" style="padding-left:12px">My progress</span><button class="iconbtn" data-act="go" data-to="settings">${ic('gear')}</button></div>
+  <div class="scroll" style="padding-top:0"><div class="stat"><div><b style="color:var(--known)">${learned}</b><span class="bs ts">Signs learned</span></div><div><b style="color:var(--unknown)">${learning}</b><span class="bs ts">Learning</span></div><div><b>${sk}</b><span class="bs ts">Day streak</span></div><div><b>${S.best}</b><span class="bs ts">Best streak</span></div></div>
+  <div class="tm sec-t">Last 7 days</div><div class="card-s" style="padding:12px 12px 8px"><div class="chart">${arr.map((v,i)=>`<div><span class="cap ts">${v||''}</span><i class="${i===6?'today':''}" style="height:${Math.max(4,v/mx*80)}px"></i><span class="cap ts">${dayLabel(i-6)}</span></div>`).join('')}</div>${none?'<p class="bs ts" style="text-align:center;padding:6px">Start learning to see your progress.</p>':''}</div>
+  <div class="tm sec-t">Decks</div>${DECKS.map(d=>{const s=deckStat(d.id);return `<button class="item" data-act="deck" data-id="${d.id}"><span style="font-size:24px">${d.icon}</span><div class="grow"><b>${d.name}</b><div class="bar"><i style="width:${s.known/s.total*100}%"></i></div></div><span class="cap ts">${s.known}/${s.total}</span></button>`}).join('')}
+  <button class="item" data-act="go" data-to="bookmarks" style="margin-top:12px"><span style="color:var(--bookmark);font-size:24px">★</span><b class="grow">Likes</b><span class="pill">${Object.keys(S.bm).length}</span>${ic('next')}</button></div>${tab('progress')}`};
+
+/* ----- S-31 bookmarks ----- */
+const stColor=id=>{const p=S.prog[id];return !p?'var(--divider)':p.st==='known'?'var(--known)':'var(--unknown)'};
+R.bookmarks=()=>{
+  const ids=Object.keys(S.bm).sort((a,b)=>S.bm[b]-S.bm[a]);
+  return `<div class="hdr"><button class="iconbtn" data-act="back">${ic('back')}</button><span class="t">Likes (${ids.length})</span>${ids.length?'<button class="btn txt" style="width:auto;padding:0 12px" data-act="study-bm">Study all</button>':''}</div>
+  <div class="scroll" style="padding-top:0">${ids.length?ids.map(i=>{const c=CARD[i];return `<div class="item"><button class="row" style="gap:12px;flex:1;text-align:left" data-act="peek" data-id="${i}"><div class="thumb">${sign(c)}</div><div class="grow"><div class="tm">${c.h}</div><div class="bs ts">${c.en}</div></div><span class="dot" style="background:${stColor(i)}"></span></button><button class="iconbtn" aria-label="Remove" data-act="unbm" data-id="${i}" style="color:var(--danger)">${ic('close')}</button></div>`}).join(''):
+  `<div style="text-align:center;padding:90px 20px"><div style="font-size:64px;color:var(--bookmark)">★</div><h2 class="tm" style="margin:10px 0 4px">No likes yet</h2><p class="bs ts">Tap the heart on a card, or swipe up on it, to like it.</p></div>`}</div>`};
+
+/* ----- S-32 settings ----- */
+const opts={goal:[5,10,15,20,30],newPerDay:[5,10,15,20]};
+const stepRow=(label,k)=>`<div class="item"><span class="grow">${label}</span><div class="stepper"><button data-act="step" data-k="${k}" data-d="-1">−</button><b>${S.set[k]}</b><button data-act="step" data-k="${k}" data-d="1">+</button></div></div>`;
+const swRow=(label,k)=>`<div class="item"><span class="grow">${label}</span><button class="sw ${S.set[k]?'on':''}" data-act="sw" data-k="${k}" aria-label="${label}"></button></div>`;
+R.settings=()=>`<div class="hdr"><button class="iconbtn" data-act="back">${ic('back')}</button><span class="t">Settings</span></div>
+ <div class="scroll" style="padding-top:0">
+ <div class="grp-t">Study</div>${stepRow('Daily goal','goal')}${stepRow('New cards per day','newPerDay')}
+ <div class="item" style="display:block"><div style="margin-bottom:8px">Quiz check frequency</div><div class="seg">${[['off','Off'],['sometimes','Sometimes'],['often','Often']].map(([v,l])=>`<button class="${S.set.quiz===v?'on':''}" data-act="seg" data-k="quiz" data-v="${v}">${l}</button>`).join('')}</div></div>
+ <div class="grp-t">Sound & feel</div>${swRow('Auto-play pronunciation','autoplay')}${swRow('Haptics','haptics')}
+ <div class="grp-t">Appearance</div><div class="item" style="display:block"><div style="margin-bottom:8px">Theme</div><div class="seg">${[['system','System'],['light','Light'],['dark','Dark']].map(([v,l])=>`<button class="${S.set.theme===v?'on':''}" data-act="seg" data-k="theme" data-v="${v}">${l}</button>`).join('')}</div></div>
+ <div class="grp-t">App</div><button class="item" data-act="lang"><span class="grow">Language</span><span class="bs ts">${LANG_BY[LANG].native}</span>${ic('next')}</button>
+ <button class="item" data-act="replay"><span class="grow">Replay intro</span>${ic('next')}</button>
+ <div class="grp-t">Data</div><button class="item" data-act="reset" style="color:var(--danger)"><span class="grow">Reset progress</span></button>
+ <div class="grp-t">About</div><button class="item" data-act="go" data-to="licenses"><span class="grow">Licenses & credits</span>${ic('next')}</button>
+ <div class="item"><span class="grow">Version</span><span class="bs ts">0.2 prototype</span></div>
+ <div class="grp-t">Prototype tools</div><button class="item" data-act="go" data-to="gen"><span class="grow">Sign generator <span class="bs ts">(content tool)</span></span>${ic('next')}</button><button class="item" data-act="go" data-to="hl"><span class="grow">Highlight editor <span class="bs ts">(content tool)</span></span>${ic('next')}</button><button class="item" data-act="nextday"><span class="grow">Skip to next day <span class="bs ts">(day ${S.day+1} → ${S.day+2})</span></span>${ic('next')}</button></div>`;
+R.licenses=()=>`<div class="hdr"><button class="iconbtn" data-act="back">${ic('back')}</button><span class="t">Licenses & credits</span></div>
+ <div class="scroll" style="padding-top:0"><div class="grp-t">Fonts</div><p class="bs">Pretendard — SIL Open Font License 1.1</p>
+ <div class="grp-t">Icons</div><p class="bs">Material Symbols — Apache License 2.0</p>
+ <div class="grp-t">Photo credits</div><p class="bs ts">Prototype uses reference photos supplied by the product owner (watermarks visible) and drawn illustrations. AI-generated or licensed photos saved in img/real/ replace them automatically. Credits will be listed here per card.</p></div>`;
+
+/* ----- Sign generator (content tool) ----- */
+const GS={t:'입구',kind:'plate',icon:'in',c1:'#1F3A5F',c2:'#FFFFFF',wall:'#E6E1D6',deco:'awning',props:'cup,cake',dark:false,bgImage:''};
+const KINDS=[['plate','Wall plate (icon)'],['prohibit','Prohibition sign'],['warn','Warning triangle'],['door','Door sticker'],['hanging','Hanging door sign'],['led','LED sign'],['banner','Sale banner'],['store','Storefront (place scene)'],['chalk','Chalkboard menu'],['park','Park sign'],['sky','Airport'],['weather','Weather board'],['transit','Transit panel']];
+const DECOS=['awning','lanterns','marquee','tent','columns','roof'];
+const ICONS=Object.keys(GI).filter(k=>k!=='woman');
+R.gen=()=>`<div class="hdr"><button class="iconbtn" data-act="back">${ic('back')}</button><span class="t">Sign generator</span></div>
+ <div class="scroll" style="padding-top:0">
+ <div id="gprev" style="height:360px;border-radius:20px;overflow:hidden;position:relative;box-shadow:var(--shadow)"></div>
+ <p class="bs ts" style="margin:10px 0 0">Type any Korean word. The text is drawn by code, so the Hangul is always correct, and the highlight box is computed from the text. Upload a background scene (a photo or an AI-generated image) to place the sign on it.</p>
+ <div class="grp-t">Text</div><input class="inp" id="g-t" value="${GS.t}" autocomplete="off">
+ <div class="grp-t">Template</div><select class="inp" id="g-kind">${KINDS.map(k=>`<option value="${k[0]}" ${GS.kind===k[0]?'selected':''}>${k[1]}</option>`).join('')}</select>
+ <div class="grp-t">Icon (plate, prohibition)</div><select class="inp" id="g-icon">${ICONS.map(i=>`<option value="${i}" ${GS.icon===i?'selected':''}>${i||'none'}</option>`).join('')}</select>
+ <div class="grp-t">Storefront options</div><select class="inp" id="g-deco">${DECOS.map(d=>`<option value="${d}" ${GS.deco===d?'selected':''}>${d}</option>`).join('')}</select><input class="inp" id="g-props" value="${GS.props}" placeholder="props, e.g. cup,cake" style="margin-top:8px" autocomplete="off"><label class="bs ts" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="g-dark" ${GS.dark?'checked':''}> Night / neon style</label>
+ <div class="grp-t">Colors</div><div class="crow"><label>Sign<input type="color" id="g-c1" value="${GS.c1}"></label><label>Text<input type="color" id="g-c2" value="${GS.c2}"></label><label>Wall<input type="color" id="g-wall" value="${GS.wall}"></label></div>
+ <div class="grp-t">Background image (optional)</div><input type="file" id="g-bg" accept="image/*"><button class="btn txt" id="g-clear" style="margin-top:4px">Remove background</button>
+ <div class="grp-t">Card JSON</div><pre class="json" id="g-json"></pre><button class="btn sec" data-act="gcopy">Copy JSON</button></div>`;
+function genRefresh(){
+  const spec={kind:GS.kind,icon:GS.icon,c1:GS.c1,c2:GS.c2,wall:GS.wall};
+  if(GS.kind==='store'){spec.deco=GS.deco;spec.props=GS.props.split(',').map(x=>x.trim()).filter(Boolean);if(GS.dark)spec.dark=true}
+  if(GS.bgImage)spec.bgImage=GS.bgImage;
+  const card={h:GS.t||' ',gen:spec};
+  const el=document.getElementById('gprev');if(!el)return;
+  el.innerHTML=sign(card);
+  const j=Object.assign({},spec);if(j.bgImage)j.bgImage='(uploaded image)';
+  document.getElementById('g-json').textContent=JSON.stringify({deck:'',id:'',h:GS.t,rom:'',en:'',note:'',gen:j},null,1);
+}
+AFTER.gen=()=>{
+  genRefresh();
+  const bind=(id,k)=>{document.getElementById(id).addEventListener('input',e=>{GS[k]=e.target.value;genRefresh()})};
+  bind('g-t','t');bind('g-kind','kind');bind('g-icon','icon');bind('g-deco','deco');bind('g-props','props');document.getElementById('g-dark').addEventListener('change',e=>{GS.dark=e.target.checked;genRefresh()});bind('g-c1','c1');bind('g-c2','c2');bind('g-wall','wall');
+  document.getElementById('g-bg').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{GS.bgImage=r.result;genRefresh()};r.readAsDataURL(f)});
+  document.getElementById('g-clear').addEventListener('click',()=>{GS.bgImage='';document.getElementById('g-bg').value='';genRefresh()});
+};
+
+/* ----- Highlight editor (content tool): drag a box over the target word on a real image ----- */
+const HL={id:null};
+const hlCards=()=>CARDS.filter(c=>c.img);
+R.hl=()=>{
+  if(!HL.id||!CARD[HL.id]||!CARD[HL.id].img){const l=hlCards();HL.id=(l.find(c=>c.real)||l[0]).id}
+  const real=CARDS.filter(c=>c.real).length;
+  return `<div class="hdr"><button class="iconbtn" data-act="back">${ic('back')}</button><span class="t">Highlight editor</span></div>
+  <div class="scroll" style="padding-top:0">
+  <p class="bs ts">Drag on the image to mark the target word. AI images saved as <b>img/real/&lt;card id&gt;.jpg</b> are detected on reload (${real} found).</p>
+  <select class="inp" id="hl-card" style="margin-top:8px">${hlCards().map(c=>`<option value="${c.id}">${c.real?'● ':'○ '}${c.h} · ${c.en} (${c.id})</option>`).join('')}</select>
+  <div id="hl-stage" style="margin-top:10px;border-radius:16px;overflow:hidden;background:#111;touch-action:none"></div>
+  <div class="row" style="gap:8px;margin-top:10px"><button class="btn sec" data-act="hl-prev">‹ Prev</button><button class="btn pri" data-act="hl-save">Save box</button><button class="btn sec" data-act="hl-next">Next ›</button></div>
+  <button class="btn txt" data-act="hl-reset">Reset to default box</button>
+  <div class="grp-t">Preview an image (this session only)</div><input type="file" id="hl-file" accept="image/*"><p class="cap ts" style="margin-top:4px">To keep it, save the file as img/real/${HL.id}.jpg</p>
+  <div class="grp-t">boxes.json</div><pre class="json" id="hl-json"></pre><button class="btn sec" data-act="hl-copy">Copy boxes.json</button></div>`;
+};
+function hlRender(){
+  const c=CARD[HL.id],sc=sceneOf(c),st=document.getElementById('hl-stage');if(!st)return;
+  const sw=Math.max(2,sc.w/160);
+  st.innerHTML=`<svg id="hl-svg" viewBox="0 0 ${sc.w} ${sc.h}" style="width:100%;max-height:520px;display:block;cursor:crosshair">${sc.inner}`+
+    (c.boxes||sc.boxes).map(b=>`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="${sw*2}" fill="#FFD23F" fill-opacity=".22" stroke="#FFD23F" stroke-width="${sw}"/>`).join('')+`<rect id="hl-draw" width="0" height="0" fill="#FFD23F" fill-opacity=".3" stroke="#fff" stroke-width="${sw}" stroke-dasharray="${sw*3} ${sw*2}"/></svg>`;
+  const svg=document.getElementById('hl-svg'),draw=document.getElementById('hl-draw');
+  const pt=e=>{const m=svg.getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);return [Math.max(0,Math.min(sc.w,p.x)),Math.max(0,Math.min(sc.h,p.y))]};
+  let a=null;
+  svg.addEventListener('pointerdown',e=>{a=pt(e);svg.setPointerCapture(e.pointerId)});
+  svg.addEventListener('pointermove',e=>{if(!a)return;const b=pt(e);draw.setAttribute('x',Math.min(a[0],b[0]));draw.setAttribute('y',Math.min(a[1],b[1]));draw.setAttribute('width',Math.abs(a[0]-b[0]));draw.setAttribute('height',Math.abs(a[1]-b[1]))});
+  svg.addEventListener('pointerup',e=>{if(!a)return;const b=pt(e),x=Math.min(a[0],b[0]),y=Math.min(a[1],b[1]),w=Math.abs(a[0]-b[0]),h=Math.abs(a[1]-b[1]);a=null;
+    if(w>sc.w*.03&&h>sc.h*.015){c.boxes=[[x,y,w,h]];hlRender();hlJson()}else{draw.setAttribute('width',0)}});
+  hlJson();
+}
+function hlJson(){
+  const el=document.getElementById('hl-json');if(!el)return;
+  const c=CARD[HL.id],sc=sceneOf(c);
+  const cur=Object.assign({},BOXES);cur[HL.id]=(c.boxes||sc.boxes).map(b=>[+(b[0]/sc.w).toFixed(4),+(b[1]/sc.h).toFixed(4),+(b[2]/sc.w).toFixed(4),+(b[3]/sc.h).toFixed(4)]);
+  el.textContent=JSON.stringify(cur,null,1);
+}
+AFTER.hl=()=>{
+  const sel=document.getElementById('hl-card');sel.value=HL.id;hlRender();
+  sel.addEventListener('change',e=>{HL.id=e.target.value;hlRender()});
+  document.getElementById('hl-file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{applyReal(CARD[HL.id],{src:url,w:im.naturalWidth,h:im.naturalHeight});hlRender();toast('Preview loaded')};im.src=url});
+};
+
+/* ============ QUIZ: the sign's name is masked; type it. No right/wrong feedback until the results. ============ */
+const QZ={sel:new Set(),n:10,run:null,tick:null};
+const HINT_AFTER=20;
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const choseong=t=>[...t].map(ch=>{const k=ch.charCodeAt(0);return k>=0xAC00&&k<=0xD7A3?CHO[Math.floor((k-0xAC00)/588)]:ch}).join('');
+const qnorm=t=>String(t).toLowerCase().replace(/[\s\-_.·,!?'"]/g,'');
+const qCorrect=(c,a)=>{const x=qnorm(a);return !!x&&(x===qnorm(c.h)||x===qnorm(c.rom))};
+const qPool=()=>CARDS.filter(c=>QZ.sel.has(c.deck));
+R.quizsel=()=>{
+  const pool=qPool().length,n=Math.min(QZ.n,pool);
+  return `<div class="hdr"><span class="t tl" style="padding-left:12px">Quiz</span></div>
+  <div class="scroll" style="padding-top:0">
+   <p class="bs ts" style="margin:0 4px 12px">Each sign's name is hidden. Type what it says.</p>
+   <div class="row between" style="margin:0 4px 10px"><h2 class="tm">Pick categories</h2><button class="hchip" style="height:34px;padding:0 14px;font-size:14px" data-act="qall">${QZ.sel.size===DECKS.length?'Clear':'All categories'}</button></div>
+   <div class="grid2" id="qcats">${DECKS.map(d=>qcat(d)).join('')}</div>
+   <div class="grp-t">Questions</div>
+   <div class="seg" id="qn">${[5,10,20].map(v=>`<button class="${QZ.n===v?'on':''}" data-act="qn" data-v="${v}">${v}</button>`).join('')}</div>
+   <div style="height:12px"></div>
+  </div>
+  <div style="padding:8px 16px 12px"><button class="btn pri" id="qstart" data-act="qstart" ${pool?'':'disabled'}>${pool?'Start quiz · '+n+' questions':'Start quiz'}</button></div>${tab('quiz')}`;
+};
+const qcat=d=>{const on=QZ.sel.has(d.id),cnt=CARDS.filter(c=>c.deck===d.id).length;
+  return `<button class="qcat ${on?'on':''}" data-act="qcat" data-id="${d.id}" aria-pressed="${on}"><i style="background:${DECK_COLOR[d.id]||'#2F6FED'}">${d.icon}</i><b>${d.name}</b><span class="cap ts">${cnt} signs</span><em>${on?'✓':''}</em></button>`};
+function qRefresh(){
+  const g=document.getElementById('qcats');if(!g)return;
+  g.innerHTML=DECKS.map(d=>qcat(d)).join('');
+  const pool=qPool().length,n=Math.min(QZ.n,pool),b=document.getElementById('qstart');
+  b.disabled=!pool;b.textContent=pool?'Start quiz · '+n+' questions':'Start quiz';
+  document.querySelector('[data-act=qall]').textContent=QZ.sel.size===DECKS.length?'Clear':'All categories';
+}
+function qStart(cards){
+  const q=shuffle(cards).slice(0,QZ.n);
+  if(!q.length){toast('Pick at least one category');return}
+  QZ.run={q:q.map(c=>c.id),i:0,ans:[],t0:Date.now(),hint:false};
+  go('quiz');
+}
+R.quiz=()=>`<div class="study-top"><button class="iconbtn" data-act="qend" aria-label="Close">${ic('close')}</button><div class="prog"><i id="qbar" style="width:0"></i></div><span class="cap ts" id="qcount" style="min-width:42px;text-align:right"></span></div>
+ <div class="qhint"><div class="qhb"><i id="qtb"></i></div><span class="cap" id="qtl"></span></div>
+ <div class="qstage" id="qimg"></div>
+ <form class="qform" id="qf" autocomplete="off"><input class="qin" id="qin" type="text" placeholder="Type the name on the sign" aria-label="Answer" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="qgo" type="submit" aria-label="Submit">${ic('next')}</button></form>
+ <div class="qpass"><button class="btn txt" type="button" data-act="qpass">Pass</button></div>`;
+function qShow(){
+  const r=QZ.run,c=CARD[r.q[r.i]];
+  r.t0=Date.now();r.hint=false;
+  document.getElementById('qimg').innerHTML=sign(c,{quiz:true});
+  document.getElementById('qbar').style.width=(r.i/r.q.length*100)+'%';
+  document.getElementById('qcount').textContent=(r.i+1)+'/'+r.q.length;
+  const inp=document.getElementById('qin');inp.value='';try{inp.focus({preventScroll:true})}catch(e){}
+  qTick();
+}
+function qTick(){
+  const r=QZ.run;if(!r||cur.name!=='quiz')return;
+  const el=(Date.now()-r.t0)/1000,left=Math.max(0,HINT_AFTER-el);
+  const tb=document.getElementById('qtb'),tl=document.getElementById('qtl');if(!tb)return;
+  tb.style.width=(left/HINT_AFTER*100)+'%';
+  tl.textContent=left>0?'Hint in '+Math.ceil(left)+'s':'Hint unlocked';
+  if(left<=0&&!r.hint){r.hint=true;const c=CARD[r.q[r.i]];document.getElementById('qimg').innerHTML=sign(c,{quiz:true,hint:choseong(c.h)})}
+}
+function qNext(answer,passed){
+  const r=QZ.run,c=CARD[r.q[r.i]];
+  r.ans.push({id:c.id,ans:answer,pass:!!passed,ok:!passed&&qCorrect(c,answer),secs:Math.round((Date.now()-r.t0)/1000),hinted:r.hint});
+  countStat(r.ans[r.ans.length-1].ok?'right':'wrong',c.id);
+  r.i++;
+  if(r.i>=r.q.length){go('quizres',{},true);return}
+  qShow();
+}
+AFTER.quiz=()=>{
+  qShow();
+  document.getElementById('qf').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('qin').value.trim();if(!v)return;qNext(v,false)});
+  clearInterval(QZ.tick);QZ.tick=setInterval(()=>{if(cur.name!=='quiz'){clearInterval(QZ.tick);return}qTick()},250);
+};
+R.quizres=()=>{
+  const r=QZ.run||{ans:[],q:[]},ok=r.ans.filter(a=>a.ok).length,n=r.ans.length;
+  const wrong=r.ans.filter(a=>!a.ok);
+  const msg=!n?'No answers yet':ok===n?'Perfect score!':ok/n>=.6?'Great job!':'Keep practicing!';
+  return `<div class="scroll" style="padding-top:20px"><div style="text-align:center"><div class="celebrate">${ok===n&&n?'🏆':'📝'}</div><h1 class="tl" style="margin:6px 0 4px">${msg}</h1><p class="tm ts">${ok} / ${n} correct</p></div>
+   <div class="tm" style="margin:22px 0 6px">Quiz results</div>
+   ${r.ans.map(a=>{const c=CARD[a.id];return `<div class="item"><div class="thumb">${sign(c,{})}</div><div class="grow"><div class="tm">${c.h} <span class="bs ts">${c.en}</span></div><div class="bs ${a.ok?'':'ts'}" style="color:${a.ok?'var(--known)':'var(--unknown)'}">${a.ok?'✓':'✗'} ${a.pass?'Passed':(a.ans||'No answer')}</div></div></div>`}).join('')}
+  </div>
+  <div style="padding:8px 16px calc(var(--safe-bot) + 12px)">${wrong.length?'<button class="btn pri" data-act="qretry">Retry the wrong ones</button>':''}<button class="btn ${wrong.length?'sec':'pri'}" style="margin-top:8px" data-act="qnew">New quiz</button><button class="btn txt" data-act="home-from-result">Back to home</button></div>`;
+};
+function qEndDlg(){
+  const root=document.querySelector('.screen'),w=document.createElement('div');
+  w.innerHTML=`<div class="scrim" data-act="closeov"></div><div class="dlg" role="alertdialog"><h2 class="tm">End this quiz?</h2><p class="bs ts" style="margin:6px 0 12px">Answers so far are shown in the results.</p><button class="btn pri" data-act="closeov">Keep going</button><button class="btn txt" data-act="qend-yes">End quiz</button></div>`;
+  root.append(...w.children);
+}
+
+/* ============ RANKING (sample community data + this device's own activity) ============ */
+const RK={m:'click',all:false,full:false};
+const h32=t=>{let h=2166136261;for(const ch of t){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const rnd=(id,k)=>(h32(id+k)%1000)/1000;
+function seedStat(c){
+  const pi=POPULAR.indexOf(c.id),len=[...c.h].length;
+  const click=Math.round(150+rnd(c.id,'c')*900+(pi>=0?(POPULAR.length-pi)*140:0)+((c.deck==='door'||c.deck==='rule')?300:0));
+  const att=Math.round(260+rnd(c.id,'a')*900);
+  const acc=Math.max(.22,Math.min(.96,.93-.065*(len-1)+(rnd(c.id,'x')-.5)*.30+((c.deck==='door'||c.deck==='cafe')?.05:0)));
+  const right=Math.round(att*acc);
+  return {click,right,wrong:att-right};
+}
+function rankRows(m,full){
+  return CARDS.map(c=>{const b=seedStat(c);
+    const click=b.click+(S.stats.click[c.id]||0),right=b.right+(S.stats.right[c.id]||0),wrong=b.wrong+(S.stats.wrong[c.id]||0);
+    return {c,click,right,wrong,rate:Math.round(wrong/(right+wrong)*100)}}).sort((a,b)=>b[m]-a[m]).slice(0,full?CARDS.length:20);
+}
+const RK_TITLE={click:'Most clicked signs',right:'Most correct signs',wrong:'Most missed signs'};
+const fmt=n=>n.toLocaleString('en-US');
+function rkRender(){
+  const el=document.getElementById('rk-list');if(!el)return;
+  const m=RK.m,all=rankRows(m,RK.full),rows=(RK.full||RK.all)?all:all.slice(0,10);
+  document.getElementById('rk-title').textContent=RK_TITLE[m];
+  document.querySelectorAll('#rk-seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  el.innerHTML=rows.map((r,i)=>{
+    const medal=['🥇','🥈','🥉'][i]||'',metric=m==='click'?fmt(r.click)+' clicks':m==='right'?fmt(r.right)+' correct':fmt(r.wrong)+' misses · '+r.rate+'% missed';
+    const col=m==='right'?'var(--known)':m==='wrong'?'var(--unknown)':'var(--primary)';
+    return `<button class="rk-row ${i<3?'top':''}" data-act="peek" data-id="${r.c.id}"><span class="rk-n">${medal||i+1}</span><div class="thumb rk-th">${sign(r.c)}</div><div class="grow"><div class="rk-h">${r.c.h}</div><div class="bs ts rk-e">${r.c.en}</div></div><span class="rk-m">${metric}</span></button>`}).join('');
+  const more=document.getElementById('rk-more');
+  more.style.display=(!RK.full&&all.length>10)?'':'none';
+  more.textContent=RK.all?'Show less':'Show more';
+}
+R.rank=(p={})=>`<div class="hdr">${p.full?`<button class="iconbtn" data-act="back">${ic('back')}</button><span class="t">Full ranking</span>`:`<span class="t tl" style="padding-left:12px">Ranking</span>`}</div>
+ <div class="scroll" style="padding-top:0">
+  <p class="bs ts" style="margin:0 4px 12px">What learners from around the world click, solve and miss most.</p>
+  <div class="seg" id="rk-seg"><button data-act="rk" data-m="click">Clicked</button><button data-act="rk" data-m="right">Correct</button><button data-act="rk" data-m="wrong">Missed</button></div>
+  <h2 class="tm" id="rk-title" style="margin:18px 4px 8px"></h2>
+  <div id="rk-list"></div>
+  <button class="btn sec" id="rk-more" data-act="rkmore" style="margin-top:4px"></button>
+  <p class="cap ts" style="margin:14px 4px 8px">Sample community data for this prototype, plus your own activity.</p>
+ </div>${tab('rank')}`;
+AFTER.rank=(el,p={})=>{RK.all=false;RK.full=!!p.full;rkRender()};
+
+/* ----- App (about) ----- */
+const FEATURES=[
+ ['🏠','Home','Search words, pick a category and browse sign cards. Tap a card to see its meaning and hear it.'],
+ ['👆','Swipe cards','Swipe right if you know a sign, left if you do not, and up to like it. Tap a card to flip it and read the meaning.'],
+ ['❓','Quiz','The sign\'s name is hidden. Type what you read. After 20 seconds you get the initial consonants as a hint, and answers are revealed at the end.'],
+ ['🏆','Ranking','See which signs learners click, solve and miss the most.'],
+ ['❤️','Likes','Cards you hearted are saved here so you can study them again.'],
+ ['📚','Categories','Notices, warnings, weather, cafés, restaurants, entertainment, shopping, services, stays, transport and facilities: over 100 real sign words.'],
+ ['🌐','Languages','Switch between English and 한국어 with the globe button.'],
+ ['💬','Inquiries','Write to us with questions or ideas.']
+];
+R.about=()=>`<div class="hdr"><button class="iconbtn" data-act="back">${ic('back')}</button><span class="t">App</span></div>
+ <div class="scroll" style="padding-top:0">
+  <div style="text-align:center;padding:8px 0 18px"><div class="logo" style="margin:0 auto 12px;background:var(--primary);color:#fff">간판</div><h1 class="tl">간판탐지</h1><p class="body ts" style="margin-top:6px">Learn the Korean words you see on real signs.</p></div>
+  ${FEATURES.map(f=>`<div class="afeat"><i>${f[0]}</i><div><b>${f[1]}</b><p class="bs ts">${f[2]}</p></div></div>`).join('')}
+ </div>`;
+
+/* ----- Inquiries (stored on this device in the prototype) ----- */
+R.inquiry=()=>{
+  const l=S.inq||[];
+  return `<div class="hdr"><button class="iconbtn" data-act="back">${ic('back')}</button><span class="t">Inquiries</span><button class="btn pri" style="width:auto;height:40px;padding:0 18px;margin-right:8px" data-act="inqwrite">Write</button></div>
+  <div class="scroll" style="padding-top:0">${l.length?l.map(q=>`<div class="inq"><div class="row between"><b class="tm" style="font-size:16px">${esc(q.title)}</b><button class="iconbtn" style="width:36px;height:36px;color:var(--ts)" aria-label="Delete" data-act="inqdel" data-id="${q.id}">${ic('close')}</button></div><div class="row" style="gap:8px;margin:2px 0 8px"><span class="cap ts">${new Date(q.at).toLocaleDateString()}</span><span class="pill" style="background:var(--known)">Received</span></div><p class="bs" style="white-space:pre-wrap;word-break:break-word">${esc(q.body)}</p></div>`).join(''):
+  `<div style="text-align:center;padding:90px 20px"><div style="font-size:56px">💬</div><h2 class="tm" style="margin:10px 0 4px">No inquiries yet</h2><p class="bs ts">Tap Write to send us a question or idea.</p></div>`}</div>`;
+};
+R.inqwrite=()=>`<div class="hdr"><button class="iconbtn" data-act="back">${ic('back')}</button><span class="t">Write</span></div>
+ <form class="scroll" id="inqf" style="padding-top:0" autocomplete="off">
+  <div class="grp-t" style="margin-top:4px">Title</div><input class="inp" id="inq-t" maxlength="60" placeholder="What is your question about?">
+  <div class="grp-t">Message</div><textarea class="inp" id="inq-b" maxlength="1000" rows="9" style="height:220px;padding:12px;resize:none;line-height:1.5" placeholder="Write your question or idea here"></textarea>
+  <div class="cap ts" style="text-align:right;margin-top:4px" id="inq-n">0 / 1000</div>
+  <button class="btn pri" type="submit" id="inq-go" style="margin-top:14px" disabled>Submit</button>
+ </form>`;
+AFTER.inqwrite=()=>{
+  const t=document.getElementById('inq-t'),b=document.getElementById('inq-b'),n=document.getElementById('inq-n'),go2=document.getElementById('inq-go');
+  const upd=()=>{n.textContent=b.value.length+' / 1000';go2.disabled=!(t.value.trim()&&b.value.trim())};
+  t.addEventListener('input',upd);b.addEventListener('input',upd);
+  document.getElementById('inqf').addEventListener('submit',e=>{
+    e.preventDefault();if(!(t.value.trim()&&b.value.trim())){toast('Enter a title and a message');return}
+    S.inq.unshift({id:Date.now(),title:t.value.trim(),body:b.value.trim(),at:Date.now()});save();toast('Inquiry submitted');
+    hist=[];go('inquiry',{noHist:true},true);
+  });
+};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ============ STUDY ============ */
+let ses=null;
+R.study=()=>{
+  const bm=ses.opts&&ses.opts.bookmarks;
+  return `<div class="study-top"><button class="iconbtn" data-act="end">${ic('close')}</button><div class="prog"><i id="pbar" style="width:0"></i></div><span class="cap ts" id="pcount" style="min-width:42px;text-align:right"></span></div>
+  <div class="stage" id="stage"></div>
+  <div class="actions"><button class="ab b64 no" data-act="fly" data-d="left" aria-label="Don't know">${ic('close')}</button>
+   <button class="ab b48 un" id="undo" data-act="undo" aria-label="Undo">${ic('undo')}</button>
+   <button class="ab b48 bm" id="bmbtn" data-act="bmtoggle" aria-label="Like">${ic('star')}</button>
+   <button class="ab b64 yes" data-act="fly" data-d="right" aria-label="Know">${ic('check')}</button></div>`};
+AFTER.study=()=>{renderStage()};
+
+function faceHTML(c,{first,demo}={}){
+  const bm=S.bm[c.id];
+  return `<div class="flipper"><div class="face front">${sign(c)}<span class="chipd">${DECK[c.deck].name}</span>${bm?'<span class="bmf">★</span>':''}${first?'<div class="flip-hint">Find the highlight · Tap to flip</div>':''}</div>
+  <div class="face back"><div class="thumb">${sign(c)}</div><div class="disp">${c.h}</div><div class="rom">${c.rom}</div><div class="en">${c.en}</div>
+  <button class="snd" data-act="speak" aria-label="Play pronunciation">${ic('vol')}</button><p class="note">${c.note}</p></div></div>`;
+}
+function renderStage(pop){
+  const st=$('#stage');if(!st)return;
+  const q=ses.q;
+  if(!ses.demo){
+    const total=ses.init.size,done=[...ses.handled].filter(i=>ses.init.has(i)).length;
+    $('#pbar')&&($('#pbar').style.width=(total?done/total*100:0)+'%');
+    $('#pcount')&&($('#pcount').textContent=done+'/'+total);
+    const u=$('#undo');if(u)u.disabled=!ses.hist;
+  }
+  if(!q.length){
+    st.innerHTML=`<div class="empty-stage"><div class="celebrate">🎉</div><div class="tm">${ses.demo?'Nice! You got it.':'All done!'}</div></div>`;
+    if(ses.demo){const b=$('#onb2next');if(b)b.disabled=false}
+    return;
+  }
+  const c=CARD[q[0]],nx=q[1]?CARD[q[1]]:null;
+  const first=ses.shown<3||ses.demo;
+  st.innerHTML=(nx?`<div class="card next"><div class="face front" style="box-shadow:var(--shadow)">${sign(nx)}</div></div>`:'')+
+   `<div class="card top ${pop?'pop':''}" id="top"><div class="ov know">${ic('check')}KNOW</div><div class="ov rev">${ic('close')}${ses.opts&&ses.opts.bookmarks?'REVIEW':'REVIEW'}</div><div class="ov save">${ic('star')}${S.bm[c.id]?'UNLIKE':'LIKE'}</div>${faceHTML(c,{first:(ses.demo?ses.n===0:ses.shown<3)})}</div>`+
+   (ses.demo&&ses.n===0?'<div class="hand">👆</div>':'')+(ses.demo&&ses.n===1?'<div class="swipe-note">Swipe up to like it</div>':'');
+  ses.shown=(ses.shown||0);
+  const b=$('#bmbtn');if(b)b.classList.toggle('on',!!S.bm[c.id]);
+  if(S.set.autoplay&&!ses.demo&&pop!==false)speak(c.h);
+  bindDrag();
+}
+function bindDrag(){
+  const el=$('#top');if(!el)return;
+  let sx,sy,dx=0,dy=0,down=false,moved=false,smp=[];
+  const scale=()=>phone.getBoundingClientRect().width/phone.offsetWidth;
+  const W=()=>phone.offsetWidth,H=()=>phone.offsetHeight;
+  const dirOf=(x,y)=>{if(y<0&&Math.abs(x)<=Math.abs(y)*Math.tan(Math.PI/6))return'up';if(y>0&&Math.abs(y)>Math.abs(x)*1.2)return'none';return x>=0?'right':'left'};
+  const ovs=()=>({right:el.querySelector('.ov.know'),left:el.querySelector('.ov.rev'),up:el.querySelector('.ov.save')});
+  const setOv=(dir,v)=>{const o=ovs();Object.values(o).forEach(e=>e.style.opacity=0);if(o[dir])o[dir].style.opacity=v};
+  el.addEventListener('pointerdown',e=>{if(ses.locked||ses.quiz||e.target.closest('.snd'))return;down=true;moved=false;sx=e.clientX;sy=e.clientY;dx=dy=0;smp=[{x:sx,y:sy,t:e.timeStamp}];el.setPointerCapture(e.pointerId);el.style.transition='none'});
+  el.addEventListener('pointermove',e=>{if(!down)return;if(!inPhone(e)){end(e);return}const s=scale();dx=(e.clientX-sx)/s;dy=(e.clientY-sy)/s;if(Math.hypot(dx,dy)>6)moved=true;
+    el.style.transform=`translate(${dx}px,${dy}px) rotate(${Math.max(-12,Math.min(12,dx/(W()/2)*12))}deg)`;
+    smp.push({x:e.clientX,y:e.clientY,t:e.timeStamp});if(smp.length>6)smp.shift();
+    const d=dirOf(dx,dy);const v=d==='up'?-dy/(H()*.2):Math.abs(dx)/(W()*.3);setOv(d,Math.min(1,v))});
+  const end=e=>{if(!down)return;down=false;
+    if(!moved){el.style.transition='';el.classList.toggle('flipped');if(el.classList.contains('flipped')&&ses&&!ses.demo&&ses.q[0])countStat('click',ses.q[0]);return}
+    const s=scale(),a=smp[0],b=smp[smp.length-1],dt=Math.max(1,b.t-a.t);
+    const vx=(b.x-a.x)/dt*1000/s,vy=(b.y-a.y)/dt*1000/s;const d=dirOf(dx,dy);
+    let ok=false;
+    if(d==='right'||d==='left')ok=Math.abs(dx)>=W()*.3||(Math.abs(dx)>30&&Math.abs(d==='right'?vx:-vx)>=800&&(d==='right'?vx>0:vx<0));
+    if(d==='up')ok=-dy>=H()*.2||(-dy>30&&-vy>=800);
+    if(ok){fly(d,true)}else{el.style.transition='transform .3s cubic-bezier(.34,1.56,.64,1)';el.style.transform='';setOv('none',0)}};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+}
+function fly(dir,fromDrag){
+  const el=$('#top');if(!el||ses.locked||ses.quiz)return;
+  ses.locked=true;buzz();
+  const w=phone.offsetWidth,h=phone.offsetHeight;
+  const o=el.querySelector({right:'.ov.know',left:'.ov.rev',up:'.ov.save'}[dir]);if(o)o.style.opacity=1;
+  el.style.transition='transform .25s ease-in, opacity .25s';
+  el.style.transform=dir==='up'?`translate(0,${-h}px) rotate(0deg)`:`translate(${dir==='right'?w*1.5:-w*1.5}px,${fromDrag?0:-30}px) rotate(${dir==='right'?20:-20}deg)`;
+  setTimeout(()=>commit(dir),250);
+}
+function snapshot(){ses.hist=JSON.stringify({S:{prog:S.prog,bm:S.bm,days:S.days,newToday:S.newToday},q:ses.q,handled:[...ses.handled],know:ses.know,again:ses.again,saved:ses.saved,againIds:ses.againIds,shown:ses.shown})}
+function restore(){
+  const h=JSON.parse(ses.hist);Object.assign(S,h.S);ses.q=h.q;ses.handled=new Set(h.handled);ses.know=h.know;ses.again=h.again;ses.saved=h.saved;ses.againIds=h.againIds;ses.shown=h.shown;ses.hist=null;save();
+}
+function commit(dir){
+  ses.locked=false;
+  if(ses.demo){ses.q.shift();ses.n++;renderStage(true);return}
+  snapshot();
+  const id=ses.q[0];
+  if(dir==='up'){
+    ses.q.shift();ses.saved++;
+    if(S.bm[id]){delete S.bm[id];toast('Removed from likes')}else{S.bm[id]=Date.now();toast('Added to likes')}
+    save();return after();
+  }
+  const known=dir==='right';
+  ses.q.shift();
+  const prob={off:0,sometimes:.25,often:.5}[S.set.quiz];
+  if(known&&Math.random()<prob&&!(ses.opts&&ses.opts.noquiz)){ses.hist=null;return openQuiz(id)}
+  rate(id,known);after();
+}
+function rate(id,known){
+  const day=S.day;let p=S.prog[id];
+  if(!p){S.newToday[day]=(S.newToday[day]||0)+1;p=S.prog[id]={st:'learning',step:0,due:day}}
+  if(known){const iv=STEPS[Math.min(p.step,4)];p.step++;if(p.step>=5){p.st='known';p.due=day+30}else{p.st='learning';p.due=day+iv}ses.know++}
+  else{p.st='learning';p.step=0;p.due=day+1;ses.again++;if(!ses.againIds.includes(id))ses.againIds.push(id);
+    ses.q.splice(Math.min(ses.q.length,5+(Math.random()*6|0)),0,id)}
+  S.days[day]=(S.days[day]||0)+1;ses.handled.add(id);ses.shown=(ses.shown||0)+1;
+}
+function after(){
+  save();
+  if(!ses.q.length){go('result',{},true);return}
+  renderStage(true);
+}
+function openQuiz(id){
+  const c=CARD[id];ses.quiz=true;
+  const others=[...shuffle(CARDS.filter(x=>x.deck===c.deck&&x.id!==id)),...shuffle(CARDS.filter(x=>x.deck!==c.deck))].filter((x,k,a)=>x.en!==c.en&&a.findIndex(y=>y.en===x.en)===k).slice(0,3);
+  const optsL=shuffle([c,...others]);
+  const wrap=document.createElement('div');
+  wrap.innerHTML=`<div class="scrim"></div><div class="sheet" role="dialog" aria-label="Quiz"><h2 class="tl" style="font-size:22px">What does this say?</h2>
+   <div class="row" style="gap:12px;margin-top:12px"><div class="thumb" style="width:120px;height:80px;border-radius:12px">${sign(c)}</div><div class="bs ts">Pick the right meaning.</div></div>
+   <div id="opts">${optsL.map(o=>`<button class="opt" data-o="${o.id}">${o.en}</button>`).join('')}</div><p class="bs ts" id="qmsg" style="margin-top:10px;min-height:20px"></p></div>`;
+  const root=document.querySelector('.screen');root.append(...wrap.children);
+  root.querySelector('#opts').onclick=e=>{
+    const b=e.target.closest('.opt');if(!b||ses.answered)return;ses.answered=true;
+    const right=b.dataset.o===id;
+    root.querySelectorAll('.opt').forEach(x=>{if(x.dataset.o===id)x.classList.add('ok');else if(x===b)x.classList.add('bad')});
+    if(!right)root.querySelector('#qmsg').textContent="Let's review this one again.";
+    setTimeout(()=>{root.querySelector('.scrim').remove();root.querySelector('.sheet').remove();ses.quiz=false;ses.answered=false;rate(id,right);after()},1200);
+  };
+}
+function startSession(o={}){
+  const q=buildQueue(o);
+  if(!q.length){
+    if(o.bookmarks){toast('No saved cards');return}
+    return caughtUp();
+  }
+  ses={q:q.slice(),init:new Set(q),handled:new Set(),know:0,again:0,saved:0,againIds:[],opts:o,hist:null,locked:false,shown:0,returnTo:cur?cur.name:'home'};
+  go('study');
+}
+function caughtUp(){
+  const root=document.querySelector('.screen');
+  const w=document.createElement('div');
+  w.innerHTML=`<div class="scrim" data-act="closeov"></div><div class="sheet"><h2 class="tl" style="font-size:22px">You're all caught up</h2><p class="bs ts" style="margin:6px 0 8px">Nothing is due. Practice a deck anyway?</p>
+  ${DECKS.map(d=>`<button class="opt" data-act="practice" data-id="${d.id}"><span>${d.icon} ${d.name}</span>${ic('next')}</button>`).join('')}<button class="btn txt" style="margin-top:8px" data-act="closeov">Not now</button></div>`;
+  root.append(...w.children);
+}
+
+/* ----- S-22 result ----- */
+R.result=()=>{
+  const s=ses||{handled:new Set([1,2,3,4,5,6,7,8]),know:6,again:2,saved:1,againIds:['dangginseyo','yak']};
+  const n=s.handled.size,perfect=s.again===0&&n>0;const done=S.days[S.day]||0,sk=streak();
+  return `<div class="scroll" style="padding-top:24px;text-align:center"><div class="celebrate">${perfect?'🏆':'🎉'}</div><h1 class="tl" style="margin:6px 0 16px">${perfect?'Perfect!':'Nice work!'}</h1>
+  <div class="card-s row" style="padding:16px 8px"><div style="flex:1"><div class="tl">${n}</div><div class="cap ts">Reviewed</div></div><div style="flex:1"><div class="tl" style="color:var(--known)">${s.know}</div><div class="cap ts">Know</div></div><div style="flex:1"><div class="tl" style="color:var(--unknown)">${s.again}</div><div class="cap ts">Review again</div></div></div>
+  ${s.saved?`<p class="bs" style="margin-top:10px;color:var(--bookmark);font-weight:700">★ ${s.saved} saved</p>`:''}
+  <div class="card-s row" style="gap:16px;padding:14px 16px;margin-top:12px;text-align:left">${ring(done,S.set.goal,64)}<div><div class="tm">${done>=S.set.goal?'Daily goal reached 🎉':'Daily goal'}</div><div class="bs ts">${done}/${S.set.goal} cards today</div></div></div>
+  ${sk?`<p class="tm" style="margin-top:12px">🔥 ${sk} day streak!</p>`:''}
+  ${s.againIds.length?`<div class="tm" style="text-align:left;margin:18px 0 8px">Review again</div><div class="hscroll">${s.againIds.map(i=>`<button class="dcard" style="flex:none;width:110px" data-act="peek" data-id="${i}"><div style="height:80px;overflow:hidden">${sign(CARD[i])}</div><div class="bd" style="padding:6px 8px"><b>${CARD[i].h}</b></div></button>`).join('')}</div>`:''}</div>
+  <div style="padding:8px 16px calc(var(--safe-bot) + 12px)"><button class="btn pri" data-act="more">Keep going</button><button class="btn txt" data-act="home-from-result">Back to home</button></div>`};
+
+/* ============ OVERLAYS / ACTIONS ============ */
+function peek(id){
+  countStat('click',id);
+  const c=CARD[id],root=document.querySelector('.screen');
+  const w=document.createElement('div');
+  w.innerHTML=`<div class="scrim" data-act="closeov"></div><div class="sheet" style="text-align:center"><div style="height:200px;border-radius:18px;overflow:hidden;margin-bottom:12px">${sign(c)}</div>
+  <div style="font-size:40px;font-weight:800">${c.h}</div><div class="ts">${c.rom}</div><div class="tm" style="margin:6px 0">${c.en}</div><p class="bs ts">${c.note}</p>
+  <button class="snd" data-act="speak2" data-t="${c.h}" style="width:52px;height:52px;border-radius:26px;background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;margin:10px 0">${ic('vol')}</button></div>`;
+  root.append(...w.children);
+}
+function resetDlg(){
+  const root=document.querySelector('.screen');const w=document.createElement('div');
+  w.innerHTML=`<div class="scrim" data-act="closeov"></div><div class="dlg" role="alertdialog"><h2 class="tm">Reset progress?</h2><p class="bs ts" style="margin:6px 0 12px">This will erase all your learning progress and saved cards. This can't be undone.</p>
+  <button class="btn dng" data-act="reset-all">Reset all</button><button class="btn sec" data-act="reset-pick">Reset one deck…</button><button class="btn txt" data-act="closeov">Cancel</button></div>`;
+  root.append(...w.children);
+}
+function resetPick(){
+  document.querySelectorAll('.dlg,.sheet').forEach(e=>e.remove());
+  const root=document.querySelector('.screen');const w=document.createElement('div');
+  w.innerHTML=`<div class="sheet"><h2 class="tm">Reset which deck?</h2>${DECKS.map(d=>`<button class="opt" data-act="reset-deck" data-id="${d.id}">${d.icon} ${d.name}</button>`).join('')}<button class="btn txt" style="margin-top:8px" data-act="closeov">Cancel</button></div>`;
+  root.prepend(Object.assign(document.createElement('div'),{className:'scrim',onclick:closeOv}));root.append(...w.children);
+}
+function closeOv(){document.querySelectorAll('.scrim,.sheet,.dlg').forEach(e=>e.remove())}
+function endDlg(){
+  const root=document.querySelector('.screen');const w=document.createElement('div');
+  w.innerHTML=`<div class="scrim" data-act="closeov"></div><div class="dlg" role="alertdialog"><h2 class="tm">End this session?</h2><p class="bs ts" style="margin:6px 0 12px">Your progress is saved.</p><button class="btn pri" data-act="closeov">Keep going</button><button class="btn txt" data-act="end-yes">End session</button></div>`;
+  root.append(...w.children);
+}
+function tabGo(t){
+  hist=[];
+  if(t==='home')go('home',{noHist:true,anim:false},true);
+  else if(t==='progress')go('progress',{noHist:true,anim:false},true);
+  else if(t==='rank')go('rank',{noHist:true,anim:false},true);
+  else if(t==='quiz')go('quizsel',{noHist:true,anim:false},true);
+  else startSession({});
+}
+const A={
+ go:d=>go(d.to),back,
+ tab:d=>tabGo(d.t),
+ lvl:d=>{S.level=d.v;S.picked=d.v==='little'?['door','cafe','food']:['door','shop','move'];save();go('onb3',{anim:false},true)},
+ pick:d=>{const i=S.picked.indexOf(d.id);if(i>=0)S.picked.splice(i,1);else if(S.picked.length<3)S.picked.push(d.id);else toast('Pick up to 3 topics');save();go('onb3',{anim:false},true)},
+ finish:()=>{S.onboarded=true;save();hist=[];go('home',{noHist:true},true)},
+ deck:d=>go('deck',{id:d.id}),
+ 'study-deck':d=>startSession({deck:d.id}),
+ today:()=>startSession({}),
+ 'study-bm':()=>startSession({bookmarks:true}),
+ peek:d=>peek(d.id),
+ speak:()=>speak(CARD[ses.q[0]].h),speak2:d=>speak(d.t),
+ closeov:closeOv,
+ practice:d=>{closeOv();startSession({deck:d.id,practice:true,noquiz:false})},
+ fly:d=>fly(d.d),
+ undo:()=>{if(ses.hist&&!ses.locked&&!ses.quiz){restore();toast('Undone');renderStage(true)}},
+ bmtoggle:()=>{if(ses.locked||ses.quiz||!ses.q.length)return;const id=ses.q[0];if(S.bm[id]){delete S.bm[id];toast('Removed from likes')}else{S.bm[id]=Date.now();toast('Added to likes')}save();const t=$('#top');if(t){const f=t.querySelector('.face.front');const old=f.querySelector('.bmf');if(S.bm[id]&&!old)f.insertAdjacentHTML('beforeend','<span class="bmf">★</span>');else if(!S.bm[id]&&old)old.remove();t.querySelector('.ov.save').lastChild.textContent=S.bm[id]?'UNLIKE':'LIKE'}$('#bmbtn').classList.toggle('on',!!S.bm[id])},
+ unbm:d=>{delete S.bm[d.id];save();go('bookmarks',{anim:false,noHist:true},true)},
+ end:()=>endDlg(),
+ 'end-yes':()=>{closeOv();if(ses.handled.size)go('result',{},true);else{hist=[];go('home',{noHist:true},true)}},
+ more:()=>{const o=ses&&ses.opts||{};startSession(o)},
+ 'home-from-result':()=>{hist=[];go('home',{noHist:true},true)},
+ step:d=>{const L=opts[d.k],i=L.indexOf(S.set[d.k]);S.set[d.k]=L[Math.max(0,Math.min(L.length-1,i+ +d.d))];save();go('settings',{anim:false,noHist:true},true)},
+ sw:d=>{S.set[d.k]=!S.set[d.k];save();go('settings',{anim:false,noHist:true},true)},
+ seg:d=>{S.set[d.k]=d.v;save();if(d.k==='theme')applyTheme();go('settings',{anim:false,noHist:true},true)},
+ replay:()=>go('onb1'),
+ reset:()=>resetDlg(),'reset-pick':()=>resetPick(),
+ 'reset-all':()=>{const keep=S.set;S=defaults();S.set=keep;S.onboarded=true;save();hist=[];toast('Progress reset');go('home',{noHist:true},true)},
+ 'reset-deck':d=>{CARDS.filter(c=>c.deck===d.id).forEach(c=>{delete S.prog[c.id];delete S.bm[c.id]});save();closeOv();toast('Progress reset');hist=[];go('home',{noHist:true},true)},
+ rkmore:()=>{RK.all=!RK.all;rkRender();if(!RK.all)document.querySelector('#rk-title').scrollIntoView({block:'start',behavior:'smooth'})},
+ rk:d=>{RK.m=d.m;RK.all=false;rkRender();document.querySelector('#rk-title').scrollIntoView({block:'nearest'})},
+ inqwrite:()=>go('inqwrite'),
+ inqdel:d=>{S.inq=S.inq.filter(q=>String(q.id)!==d.id);save();go('inquiry',{anim:false,noHist:true},true)},
+ qcat:d=>{QZ.sel.has(d.id)?QZ.sel.delete(d.id):QZ.sel.add(d.id);qRefresh()},
+ qall:()=>{if(QZ.sel.size===DECKS.length)QZ.sel.clear();else DECKS.forEach(d=>QZ.sel.add(d.id));qRefresh()},
+ qn:d=>{QZ.n=+d.v;document.querySelectorAll('#qn button').forEach(b=>b.classList.toggle('on',b.dataset.v===d.v));qRefresh()},
+ qstart:()=>qStart(qPool()),
+ qpass:()=>qNext('',true),
+ qend:()=>qEndDlg(),
+ 'qend-yes':()=>{closeOv();clearInterval(QZ.tick);if(QZ.run&&QZ.run.ans.length)go('quizres',{},true);else go('quizsel',{noHist:true},true)},
+ qretry:()=>{const ids=QZ.run.ans.filter(a=>!a.ok).map(a=>a.id);qStart(ids.map(i=>CARD[i]))},
+ qnew:()=>go('quizsel',{noHist:true},true),
+ lang:()=>langOpen(true),
+ heart:d=>{const id=d.id;if(S.bm[id]){delete S.bm[id];toast('Removed from likes')}else{S.bm[id]=Date.now();toast('Added to likes')}save();document.querySelectorAll('.hheart[data-id="'+id+'"]').forEach(b=>b.innerHTML=heartSvg(!!S.bm[id]))},
+ hchip:()=>{/* category chips are display-only: they no longer change the sign cards below */},
+ 'hl-save':()=>{const c=CARD[HL.id],sc=sceneOf(c);BOXES[HL.id]=(c.boxes||sc.boxes).map(b=>[b[0]/sc.w,b[1]/sc.h,b[2]/sc.w,b[3]/sc.h]);try{localStorage.setItem('gantan-boxes',JSON.stringify(BOXES))}catch(e){}toast('Box saved');hlJson()},
+ 'hl-reset':()=>{const c=CARD[HL.id];delete BOXES[HL.id];try{localStorage.setItem('gantan-boxes',JSON.stringify(BOXES))}catch(e){}if(c.real){const im=IMGS[c.img];applyReal(c,im)}else if(c.orig){c.boxes=c.orig.boxes}hlRender();toast('Reset')},
+ 'hl-prev':()=>{const l=hlCards(),i=l.findIndex(c=>c.id===HL.id);HL.id=l[(i-1+l.length)%l.length].id;document.getElementById('hl-card').value=HL.id;hlRender()},
+ 'hl-next':()=>{const l=hlCards(),i=l.findIndex(c=>c.id===HL.id);HL.id=l[(i+1)%l.length].id;document.getElementById('hl-card').value=HL.id;hlRender()},
+ 'hl-copy':()=>{try{navigator.clipboard.writeText(document.getElementById('hl-json').textContent);toast('boxes.json copied')}catch(e){toast('Copy not available')}},
+ gcopy:()=>{try{navigator.clipboard.writeText(document.getElementById('g-json').textContent);toast('JSON copied')}catch(e){toast('Copy not available')}},
+ nextday:()=>{S.day++;save();toast('Day '+(S.day+1)+' — reviews are due');go('settings',{anim:false,noHist:true},true)}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(t&&A[t.dataset.act]){e.preventDefault();A[t.dataset.act](t.dataset)}});
+document.addEventListener('keydown',e=>{
+  if(cur&&(cur.name==='study'||cur.name==='onb2')&&ses&&!ses.quiz){
+    if(e.key==='ArrowRight'){fly('right')}else if(e.key==='ArrowLeft'){fly('left')}else if(e.key==='ArrowUp'){e.preventDefault();fly('up')}
+    else if(e.key===' '){e.preventDefault();const t=$('#top');t&&t.classList.toggle('flipped')}
+    else if(e.key==='z'||e.key==='Z')A.undo&&cur.name==='study'&&A.undo();
+  }
+});
+
+/* ============ LANGUAGES (UI text is translated from English by dictionary; add a language = add an entry below) ============ */
+const LANGS=[{code:'en',native:'English',en:'English'},{code:'ko',native:'한국어',en:'Korean'}];
+const LANG_BY=Object.fromEntries(LANGS.map(l=>[l.code,l]));
+let LANG=(S.set&&LANG_BY[S.set.lang])?S.set.lang:'en';
+const TR={ko:{
+ 'Read the signs of Korea':'한국의 간판을 읽어 보세요','Prototype menu':'프로토타입 메뉴','Tap a screen to jump to it.':'화면을 눌러 바로 이동하세요.',
+ 'Flow':'흐름','Splash':'스플래시','Onboarding 1':'온보딩 1','Swipe tutorial':'스와이프 안내','Pick decks':'덱 고르기','Main':'메인','Home':'홈','Deck detail':'덱 상세','Study (swipe)':'학습 (스와이프)','Quiz sheet':'퀴즈 시트','Result':'결과','My progress':'내 기록','Saved for later':'나중에 보기','Settings':'설정','Licenses':'라이선스','Tools':'도구','Sign generator':'간판 생성기','Highlight editor':'강조 박스 편집기','Dialogs':'대화상자','Reset':'초기화','End session':'학습 종료','Caught up sheet':'오늘 완료 시트',
+ 'Keys (study screen)':'단축키 (학습 화면)',"don't know ·":'몰라요 ·','know ·':'알아요 ·','save ·':'저장 ·','flip ·':'뒤집기 ·','undo':'되돌리기','Drag the card with the mouse or finger.':'마우스나 손가락으로 카드를 끌어 보세요.','Settings › "Skip to next day" simulates spaced-repetition reviews.':'설정 › "다음 날로 넘기기"로 간격 반복 복습을 시험할 수 있어요.',
+ 'Go to Home':'홈으로 가기','Open prototype menu':'프로토타입 메뉴 열기','Close menu':'메뉴 닫기','Play pronunciation':'발음 듣기','Search signs':'표지판 검색','All decks':'전체 덱','More signs':'표지판 더 보기','Remove':'삭제',"Don't know":'몰라요','Undo':'되돌리기','Save for later':'나중에 보기','Know':'알아요','Quiz':'퀴즈','Language':'언어','Save box':'박스 저장',
+ 'Skip':'건너뛰기','Learn real Korean signs in minutes. Swipe to learn.':'진짜 한국 간판을 몇 분 만에 배워요. 스와이프로 배우세요.','Next':'다음','Swipe right if you know it.':'알면 오른쪽으로 넘기세요.',"Left if you don't.":'모르면 왼쪽으로요.','KNOW':'알아요','REVIEW':'복습','SAVE':'저장','REMOVE':'해제',
+ "← Don't know":'← 몰라요','↑ Save':'↑ 저장','Know →':'알아요 →','Swipe up to save for later':'위로 밀면 나중에 보기에 저장돼요',
+ 'Health & Services':'건강·서비스','Doors & Directions':'문과 방향','Rules & Warnings':'규칙과 경고','Open, Closed & Deals':'영업·할인','Café & Dessert':'카페·디저트','Restaurants & Pubs':'식당·술집','Entertainment & Sights':'엔터테인먼트·관광','Shopping':'쇼핑','Places to Stay':'숙박','Getting Around':'이동','Info & Facilities':'안내·시설',
+ 'Entrances, exits, restrooms and door stickers you meet every day.':'매일 마주치는 입구, 출구, 화장실, 문 스티커.','No smoking, no entry, caution. Signs that keep you out of trouble.':'금연, 출입금지, 주의. 곤란을 피하게 해 주는 표지판.','Is the shop open? Is it on sale? Takeout or delivery?':'가게가 열렸나요? 할인 중인가요? 포장인가요, 배달인가요?',"Signs and menu boards at Korea's countless cafés.":'한국의 수많은 카페 간판과 메뉴판.','Types of eateries, from snack bars to BBQ and street tents.':'분식집부터 고깃집, 포장마차까지 음식점의 종류.','Cinema, karaoke, saunas, museums and parks.':'영화관, 노래방, 찜질방, 박물관, 공원.','Marts, markets, department stores and specialty shops.':'마트, 시장, 백화점, 전문점.','Pharmacy, hospital, bank, post office and more.':'약국, 병원, 은행, 우체국 등.','Hotels, guesthouses, hanok and pensions.':'호텔, 게스트하우스, 한옥, 펜션.','Subway, bus, train, taxi and airport signs.':'지하철, 버스, 기차, 택시, 공항 표지판.','Information desks, lockers, nursing rooms and Wi-Fi.':'안내 데스크, 보관함, 수유실, 와이파이.',
+ 'I read a little Hangul':'한글을 조금 읽어요','I read most Hangul':'한글을 대부분 읽어요','What do you want to read first?':'먼저 무엇을 읽고 싶나요?','Pick up to 3 topics.':'주제를 최대 3개 고르세요.','Start learning':'학습 시작',
+ 'All':'전체','Doors':'문','Rules':'규칙','Deals':'할인','Cafés':'카페','Food':'음식','Fun':'놀이','Health':'건강','Stay':'숙박','Transit':'교통','Info':'안내','Welcome':'환영해요','Today':'오늘',
+ 'Search signs, e.g. toilet or 카페':'표지판 검색 (예: 화장실, toilet)','Pick categories':'카테고리를 고르세요',"Each sign's name is hidden. Type what it says.":'간판 이름이 가려져 있어요. 보이는 글자를 입력해 보세요.','All categories':'전체 카테고리','Clear':'선택 해제','Questions':'문제 수','Start quiz':'퀴즈 시작','Type the name on the sign':'간판의 이름을 입력하세요','Pass':'넘기기','Hint unlocked':'힌트가 열렸어요','Quiz results':'퀴즈 결과','Passed':'넘김','No answer':'답 없음','Retry the wrong ones':'틀린 문제 다시 풀기','New quiz':'새 퀴즈','Perfect score!':'만점이에요!','Great job!':'잘했어요!','Keep practicing!':'조금 더 연습해요!','No answers yet':'아직 답이 없어요','End this quiz?':'퀴즈를 끝낼까요?','Answers so far are shown in the results.':'지금까지의 답은 결과에서 볼 수 있어요.','End quiz':'퀴즈 종료','Pick at least one category':'카테고리를 하나 이상 고르세요','Answer':'답','Close':'닫기','Submit':'제출','Ranking':'랭킹','Show more':'더보기','Show less':'접기','Clicked':'클릭','Correct':'정답','Missed':'오답','Most clicked signs':'가장 많이 클릭한 간판','Most correct signs':'가장 많이 맞힌 간판','Most missed signs':'가장 많이 틀린 간판','What learners from around the world click, solve and miss most.':'전 세계 학습자들이 가장 많이 누르고, 맞히고, 틀리는 간판이에요.','Sample community data for this prototype, plus your own activity.':'프로토타입용 샘플 커뮤니티 데이터에 내 활동이 더해져 있어요.','Can you read the sign?':'간판을 읽을 수 있나요?','Names are hidden. Hints after 20 seconds.':'이름이 가려져 있어요. 20초 뒤에 힌트가 나와요.','New':'새로운','Weather signs are here':'날씨 간판이 새로 나왔어요','Rain, snow, fine dust and more.':'비, 눈, 미세먼지 등.','Menu':'메뉴','App':'어플','Full ranking':'랭킹 전체확인','Likes':'좋아요','Inquiries':'문의사항','Write':'글쓰기','Title':'제목','Message':'내용','Received':'접수됨','Delete':'삭제','Like':'좋아요','LIKE':'좋아요','UNLIKE':'좋아요 취소','↑ Like':'↑ 좋아요','Open menu':'메뉴 열기','Swipe up to like it':'위로 밀면 좋아요에 저장돼요','Added to likes':'좋아요에 추가했어요','Removed from likes':'좋아요에서 뺐어요','No likes yet':'좋아요한 카드가 없어요','Tap the heart on a card, or swipe up on it, to like it.':'카드의 하트를 누르거나 위로 밀면 좋아요에 저장돼요.','No inquiries yet':'문의사항이 없어요','Tap Write to send us a question or idea.':'글쓰기를 눌러 궁금한 점이나 의견을 남겨 주세요.','What is your question about?':'어떤 내용인가요?','Write your question or idea here':'궁금한 점이나 의견을 적어 주세요','Inquiry submitted':'문의사항을 등록했어요','Enter a title and a message':'제목과 내용을 입력해 주세요','Learn the Korean words you see on real signs.':'거리에서 마주치는 간판의 한국어 단어를 배워요.','Swipe cards':'카드 스와이프','Categories':'카테고리','Search words, pick a category and browse sign cards. Tap a card to see its meaning and hear it.':'단어를 검색하고 카테고리를 골라 간판 카드를 둘러봐요. 카드를 누르면 뜻을 보고 발음을 들을 수 있어요.','Swipe right if you know a sign, left if you do not, and up to like it. Tap a card to flip it and read the meaning.':'알면 오른쪽, 모르면 왼쪽, 마음에 들면 위로 밀어요. 카드를 누르면 뒤집혀서 뜻이 나와요.',"The sign's name is hidden. Type what you read. After 20 seconds you get the initial consonants as a hint, and answers are revealed at the end.":'간판 이름이 가려져 있어요. 읽은 글자를 입력하세요. 20초가 지나면 초성 힌트가 나오고, 정답은 마지막에 공개돼요.','See which signs learners click, solve and miss the most.':'학습자들이 가장 많이 누르고, 맞히고, 틀리는 간판을 볼 수 있어요.','Cards you hearted are saved here so you can study them again.':'하트를 누른 카드가 모여 있어요. 다시 보며 공부할 수 있어요.','Notices, warnings, weather, cafés, restaurants, entertainment, shopping, services, stays, transport and facilities: over 100 real sign words.':'안내문, 경고문, 날씨, 카페, 음식, 놀이, 쇼핑, 건강·서비스, 숙박, 교통, 안내시설까지 100개가 넘는 실제 간판 단어가 있어요.','Switch between English and 한국어 with the globe button.':'지구본 버튼으로 English와 한국어를 바꿀 수 있어요.','Write to us with questions or ideas.':'궁금한 점이나 의견을 보내 주세요.','Full ranking':'랭킹 전체확인','Korean Learning Hub':'한국어 배움터','Notices':'안내문','Warnings':'경고문','Weather':'날씨','Notices & Directions':'안내문과 방향','Warning Signs':'경고문','Weather & Alerts':'날씨·기상 특보','Forecast boards and weather warnings on streets and in stations.':'거리와 역에서 보는 일기예보와 기상 특보.',"Let's Learn Sign Words":'간판 단어를 알아보자','Study':'학습','No signs found.':'표지판을 찾지 못했어요.',
+ 'All done for today!':'오늘 할 일을 모두 끝냈어요!','Signs':'표지판','Study this deck':'이 덱 학습하기','Review this deck':'이 덱 복습하기',
+ 'Signs learned':'익힌 표지판','Learning':'학습 중','Day streak':'연속 학습일','Best streak':'최고 기록','Last 7 days':'최근 7일','Start learning to see your progress.':'학습을 시작하면 기록이 보여요.','Decks':'덱','Study all':'전체 학습',
+ 'Nothing saved yet':'저장한 카드가 없어요','Swipe up on a card to save it for later.':'카드를 위로 밀면 나중에 보기에 저장돼요.',
+ 'Daily goal':'일일 목표','New cards per day':'하루 신규 카드','Quiz check frequency':'퀴즈 확인 빈도','Off':'끄기','Sometimes':'가끔','Often':'자주','Sound & feel':'소리와 느낌','Auto-play pronunciation':'발음 자동 재생','Haptics':'햅틱','Appearance':'화면 모양','Theme':'테마','System':'시스템','Light':'라이트','Dark':'다크','Replay intro':'소개 다시 보기','Data':'데이터','Reset progress':'진도 초기화','About':'정보','Licenses & credits':'라이선스 및 출처','Version':'버전','0.2 prototype':'0.2 프로토타입','Prototype tools':'프로토타입 도구','(content tool)':'(콘텐츠 도구)','Skip to next day':'다음 날로 넘기기',
+ 'Fonts':'폰트','Icons':'아이콘','Photo credits':'사진 출처','Prototype uses reference photos supplied by the product owner (watermarks visible) and drawn illustrations. AI-generated or licensed photos saved in img/real/ replace them automatically. Credits will be listed here per card.':'프로토타입은 제품 담당자가 제공한 참고 사진(워터마크 포함)과 직접 그린 일러스트를 사용합니다. img/real/에 저장한 AI 생성 사진이나 라이선스 사진이 이를 자동으로 대체합니다. 출처는 카드별로 여기에 표시됩니다.',
+ 'What does this say?':'뭐라고 쓰여 있나요?','Pick the right meaning.':'알맞은 뜻을 고르세요.',"Let's review this one again.":'이 카드는 다시 복습해요.',
+ 'End this session?':'학습을 끝낼까요?','Your progress is saved.':'진도는 저장되어 있어요.','Keep going':'계속하기',"You're all caught up":'오늘 할 것을 모두 끝냈어요','Nothing is due. Practice a deck anyway?':'복습할 카드가 없어요. 그래도 덱을 연습할까요?','Not now':'나중에','Reset progress?':'진도를 초기화할까요?',"This will erase all your learning progress and saved cards. This can't be undone.":'모든 학습 진도와 저장한 카드가 지워지며 되돌릴 수 없어요.','Reset all':'전체 초기화','Reset one deck…':'덱 하나만 초기화…','Cancel':'취소','Reset which deck?':'어느 덱을 초기화할까요?',
+ 'Nice work!':'잘했어요!','Perfect!':'완벽해요!','Reviewed':'학습한 카드','Review again':'다시 복습','Back to home':'홈으로','Daily goal reached 🎉':'오늘의 목표 달성 🎉',
+ 'Find the highlight · Tap to flip':'강조된 글자를 찾아보세요 · 눌러서 뒤집기','Tap to flip':'눌러서 뒤집기',
+ 'Added to saved':'저장했어요','Removed from saved':'저장을 해제했어요','Undone':'되돌렸어요','Progress reset':'진도를 초기화했어요','Pick up to 3 topics':'주제는 최대 3개까지 고를 수 있어요','No saved cards':'저장한 카드가 없어요','Box saved':'박스를 저장했어요','JSON copied':'JSON을 복사했어요','boxes.json copied':'boxes.json을 복사했어요','Copy not available':'복사할 수 없어요','Preview loaded':'미리보기를 불러왔어요',
+ 'Sun':'일','Mon':'월','Tue':'화','Wed':'수','Thu':'목','Fri':'금','Sat':'토'
+}};
+const TRP={ko:[
+ [/^(\d+) signs · Level (\d)$/,'표지판 $1개 · 레벨 $2'],[/^New (\d+)$/,'신규 $1'],[/^Learning (\d+)$/,'학습 중 $1'],[/^Known (\d+)$/,'아는 것 $1'],
+ [/^Learn your first (\d+) signs$/,'첫 표지판 $1개를 익혀 보세요'],[/^(\d+) signs are waiting for you$/,'표지판 $1개가 기다리고 있어요'],
+ [/^(\d+)\/(\d+) today · 🔥 (\d+)-day streak$/,'오늘 $1/$2 · 🔥 $3일 연속'],[/^Saved for later \((\d+)\)$/,'나중에 보기 ($1)'],[/^★ (\d+) saved$/,'★ $1개 저장'],
+ [/^(\d+)\/(\d+) cards today$/,'오늘 $1/$2장'],[/^🔥 (\d+) day streak!$/,'🔥 $1일 연속!'],[/^\(day (\d+) → (\d+)\)$/,'($1일차 → $2일차)'],[/^Day (\d+) — reviews are due$/,'$1일차 — 복습할 카드가 생겼어요'],
+ [/^Start quiz · (\d+) questions$/,'퀴즈 시작 · $1문제'],[/^Hint in (\d+)s$/,'힌트까지 $1초'],[/^(\d+) \/ (\d+) correct$/,'$1 / $2 정답'],[/^(\d+) signs$/,'$1개'],
+ [/^([\d,]+) clicks$/,'$1회 클릭'],[/^([\d,]+) correct$/,'$1회 정답'],[/^([\d,]+) misses · (\d+)% missed$/,'$1회 오답 · 오답률 $2%'],
+ [/^Slide (\d)$/,'슬라이드 $1'],
+ [/^Likes \((\d+)\)$/,'좋아요 ($1)'],[/^Like (.+)$/,(m,x)=>'좋아요: '+(TR.ko[x]||x)],
+ [/^Save (.+)$/,(m,x)=>'저장: '+(TR.ko[x]||x)]
+]};
+CARDS.forEach(c=>{const k=CARD_KO[c.id];if(k){TR.ko[c.en]=k[0];TR.ko[c.note]=k[1]}});
+const TR_ATTRS=['placeholder','aria-label','title','alt'];
+function trStr(str){
+  if(LANG==='en'||!TR[LANG])return str;
+  const lead=str.match(/^\s*/)[0],trail=str.match(/\s*$/)[0],core=str.trim();if(!core)return str;
+  const dict=TR[LANG];
+  const one=c=>{if(dict[c]!==undefined)return dict[c];for(const [re,rp] of (TRP[LANG]||[]))if(re.test(c))return c.replace(re,rp);return undefined};
+  let out=one(core);
+  if(out===undefined){const m=core.match(/^([^A-Za-z\s]+)\s+(.+)$/);if(m){const r=one(m[2]);if(r!==undefined)out=m[1]+' '+r}}
+  return out===undefined?str:lead+out+trail;
+}
+function trNode(n){
+  if(LANG==='en')return;
+  if(n.nodeType===3){const v=trStr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}
+  if(n.nodeType!==1)return;
+  if(n.tagName==='TEXTAREA'){TR_ATTRS.forEach(a=>{if(n.hasAttribute(a)){const o=n.getAttribute(a),v=trStr(o);if(v!==o)n.setAttribute(a,v)}});return}
+  if(['STYLE','SCRIPT','PRE'].includes(n.tagName)||(n.closest&&n.closest('svg')&&n.tagName!=='svg'&&n.namespaceURI!=='http://www.w3.org/1999/xhtml'))return;
+  TR_ATTRS.forEach(a=>{if(n.hasAttribute&&n.hasAttribute(a)){const o=n.getAttribute(a),v=trStr(o);if(v!==o)n.setAttribute(a,v)}});
+  n.childNodes.forEach(trNode);
+}
+new MutationObserver(ms=>{if(LANG==='en')return;ms.forEach(m=>{if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trNode)})}).observe(phone,{childList:true,subtree:true,characterData:true});
+document.documentElement.lang=LANG;
+function relabelStatic(){['langbtn','homebtn','menubtn'].forEach(id=>{const e=document.getElementById(id);if(!e)return;if(!e.dataset.aria)e.dataset.aria=e.getAttribute('aria-label');e.setAttribute('aria-label',trStr(e.dataset.aria))})}
+relabelStatic();
+function buildLang(){
+  const m=$('#langmenu');
+  m.innerHTML=`<div class="lm-h">Language · 언어</div>`+LANGS.map(l=>`<button class="lm-i ${l.code===LANG?'on':''}" role="menuitemradio" aria-checked="${l.code===LANG}" data-lang="${l.code}"><span>${l.native}</span><small>${l.en}</small><b>${l.code===LANG?'✓':''}</b></button>`).join('');
+}
+function langOpen(o){const m=$('#langmenu');if(o){buildLang();menuOpen(false)}m.classList.toggle('open',o);$('#langbtn').setAttribute('aria-expanded',o?'true':'false')}
+function setLang(code){
+  if(!LANG_BY[code])return;
+  LANG=code;S.set.lang=code;save();document.documentElement.lang=code;
+  langOpen(false);buildMenu();buildLang();relabelStatic();tickClock();
+  if(cur)go(cur.name,Object.assign({},cur.p,{noHist:true,anim:false}),true);
+  $('#toast').textContent='';
+}
+$('#langbtn').addEventListener('click',e=>{e.stopPropagation();langOpen(!$('#langmenu').classList.contains('open'))});
+$('#langmenu').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
+document.addEventListener('click',e=>{if($('#langmenu').classList.contains('open')&&!e.target.closest('#langmenu')&&!e.target.closest('#langbtn')&&!e.target.closest('[data-act=lang]'))langOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')langOpen(false)});
+
+/* ============ REAL-DEVICE TOUCH BEHAVIOUR ============
+   A finger cannot leave the screen: a drag ends the moment the pointer leaves the phone,
+   and mouse drags scroll/fling/snap like a touch screen does. (Real touch input stays native.) */
+const DRAG={active:false};
+function inPhone(e){const r=phone.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom}
+(function(){
+  const HS='.hchips,.hscroll,.hcar',VS='.scroll,.pm-body';
+  let st=null,suppress=false,raf=0;
+  const scaleF=()=>phone.getBoundingClientRect().width/phone.offsetWidth;
+  phone.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch'||e.button!==0)return;
+    if(e.target.closest('input,textarea,select,.card,#hl-stage,#hl-svg'))return;
+    const h=e.target.closest(HS),v=e.target.closest(VS);if(!h&&!v)return;
+    cancelAnimationFrame(raf);
+    st={h,v,sx:e.clientX,sy:e.clientY,sl:h?h.scrollLeft:0,stp:v?v.scrollTop:0,axis:null,moved:false,pts:[{x:e.clientX,y:e.clientY,t:e.timeStamp}]};
+  });
+  document.addEventListener('pointermove',e=>{
+    if(!st)return;
+    if(!inPhone(e)){finish(e);return}
+    const k=scaleF(),dx=(e.clientX-st.sx)/k,dy=(e.clientY-st.sy)/k;
+    if(!st.axis){
+      if(Math.hypot(dx,dy)<6)return;
+      st.axis=(st.h&&(Math.abs(dx)>Math.abs(dy)||!st.v))?'x':(st.v?'y':null);
+      if(!st.axis){st=null;return}
+      st.moved=true;DRAG.active=true;document.body.classList.add('dragging');(st.axis==='x'?st.h:st.v).classList.add('dragging');
+    }
+    if(st.axis==='x')st.h.scrollLeft=st.sl-dx;else st.v.scrollTop=st.stp-dy;
+    st.pts.push({x:e.clientX,y:e.clientY,t:e.timeStamp});if(st.pts.length>6)st.pts.shift();
+  });
+  function finish(e){
+    if(!st)return;const s=st;st=null;
+    if(!s.moved)return;
+    DRAG.active=false;document.body.classList.remove('dragging');
+    const el=s.axis==='x'?s.h:s.v;el.classList.remove('dragging');
+    suppress=true;setTimeout(()=>suppress=false,60);
+    const k=scaleF(),a=s.pts[0],b=s.pts[s.pts.length-1],dt=Math.max(1,b.t-a.t);
+    let v=s.axis==='x'?(b.x-a.x)/dt/k:(b.y-a.y)/dt/k; // css px per ms, positive = finger moved right/down
+    if(el.classList.contains('hcar')){
+      const kids=[...el.children],step=kids[1].offsetLeft-kids[0].offsetLeft,cur=el.scrollLeft/step;
+      let t=Math.round(cur);if(Math.abs(v)>.35)t=v<0?Math.ceil(cur):Math.floor(cur);
+      t=Math.max(0,Math.min(kids.length-1,t));
+      el.scrollTo({left:t*step,behavior:'smooth'});HC.last=Date.now();return;
+    }
+    if(Math.abs(v)<.05)return;
+    const prop=s.axis==='x'?'scrollLeft':'scrollTop';
+    const run=()=>{v*=.94;if(Math.abs(v)<.02)return;const before=el[prop];el[prop]=before-v*16;if(el[prop]===before)return;raf=requestAnimationFrame(run)};
+    raf=requestAnimationFrame(run);
+  }
+  document.addEventListener('pointerup',finish);document.addEventListener('pointercancel',finish);
+  phone.addEventListener('click',e=>{if(suppress){e.stopPropagation();e.preventDefault()}},true);
+})();
+
+/* ============ STATUS-BAR CLOCK: shows the real local time of the device ============ */
+function clockText(){
+  const d=new Date(),h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0'),h12=(h%12)||12;
+  return (LANG==='ko'?(h<12?'오전 ':'오후 '):'')+h12+':'+m;
+}
+function tickClock(){const el=document.getElementById('clock');if(!el)return;const t=clockText();if(el.textContent!==t)el.textContent=t}
+tickClock();setInterval(tickClock,1000);
+
+/* ============ SCREEN JUMP + SIDEBAR + SCALE ============ */
+const JUMPS=[['Flow',null],['S-01 Splash',()=>go('splash')],['S-02 Onboarding 1',()=>go('onb1')],['S-03 Swipe tutorial',()=>go('onb2')],['S-04 Pick decks',()=>go('onb3')],
+ ['Main',null],['S-10 Home',()=>go('home')],['S-11 Deck detail',()=>go('deck',{id:'door'})],['S-20 Study (swipe)',()=>startSession({practice:true,deck:'door'})],
+ ['S-21 Quiz sheet',()=>{S.set.quiz='often';startSession({practice:true,deck:'rule'});setTimeout(()=>{ses.q.length&&(ses.shown=9);openQuiz(ses.q.shift())},350)}],['S-22 Result',()=>{ses=null;go('result')}],
+ ['S-23 Quiz',()=>go('quizsel')],['S-24 Ranking',()=>go('rank')],['S-30 My progress',()=>go('progress')],['S-31 Saved for later',()=>go('bookmarks')],['S-32 Settings',()=>go('settings')],['S-33 Licenses',()=>go('licenses')],['Tools',null],['Sign generator',()=>go('gen')],['Highlight editor',()=>go('hl')],
+ ['Dialogs',null],['D-01 Reset',()=>{go('settings');setTimeout(resetDlg,350)}],['D-02 End session',()=>{startSession({practice:true,deck:'shop'});setTimeout(endDlg,350)}],['Caught up sheet',()=>{go('home');setTimeout(caughtUp,350)}]];
+/* ☰ MENU — to add an item, add one line here: [icon, label, action]. The sheet leaves room for more and scrolls when the list gets long.
+   (For a Korean label also add the English text to TR.ko.) */
+const MENU=[
+ ['📱','App',()=>go('about')],
+ ['❓','Quiz',()=>go('quizsel')],
+ ['🏆','Full ranking',()=>go('rank',{full:true})],
+ ['❤️','Likes',()=>go('bookmarks')],
+ ['💬','Inquiries',()=>go('inquiry')]
+];
+function buildMenu(){
+  const m=$('#menu');
+  m.innerHTML=`<div class="pm-scrim" id="pm-scrim"></div><div class="pm-sheet" role="dialog" aria-label="Menu"><div class="pm-h"><b>Menu</b><button class="pm-x" id="pm-x" aria-label="Close menu">✕</button></div><div class="pm-body" style="padding-top:8px">`+
+   MENU.map((x,i)=>`<button class="pm-i" data-j="${i}"><span>${x[0]}&nbsp;&nbsp;${x[1]}</span></button>`).join('')+`</div></div>`;
+}
+function menuOpen(o){if(o&&typeof langOpen==='function')$('#langmenu').classList.remove('open');const m=$('#menu');m.classList.toggle('open',o);m.setAttribute('aria-hidden',o?'false':'true');$('#menubtn').setAttribute('aria-expanded',o?'true':'false')}
+buildMenu();
+function goHome(){menuOpen(false);closeOv();if(cur&&cur.name==='home'){const sc=document.querySelector('.scroll');sc&&sc.scrollTo({top:0,behavior:'smooth'});return}hist=[];go('home',{anim:false,noHist:true},true)}
+$('#homebtn').addEventListener('click',goHome);
+$('#menubtn').addEventListener('click',()=>menuOpen(!$('#menu').classList.contains('open')));
+$('#menu').addEventListener('click',e=>{
+  if(e.target.id==='pm-scrim'||e.target.closest('#pm-x')){menuOpen(false);return}
+  const b=e.target.closest('[data-j]');if(b){menuOpen(false);hist=[];cur=null;closeOv();MENU[b.dataset.j][2]()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menuOpen(false)});
+function fit(){
+  if(innerWidth<=520){phone.style.transform='';return}
+  const s=Math.min(1,(innerHeight-40)/844);phone.style.transform=`scale(${s})`;phone.style.margin=`${-(844*(1-s))/2}px 0`;
+}
+addEventListener('resize',fit);fit();
+go('splash',{anim:false});
+loadReal().then(n=>{if(n)console.log('real images loaded:',n)});
+</script>
+</body>
+</html>

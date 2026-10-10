@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 600" width="720" height="1200">
+<defs>
+  <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1024"/><stop offset="1" stop-color="#1d2540"/></linearGradient>
+  <linearGradient id="marble" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a42"/><stop offset=".5" stop-color="#22222a"/><stop offset="1" stop-color="#14141a"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4cc"/><stop offset=".5" stop-color="#f1cc7a"/><stop offset="1" stop-color="#a97a26"/></linearGradient>
+  <linearGradient id="col" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f8a80"/><stop offset=".35" stop-color="#f2ede0"/><stop offset=".7" stop-color="#cfc8b8"/><stop offset="1" stop-color="#6d695f"/></linearGradient>
+  <linearGradient id="canopy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2218"/><stop offset="1" stop-color="#120e09"/></linearGradient>
+  <radialGradient id="lobby" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#fff0c4"/><stop offset=".5" stop-color="#e7a64a"/><stop offset="1" stop-color="#5a2a14"/></radialGradient>
+  <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2c8" stop-opacity=".95"/><stop offset=".5" stop-color="#ffcf7a" stop-opacity=".35"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="carpet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a1020"/><stop offset="1" stop-color="#340610"/></linearGradient>
+  <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33302e"/><stop offset="1" stop-color="#0d0c0b"/></linearGradient>
+  <linearGradient id="refl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc86a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc86a" stop-opacity="0"/></linearGradient>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+  <filter id="b1"><feGaussianBlur stdDeviation="1.4"/></filter><filter id="b3"><feGaussianBlur stdDeviation="3"/></filter><filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="ds" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity=".65"/></filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="41"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+<rect width="360" height="600" fill="url(#night)"/>
+<g fill="#fff" opacity=".6"><circle cx="40" cy="30" r="1.2"/><circle cx="110" cy="52" r="1"/><circle cx="220" cy="20" r="1.4"/><circle cx="300" cy="46" r="1"/><circle cx="330" cy="14" r="1.2"/></g>
+<!-- tower behind -->
+<rect x="40" y="0" width="280" height="130" fill="#161d36"/>
+<g fill="#ffd98a" opacity=".55"><rect x="60" y="14" width="14" height="10"/><rect x="92" y="14" width="14" height="10"/><rect x="124" y="14" width="14" height="10"/><rect x="156" y="14" width="14" height="10"/><rect x="188" y="14" width="14" height="10"/><rect x="220" y="14" width="14" height="10"/><rect x="252" y="14" width="14" height="10"/><rect x="284" y="14" width="14" height="10"/>
+<rect x="60" y="44" width="14" height="10"/><rect x="124" y="44" width="14" height="10"/><rect x="188" y="44" width="14" height="10"/><rect x="252" y="44" width="14" height="10"/><rect x="92" y="74" width="14" height="10"/><rect x="156" y="74" width="14" height="10"/><rect x="220" y="74" width="14" height="10"/><rect x="284" y="74" width="14" height="10"/></g>
+<!-- facade -->
+<rect x="10" y="120" width="340" height="352" fill="url(#marble)"/>
+<g stroke="#fff" stroke-opacity=".05"><path d="M10 160 H350 M10 200 H350 M10 240 H350 M10 280 H350"/></g>
+<!-- sign -->
+<g filter="url(#ds)"><rect x="40" y="138" width="280" height="98" rx="4" fill="#0f0f14"/></g>
+<rect x="40" y="138" width="280" height="98" rx="4" fill="none" stroke="#e5bd66" stroke-width="2"/>
+<rect x="48" y="146" width="264" height="82" fill="none" stroke="#e5bd66" stroke-opacity=".35"/>
+<circle cx="180" cy="190" r="110" fill="url(#halo)" opacity=".28"/>
+<text x="180" y="212" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-weight="900" font-size="78" text-anchor="middle" fill="#000" opacity=".6" transform="translate(2,3)" letter-spacing="6">호텔</text>
+<text x="180" y="212" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-weight="900" font-size="78" text-anchor="middle" fill="url(#gold)" stroke="#8a5e14" stroke-width=".8" letter-spacing="6">호텔</text>
+<!-- spot lights on sign -->
+<g opacity=".3" filter="url(#b3)"><path d="M70 120 L40 168 H110Z M180 120 L150 168 H210Z M290 120 L260 168 H330Z" fill="#fff0c0"/></g>
+<g fill="#fff4cc"><circle cx="70" cy="122" r="3"/><circle cx="180" cy="122" r="3"/><circle cx="290" cy="122" r="3"/></g>
+<!-- canopy -->
+<g filter="url(#ds)"><path d="M50 262 H310 L326 290 H34Z" fill="url(#canopy)"/><rect x="34" y="290" width="292" height="6" fill="#e5bd66"/></g>
+<g fill="#ffe8b0"><circle cx="60" cy="299" r="3"/><circle cx="100" cy="299" r="3"/><circle cx="140" cy="299" r="3"/><circle cx="180" cy="299" r="3"/><circle cx="220" cy="299" r="3"/><circle cx="260" cy="299" r="3"/><circle cx="300" cy="299" r="3"/></g>
+<g opacity=".8" filter="url(#b3)"><ellipse cx="180" cy="320" rx="150" ry="16" fill="#ffdf9a"/></g>
+<!-- columns -->
+<rect x="48" y="296" width="26" height="176" fill="url(#col)"/><rect x="42" y="290" width="38" height="10" fill="#e8e0cc"/><rect x="42" y="468" width="38" height="6" fill="#bdb49e"/>
+<rect x="286" y="296" width="26" height="176" fill="url(#col)"/><rect x="280" y="290" width="38" height="10" fill="#e8e0cc"/><rect x="280" y="468" width="38" height="6" fill="#bdb49e"/>
+<!-- lobby -->
+<rect x="84" y="304" width="192" height="168" fill="#0f0b08"/>
+<rect x="90" y="310" width="180" height="162" fill="url(#lobby)"/>
+<!-- chandelier -->
+<g><path d="M180 310 V332" stroke="#c99a3c" stroke-width="2"/><circle cx="180" cy="344" r="40" fill="url(#halo)"/><g fill="#fff2c8" stroke="#d9b45a" stroke-width="1.5"><path d="M160 340 q20 14 40 0 l-6 14 h-28z"/><circle cx="162" cy="338" r="3"/><circle cx="180" cy="334" r="3"/><circle cx="198" cy="338" r="3"/></g></g>
+<!-- reception desk + people -->
+<g filter="url(#b1)" opacity=".85"><circle cx="130" cy="392" r="9" fill="#3a1d10"/><path d="M114 448 q1-40 16-42 q15 2 16 42Z" fill="#3a1d10"/><circle cx="232" cy="396" r="9" fill="#3a1d10"/><path d="M216 448 q1-40 16-42 q15 2 16 42Z" fill="#3a1d10"/></g>
+<rect x="150" y="428" width="64" height="44" fill="#3a2212"/><rect x="150" y="428" width="64" height="5" fill="#d9a85a"/>
+<g stroke="#e8bd66" stroke-width="2" opacity=".6"><path d="M100 330 q-4 60 0 130M260 330 q4 60 0 130"/></g>
+<path d="M90 310 L170 310 L90 400Z" fill="url(#glass)"/>
+<rect x="84" y="304" width="192" height="168" fill="none" stroke="#e5bd66" stroke-width="3"/>
+<path d="M180 304 V472" stroke="#e5bd66" stroke-width="2"/>
+<!-- carpet + doorman -->
+<path d="M130 472 H230 L290 600 H70Z" fill="url(#carpet)"/><path d="M130 472 L134 472 L76 600 H70Z M230 472 L226 472 L284 600 H290Z" fill="#e5bd66" opacity=".7"/>
+<g fill="#e5bd66"><rect x="96" y="500" width="3" height="38"/><circle cx="97.5" cy="498" r="4"/><rect x="260" y="500" width="3" height="38"/><circle cx="261.5" cy="498" r="4"/><path d="M99 506 q80 20 160 0" stroke="#7a1020" stroke-width="3" fill="none"/></g>
+<!-- ground -->
+<path d="M0 472 H130 L70 600 H0Z M230 472 H360 V600 H290Z" fill="url(#ground)"/><rect y="472" width="360" height="4" fill="#4a463f" opacity=".9"/>
+<rect x="84" y="476" width="192" height="90" fill="url(#refl)" filter="url(#b3)" opacity=".8"/>
+<!-- plants -->
+<g><ellipse cx="22" cy="440" rx="22" ry="34" fill="#245a36"/><ellipse cx="32" cy="452" rx="14" ry="26" fill="#2f7a46"/><rect x="8" y="462" width="30" height="20" rx="3" fill="#1a1a1e"/><ellipse cx="338" cy="440" rx="22" ry="34" fill="#245a36"/><ellipse cx="328" cy="452" rx="14" ry="26" fill="#2f7a46"/><rect x="322" y="462" width="30" height="20" rx="3" fill="#1a1a1e"/></g>
+<rect width="360" height="600" fill="url(#vig)"/>
+<rect width="360" height="600" filter="url(#grain)" opacity=".16" style="mix-blend-mode:overlay"/>
+</svg>
