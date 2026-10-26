@@ -74,11 +74,13 @@ h1,h2,h3,p{margin:0}
 .dots i{width:8px;height:8px;border-radius:4px;background:var(--divider)}
 .dots i.on{background:var(--primary);width:22px}
 /* deck card */
-.dcard{background:var(--surface);border-radius:20px;overflow:hidden;text-align:left;display:block}
+.dcard{background:var(--surface);border-radius:20px;overflow:hidden;text-align:left;display:flex;flex-direction:column;width:100%;height:100%}
 :root:not([data-theme=dark]) .dcard{box-shadow:0 2px 10px rgba(0,0,0,.07)}
-.dcard .th{height:100px;overflow:hidden;position:relative}
+.dcard .th{aspect-ratio:4/3;overflow:hidden;position:relative;flex:none}
 .dcard .th svg.sign,.thumb svg.sign{display:block}
-.dcard .bd{padding:10px 12px 12px}
+.dcard .bd{padding:12px 14px 14px;flex:1;display:flex;flex-direction:column;gap:6px}
+.dcard .bd .bar{margin-top:auto}
+.dk-t{font-size:15px;line-height:22px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
 .bar{height:6px;border-radius:3px;background:var(--divider);overflow:hidden;margin:6px 0 4px}
 .bar>i{display:block;height:100%;background:var(--known);border-radius:3px}
 .hscroll{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:4px 16px 8px}
@@ -106,7 +108,8 @@ h1,h2,h3,p{margin:0}
 @keyframes hlp{50%{stroke-opacity:.45}}
 .face .chipd{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.45);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;backdrop-filter:blur(6px)}
 .face .bmf{position:absolute;right:12px;top:10px;color:var(--bookmark);font-size:26px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
-.face .flip-hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-size:13px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.face .flip-hint{position:absolute;left:14px;right:14px;bottom:14px;display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:16px;background:rgba(0,0,0,.6);text-align:center;color:#fff;font-size:16px;font-weight:700;line-height:1.35;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.face .flip-hint span:first-child{font-size:14px;font-weight:600;opacity:.9}
 .back .disp{font-size:44px;line-height:52px;font-weight:700;margin-top:30px;word-break:keep-all}
 .back .rom{color:var(--ts);margin-top:6px;font-size:17px}
 .back .en{margin-top:14px;font-size:22px;font-weight:600}
@@ -144,7 +147,8 @@ h1,h2,h3,p{margin:0}
 .logo{width:96px;height:96px;border-radius:26px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--primary);font-weight:800;font-size:40px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 .onb{padding:0 24px calc(var(--safe-bot) + 20px)}
 .onb .hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.grid2>div{display:flex;min-width:0}
 .pick{border-radius:18px;background:var(--surface);border:2px solid var(--divider);padding:14px 12px;text-align:left;display:flex;flex-direction:column;gap:4px}
 .pick.on{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 10%,var(--surface))}
 .seg{display:flex;background:var(--chip);border-radius:14px;padding:3px;gap:2px}
@@ -222,9 +226,18 @@ h1,h2,h3,p{margin:0}
 .hbimg{flex:none;width:96px;height:124px;border-radius:16px;overflow:hidden;transform:rotate(6deg);box-shadow:0 10px 22px rgba(0,0,0,.28)}
 .hsec{display:flex;align-items:center;justify-content:space-between;margin:28px 0 14px}
 .hsec h2{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.hsl{display:flex;align-items:center;gap:8px;min-width:0}
+.hreroll{flex:none;width:36px;height:36px;border-radius:18px;background:var(--hfill);color:var(--tp);display:flex;align-items:center;justify-content:center}
+.hreroll:active{transform:scale(.92)}
+.hreroll .ic{width:20px;height:20px}
+.hreroll.spin .ic{animation:hspin .45s ease}
+@keyframes hspin{to{transform:rotate(360deg)}}
+.hpop.flip{animation:hflip .3s ease}
+@keyframes hflip{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .hmore{width:36px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center;color:var(--ts)}
 .hmore:active{background:var(--hfill)}
-.hbrands{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 4px}
+.hbrands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 4px;align-items:start}
+.hbrand span{max-width:100%;text-align:center;line-height:1.25;overflow-wrap:anywhere}
 .hbrand{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--tp)}
 .hbrand i{width:66px;height:66px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:transform .12s}
 .hbrand:active i{transform:scale(.92)}
@@ -246,7 +259,14 @@ h1,h2,h3,p{margin:0}
 .lm-i:hover,.lm-i:active{background:var(--chip)}
 .lm-i.on{background:color-mix(in srgb,var(--primary) 10%,transparent)}
 :root[lang=ko] body{word-break:keep-all}
+:root[lang=ja] body{font-family:Pretendard,'Noto Sans JP','Yu Gothic UI','Hiragino Sans','Meiryo',sans-serif;line-break:strict}
 @media(max-width:520px){.langbtn{right:10px;bottom:calc(var(--safe-bot) + 180px);width:40px}.langmenu{top:auto;bottom:calc(var(--safe-bot) + 176px);right:58px}}
+.hlbtn{right:154px;width:34px;padding:0;display:flex;align-items:center;justify-content:center}
+.hlbtn .sl{display:none}
+.hlbtn.off{opacity:.6}
+.hlbtn.off .sl{display:inline}
+.nohl .hlg{display:none}
+@media(max-width:520px){.hlbtn{right:10px;bottom:calc(var(--safe-bot) + 228px);width:40px}.hlbtn.off{opacity:.6}}
 
 .qcat{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-radius:18px;background:var(--surface);border:2px solid transparent;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .qcat i{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-style:normal;margin-bottom:4px}
@@ -265,6 +285,36 @@ h1,h2,h3,p{margin:0}
 .qin:focus{border-color:var(--primary)}
 .qgo{width:54px;height:54px;border-radius:16px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center}
 .qgo .ic{width:28px;height:28px}
+.att{padding:12px 12px 14px}
+.attbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.atttl{display:flex;flex-direction:column;align-items:center;gap:2px}
+.atttl b{font-size:18px}
+.attnav{width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:var(--tp)}
+.attnav:disabled{opacity:.25}
+.attgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.attgrid i{display:block}
+.attgrid .wd{font-size:12px;font-weight:700;color:var(--ts);padding:4px 0}
+.attgrid .d{height:40px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:15px;font-weight:600;position:relative}
+.attgrid .sun{color:var(--danger)}
+.attgrid .sat{color:var(--primary)}
+.attgrid .d.today{outline:2px solid var(--primary);outline-offset:-2px}
+.attgrid .d.fut{opacity:.35}
+.attgrid .d.att{background:var(--primary);color:#fff}
+.attgrid .d.att::after{content:'✓';position:absolute;right:5px;top:2px;font-size:10px;font-weight:800}
+.attbtn{margin-top:12px}
+.attbtn.done{background:var(--known);opacity:1}
+.attmsg{margin-top:10px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--known) 14%,var(--surface));color:var(--tp);font-weight:700;text-align:center;line-height:1.45}
+.attmsg.pop{animation:attpop .35s ease}
+@keyframes attpop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.qform[hidden],.qopts[hidden],.qplay[hidden]{display:none}
+.qtype{flex:none;text-align:center;font-size:17px;font-weight:700;color:var(--tp);padding:10px 16px 0;min-height:0}
+.qtype:empty{display:none}
+.qplay{flex:none;align-self:center;margin-top:10px;display:flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:26px;background:var(--primary);color:#fff;font-size:18px;font-weight:700}
+.qplay .ic{width:26px;height:26px}
+.qplay:active{transform:scale(.96)}
+.qopts{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 0}
+.qopt{min-height:58px;border-radius:16px;border:2px solid var(--divider);background:var(--surface);color:var(--tp);font-size:21px;font-weight:800;padding:6px 8px;word-break:keep-all}
+.qopt:active{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 10%,var(--surface))}
 .qpass{flex:none;display:flex;justify-content:center;padding:0 0 calc(var(--safe-bot) + 6px)}
 .qpass .btn{height:40px;width:auto;padding:0 20px;color:var(--ts)}
 
@@ -282,6 +332,15 @@ h1,h2,h3,p{margin:0}
 .hcar::-webkit-scrollbar{display:none}
 .hcar.dragging{scroll-snap-type:none}
 .hcar .hbanner{flex:0 0 100%;width:auto;margin-top:0;scroll-snap-align:start}
+.hb4{background:linear-gradient(135deg,#DDF3E4,#B0DEC0)!important;cursor:pointer}
+:root[data-theme=dark] .hb4{background:linear-gradient(135deg,#1f3d2c,#16291e)!important}
+.hbsub{opacity:.8;margin-top:6px;line-height:1.35}
+.hbbtn{margin-top:10px;height:36px;padding:0 16px;border-radius:18px;background:#1b1f2a;color:#fff;font-size:14px;font-weight:700}
+:root[data-theme=dark] .hbbtn{background:#f4e6d6;color:#1b1f2a}
+.hbcal{flex:none;position:relative;width:88px;height:96px;border-radius:16px;background:#fff;overflow:visible;transform:rotate(6deg);box-shadow:0 10px 22px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;color:#1b1f2a}
+.hbcal i{display:block;width:100%;height:28px;line-height:28px;border-radius:16px 16px 0 0;background:#E5484D;color:#fff;font-style:normal;font-size:14px;font-weight:800;text-align:center}
+.hbcal b{font-size:44px;line-height:64px;font-weight:900}
+.hbcal em{position:absolute;right:-10px;bottom:-10px;width:32px;height:32px;border-radius:16px;background:var(--known);color:#fff;font-style:normal;font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center;border:3px solid #fff}
 .hb2{background:linear-gradient(135deg,#DFE7FF,#B6C6F5)!important}
 .hb3{background:linear-gradient(135deg,#D9EFFF,#A8D5F6)!important}
 :root[data-theme=dark] .hb2{background:linear-gradient(135deg,#2a3354,#1c2340)!important}
@@ -310,6 +369,12 @@ textarea.inp{display:block;width:100%;font:inherit;font-size:16px}
 .pm-cell:nth-child(2n){border-right:0}
 .pm-cell:active{background:var(--chip)}
 .pm-c{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--divider);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:19px;font-style:normal;line-height:1}
+.brcnt{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;padding:18px 10px;border-radius:20px;background:var(--surface);box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.brcnt i{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid currentColor}
+.brcnt i .ic{width:26px;height:26px}
+.brcnt b{font-size:34px;line-height:1}
+.brcnt.x{color:var(--unknown)}.brcnt.ok{color:var(--known)}
+.btn:disabled{opacity:.4;cursor:default}
 </style>
 </head>
 <body>
@@ -319,6 +384,7 @@ textarea.inp{display:block;width:100%;font:inherit;font-size:16px}
     <div id="app"></div>
     <div class="toast" id="toast"></div>
     <button class="menubtn langbtn" id="langbtn" aria-label="Language" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="display:block"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg></button>
+    <button class="menubtn hlbtn" id="hlbtn" aria-label="Highlight on/off" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="display:block"><path d="M3 5v4h2V5h4V3H5c-1.1 0-2 .9-2 2zm2 10H3v4c0 1.1.9 2 2 2h4v-2H5v-4zm14 4h-4v2h4c1.1 0 2-.9 2-2v-4h-2v4zm0-16h-4v2h4v4h2V5c0-1.1-.9-2-2-2z"/><rect x="8.5" y="9.5" width="7" height="5" rx="1"/><path class="sl" d="M3.5 3.5 20.5 20.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button>
     <button class="menubtn homebtn" id="homebtn" aria-label="Go to Home"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" style="display:block"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></button>
     <button class="menubtn" id="menubtn" aria-label="Open menu" aria-expanded="false">☰</button>
     <div class="langmenu" id="langmenu" role="menu" aria-label="Language"></div>
@@ -332,135 +398,130 @@ const DECKS=[
  {id:'rule',name:'Warning Signs',icon:'⚠️',lv:2,desc:'No smoking, no entry, caution. Signs that keep you out of trouble.'},
  {id:'weather',name:'Weather & Alerts',icon:'🌤️',lv:1,desc:'Forecast boards and weather warnings on streets and in stations.'},
  {id:'cafe',name:'Café & Dessert',icon:'☕',lv:1,desc:'Signs and menu boards at Korea\'s countless cafés.'},
- {id:'food',name:'Restaurants & Pubs',icon:'🍚',lv:1,desc:'Types of eateries, from snack bars to BBQ and street tents.'},
- {id:'fun',name:'Entertainment & Sights',icon:'🎬',lv:1,desc:'Cinema, karaoke, saunas, museums and parks.'},
- {id:'shopping',name:'Shopping',icon:'🛍️',lv:1,desc:'Marts, markets, department stores and specialty shops.'},
- {id:'service',name:'Health & Services',icon:'💊',lv:2,desc:'Pharmacy, hospital, bank, post office and more.'},
- {id:'shop',name:'Open, Closed & Deals',icon:'🏷️',lv:1,desc:'Is the shop open? Is it on sale? Takeout or delivery?'},
- {id:'stay',name:'Places to Stay',icon:'🏨',lv:2,desc:'Hotels, guesthouses, hanok and pensions.'},
- {id:'move',name:'Getting Around',icon:'🚇',lv:2,desc:'Subway, bus, train, taxi and airport signs.'},
- {id:'info',name:'Info & Facilities',icon:'ℹ️',lv:2,desc:'Information desks, lockers, nursing rooms and Wi-Fi.'}
+ {id:'food',name:'Restaurants',icon:'🍚',lv:1,desc:'Types of eateries, from snack bars and BBQ to Chinese, Japanese and Western restaurants.'},
+ {id:'fun',name:'Play Facilities',icon:'🎬',lv:1,desc:'Cinema, karaoke, saunas, museums and parks.'},
+ {id:'shopping',name:'Shopping / Services',icon:'🛍️',lv:1,desc:'Marts, markets, department stores and specialty shops.'},
+ {id:'service',name:'Public Institutions',icon:'🏛️',lv:2,desc:'Hospital, bank, post office, police, fire station, city hall, school, library and airport.'},
+ {id:'stay',name:'Korean Place Names',icon:'🗺️',lv:1,desc:'Names of major Korean cities and regions you see on signs and tickets.'},
+ {id:'move',name:'Transportation',icon:'🚇',lv:2,desc:'Subway, bus, train, taxi, airplane, kick scooter and bicycle signs.'},
+ {id:'info',name:'Info / Facilities',icon:'ℹ️',lv:2,desc:'Information desks, lockers, nursing rooms and Wi-Fi.'}
 ];
-const IMGS={ai_cafe:{src:'img/ai/cafe.svg',w:360,h:600},ai_gogitjip:{src:'img/ai/gogitjip.svg',w:360,h:600},ai_cinema:{src:'img/ai/cinema.svg',w:360,h:600},ai_noraebang:{src:'img/ai/noraebang.svg',w:360,h:600},ai_hospital:{src:'img/ai/hospital.svg',w:360,h:600},ai_hotel:{src:'img/ai/hotel.svg',w:360,h:600},ai_pocha:{src:'img/ai/pocha.svg',w:360,h:600},ai_restroom:{src:'img/ai/restroom.svg',w:360,h:600},ai_open:{src:'img/ai/open.svg',w:360,h:600},ai_airport:{src:'img/ai/airport.svg',w:360,h:600},ph:{src:'img/pharmacy.png',w:400,h:317},cv:{src:'img/cvs.png',w:556,h:359},rs:{src:'img/restaurant.webp',w:1200,h:734},ex:{src:'img/exit.png',w:600,h:600}};
+const IMGS={gd_miseyo:{src:'img/guide_miseyo.jpg',w:880,h:765},rg_seoul:{src:'img/rg_seoul.jpg',w:329,h:241},rg_incheon:{src:'img/rg_incheon.jpg',w:328,h:241},rg_busan:{src:'img/rg_busan.jpg',w:328,h:241},rg_gyeongju:{src:'img/rg_gyeongju.jpg',w:329,h:240},rg_jeonju:{src:'img/rg_jeonju.jpg',w:328,h:240},rg_gangwon:{src:'img/rg_gangwon.jpg',w:328,h:240},rg_suwon:{src:'img/rg_suwon.jpg',w:329,h:242},rg_daegu:{src:'img/rg_daegu.jpg',w:328,h:242},rg_daejeon:{src:'img/rg_daejeon.jpg',w:328,h:242},if_annae:{src:'img/inf_annae.jpg',w:325,h:237},if_maepyoso:{src:'img/inf_maepyoso.jpg',w:325,h:237},if_bogwanham:{src:'img/inf_bogwanham.jpg',w:325,h:237},if_heupyeonsil:{src:'img/inf_heubyeonsil.jpg',w:325,h:238},if_suyusil:{src:'img/inf_suyusil.jpg',w:325,h:238},if_juchajang:{src:'img/inf_juchajang.jpg',w:325,h:238},if_wifi:{src:'img/inf_waipai.jpg',w:325,h:238},if_bunsilmul:{src:'img/inf_bunsilmul.jpg',w:325,h:238},mv_jihacheol:{src:'img/mv_jihacheol.jpg',w:325,h:237},mv_beoseu:{src:'img/mv_beoseu.jpg',w:323,h:237},mv_kikbodeu:{src:'img/mv_kikbodeu.jpg',w:325,h:237},mv_jajeongeo:{src:'img/mv_jajeongeo.jpg',w:325,h:240},mv_jeongnyujang:{src:'img/mv_jeongnyujang.jpg',w:323,h:240},mv_taeksi:{src:'img/mv_taeksi.jpg',w:325,h:240},mv_gosokbeoseu:{src:'img/mv_gosokbeoseu.jpg',w:325,h:240},mv_gicha:{src:'img/mv_gicha.jpg',w:323,h:240},mv_bihaenggi:{src:'img/mv_bihaenggi.jpg',w:325,h:240},pb_byeongwon:{src:'img/pub_byeongwon.jpg',w:318,h:318},pb_eunhaeng:{src:'img/pub_eunhaeng.jpg',w:318,h:318},pb_ucheguk:{src:'img/pub_ucheguk.jpg',w:318,h:318},pb_gyeongchalseo:{src:'img/pub_gyeongchalseo.jpg',w:318,h:318},pb_sicheong:{src:'img/pub_sicheong.jpg',w:318,h:318},pb_hakgyo:{src:'img/pub_hakgyo.jpg',w:318,h:318},pb_gonghang:{src:'img/pub_gonghang.jpg',w:318,h:318},pb_doseogwan:{src:'img/pub_doseogwan.jpg',w:318,h:318},pb_sobangseo:{src:'img/pub_sobangseo.jpg',w:318,h:318},pb_miyongsil:{src:'img/pub_miyongsil.jpg',w:272,h:277},pb_angyeongjeom:{src:'img/pub_angyeongjeom.jpg',w:272,h:277},fd_sikdang:{src:'img/food_sikdang.jpg',w:319,h:319},fd_hansik:{src:'img/food_hansik.jpg',w:319,h:319},fd_jungsikjip:{src:'img/food_jungsikjip.jpg',w:319,h:319},fd_ilsik:{src:'img/food_ilsik.jpg',w:319,h:319},fd_yangsik:{src:'img/food_yangsik.jpg',w:319,h:319},fd_bunsik:{src:'img/food_bunsik.jpg',w:319,h:319},fd_chikin:{src:'img/food_chikin.jpg',w:319,h:319},fd_gogitjip:{src:'img/food_gogitjip.jpg',w:319,h:319},fd_hoetjip:{src:'img/food_hoetjip.jpg',w:319,h:319},cf_kape:{src:'img/cafe_kape.jpg',w:315,h:315},'cf_aiseu-amerikano':{src:'img/cafe_aiseu-amerikano.jpg',w:315,h:315},'cf_orenji-juseu':{src:'img/cafe_orenji-juseu.jpg',w:315,h:315},cf_latte:{src:'img/cafe_latte.jpg',w:315,h:315},cf_dijeoteu:{src:'img/cafe_dijeoteu.jpg',w:315,h:315},cf_bingsu:{src:'img/cafe_bingsu.jpg',w:315,h:315},cf_ppangjip:{src:'img/cafe_ppangjip.jpg',w:315,h:315},cf_keikeu:{src:'img/cafe_keikeu.jpg',w:315,h:315},sh_pyeonuijeom:{src:'img/shop_pyeonuijeom.jpg',w:928,h:617},sh_mateu:{src:'img/shop_mateu.jpg',w:330,h:217},sh_baekhwajeom:{src:'img/shop_baekhwajeom.jpg',w:330,h:217},sh_sijang:{src:'img/shop_sijang.jpg',w:330,h:217},sh_myeonseje:{src:'img/shop_myeonseje.jpg',w:330,h:217},sh_hwajangpum:{src:'img/shop_hwajangpum.jpg',w:330,h:217},sh_seojeom:{src:'img/shop_seojeom.jpg',w:330,h:217},sh_setakso:{src:'img/shop_setakso.jpg',w:330,h:217},sh_kkotjip:{src:'img/shop_kkotjip.jpg',w:330,h:217},fn_norigongwon:{src:'img/fun_norigongwon.jpg',w:246,h:327},fn_yeonghwagwan:{src:'img/fun_yeonghwagwan.jpg',w:366,h:488},fn_pcbang:{src:'img/fun_pcbang.jpg',w:366,h:488},fn_noraebang:{src:'img/fun_noraebang.jpg',w:366,h:488},fn_ograkshil:{src:'img/fun_ograkshil.jpg',w:366,h:488},fn_jjimjilbang:{src:'img/fun_jjimjilbang.jpg',w:366,h:488},fn_bangmulgwan:{src:'img/fun_bangmulgwan.jpg',w:366,h:488},fn_misulgwan:{src:'img/fun_misulgwan.jpg',w:366,h:488},fn_gongwon:{src:'img/fun_gongwon.jpg',w:366,h:488},rl_geumyeon:{src:'img/rule_geumyeon.jpg',w:330,h:330},rl_churipgeumji:{src:'img/rule_churipgeumji.jpg',w:330,h:330},rl_juchageumji:{src:'img/rule_juchageumji.jpg',w:330,h:330},rl_chwaryeonggeumji:{src:'img/rule_chwaryeonggeumji.jpg',w:330,h:330},rl_juui:{src:'img/rule_juui.jpg',w:330,h:330},rl_wiheom:{src:'img/rule_wiheom.jpg',w:330,h:330},rl_gongsajung:{src:'img/rule_gongsajung.jpg',w:330,h:330},rl_anjeonjeil:{src:'img/rule_anjeonjeil.jpg',w:330,h:330},rl_churak:{src:'img/rule_churak.jpg',w:330,h:330},wt_malgeum:{src:'img/weather_malgeum.jpg',w:333,h:246},wt_angae:{src:'img/weather_angae.jpg',w:333,h:246},wt_taepung:{src:'img/weather_taepung.jpg',w:333,h:246},wt_baram:{src:'img/weather_baram.jpg',w:333,h:246},wt_hanpa:{src:'img/weather_hanpa.jpg',w:333,h:246},wt_heurim:{src:'img/weather_heurim.jpg',w:333,h:246},wt_pogyeom:{src:'img/weather_pogyeom.jpg',w:333,h:246},wt_misemeonji:{src:'img/weather_misemeonji.jpg',w:333,h:246},wt_bi:{src:'img/weather_bi.jpg',w:333,h:246},gd_ipgu:{src:'img/guide_ipgu.jpg',w:493,h:490},gd_bisanggu:{src:'img/guide_bisanggu.jpg',w:499,h:490},gd_hwajangsil:{src:'img/guide_hwajangsil.jpg',w:492,h:490},gd_gyedan:{src:'img/guide_gyedan.jpg',w:746,h:492},gd_ellibeiteo:{src:'img/guide_ellibeiteo.jpg',w:750,h:492},dg:{src:'img/dangginseyo.png',w:670,h:382},ai_cafe:{src:'img/ai/cafe.svg',w:360,h:600},ai_gogitjip:{src:'img/ai/gogitjip.svg',w:360,h:600},ai_cinema:{src:'img/ai/cinema.svg',w:360,h:600},ai_noraebang:{src:'img/ai/noraebang.svg',w:360,h:600},ai_hospital:{src:'img/ai/hospital.svg',w:360,h:600},ai_hotel:{src:'img/ai/hotel.svg',w:360,h:600},ai_pocha:{src:'img/ai/pocha.svg',w:360,h:600},ai_restroom:{src:'img/ai/restroom.svg',w:360,h:600},ai_open:{src:'img/ai/open.svg',w:360,h:600},ai_airport:{src:'img/ai/airport.svg',w:360,h:600},ph:{src:'img/pharmacy.png',w:400,h:317},cv:{src:'img/cvs.png',w:556,h:359},rs:{src:'img/restaurant.webp',w:1200,h:734},ex:{src:'img/exit.png',w:600,h:600}};
 const g=(deck,id,h,rom,en,note,gen)=>({deck,id,h,rom,en,note,gen});
 const st=(c1,props,o={})=>Object.assign({kind:'store',c1,c2:'#FFFFFF',props},o);
 const CARDS=[
  /* Doors & Directions */
- g('door','ipgu','입구','ipgu','Entrance','Entrance. 입 (enter) + 구 (opening). It marks the way in, and its opposite is 출구 (exit).',{kind:'plate',icon:'in',c1:'#1F3A5F'}),
+ {deck:'door',id:'ipgu',h:'입구',rom:'ipgu',en:'Entrance',note:'Entrance. 입 (enter) + 구 (opening). It marks the way in, and its opposite is 출구 (exit).',img:'gd_ipgu',boxes:[[223,73,185,83]],crop:[0,0,493,490]},
  {deck:'door',id:'chulgu',h:'출구',rom:'chulgu',en:'Exit',note:'Exit. 출 (go out) + 구 (opening). In subway stations it comes with a number, like 3번 출구 (Exit 3).',img:'ex',boxes:[[262,230,176,82]],crop:[30,110,540,380]},
- g('door','bisanggu','비상구','bisanggu','Emergency exit','Emergency exit. 비상 (emergency) + 구 (exit). A green sign with a running figure; find it when you check into a hotel or enter a building.',{kind:'plate',icon:'run',c1:'#1B8A3E'}),
- g('door','dangginseyo','당기세요','dangginseyo','Pull (the door)','Please pull. From the verb 당기다 (to pull) plus the polite ending -세요. Often a sticker on glass doors.',{kind:'door',c1:'#C62828'}),
- g('door','miseyo','미세요','miseyo','Push (the door)','Please push. From the verb 밀다 (to push); the ㄹ drops before -세요. The opposite of 당기세요.',{kind:'door',c1:'#1D6FD8'}),
- {deck:'door',id:'hwajangsil',h:'화장실',rom:'hwajangsil',en:'Restroom',note:'Restroom / toilet. 화장 (grooming) + 실 (room). Blue signs with two figures mark it. Probably the most useful word on your trip.',img:'ai_restroom',boxes:[[120,292,120,46]],crop:[0,0,360,600]},
- g('door','gyedan','계단','gyedan','Stairs','Stairs. Seen in stairwells of malls and subway stations, usually with a stair pictogram.',{kind:'plate',icon:'stairs',c1:'#546E7A'}),
- g('door','ellibeiteo','엘리베이터','ellibeiteo','Elevator','Elevator. The English word written in Hangul. Look for the up and down arrow buttons.',{kind:'plate',icon:'elev',c1:'#37474F'}),
+ {deck:'door',id:'bisanggu',h:'비상구',rom:'bisanggu',en:'Emergency exit',note:'Emergency exit. 비상 (emergency) + 구 (exit). A green sign with a running figure; find it when you check into a hotel or enter a building.',img:'gd_bisanggu',boxes:[[200,106,247,77]],crop:[0,0,499,490]},
+ {deck:'door',id:'dangginseyo',h:'당기세요',rom:'dangginseyo',en:'Pull (the door)',note:'Please pull. From the verb 당기다 (to pull) plus the polite ending -세요. Often a sticker on glass doors.',img:'dg',boxes:[[340,171,115,42]],crop:[110,0,420,382]},
+ {deck:'door',id:'miseyo',h:'미세요',rom:'miseyo',en:'Push (the door)',note:'Please push. From the verb 밀다 (to push); the ㄹ drops before -세요. The opposite of 당기세요.',img:'gd_miseyo',boxes:[[218,368,224,86]],crop:[0,0,880,765]},
+ {deck:'door',id:'hwajangsil',h:'화장실',rom:'hwajangsil',en:'Restroom',note:'Restroom / toilet. 화장 (grooming) + 실 (room). Blue signs with two figures mark it. Probably the most useful word on your trip.',img:'gd_hwajangsil',boxes:[[231,156,216,80]],crop:[0,0,492,490]},
+ {deck:'door',id:'gyedan',h:'계단',rom:'gyedan',en:'Stairs',note:'Stairs. Seen in stairwells of malls and subway stations, usually with a stair pictogram.',img:'gd_gyedan',boxes:[[292,144,166,92]],crop:[0,0,746,492]},
+ {deck:'door',id:'ellibeiteo',h:'엘리베이터',rom:'ellibeiteo',en:'Elevator',note:'Elevator. The English word written in Hangul. Look for the up and down arrow buttons.',img:'gd_ellibeiteo',boxes:[[301,69,324,77]],crop:[0,0,750,492]},
  /* Rules & Warnings */
- g('rule','geumyeon','금연','geumyeon','No smoking','No smoking. 금 (prohibit) + 연 (smoke). Common in cafés, subway stations and apartment buildings.',{kind:'prohibit',icon:'cig'}),
- g('rule','churipgeumji','출입금지','churipgeumji','No entry','No entry. 출입 (going in and out) + 금지 (prohibition). Do not go past the sign.',{kind:'prohibit',icon:'man'}),
- g('rule','juchageumji','주차금지','juchageumji','No parking','No parking. 주차 (parking) + 금지 (prohibition). Seen in narrow alleys and in front of shops.',{kind:'prohibit',icon:'car'}),
- g('rule','chwaryeonggeumji','촬영금지','chwaryeonggeumji','No photography','No photography. 촬영 (shooting photos or video) + 금지. Common in museums, theaters and some shops.',{kind:'prohibit',icon:'camera'}),
- g('rule','juui','주의','juui','Caution','Caution / watch out. Yellow warning signs for wet floors, steps and similar hazards.',{kind:'warn',c1:'#FFC400',c2:'#111111'}),
- g('rule','wiheom','위험','wiheom','Danger','Danger. A stronger warning than 주의, so keep away.',{kind:'warn',c1:'#D32F2F',c2:'#FFFFFF'}),
- g('rule','gongsajung','공사중','gongsajung','Under construction','Under construction. 공사 (construction work) + 중 (in progress). Watch for it on sidewalks and building fronts.',{kind:'warn',c1:'#FF8F00',c2:'#111111'}),
+ {deck:'rule',id:'geumyeon',h:'금연',rom:'geumyeon',en:'No smoking',note:'No smoking. 금 (prohibit) + 연 (smoke). Common in cafés, subway stations and apartment buildings.',img:'rl_geumyeon',boxes:[[125,182,81,37]],mask:[[115,220,101,23]],crop:[0,0,330,330]},
+ {deck:'rule',id:'churipgeumji',h:'출입금지',rom:'churipgeumji',en:'No entry',note:'No entry. 출입 (going in and out) + 금지 (prohibition). Do not go past the sign.',img:'rl_churipgeumji',boxes:[[98,182,137,37]],mask:[[131,220,72,22]],crop:[0,0,330,330]},
+ {deck:'rule',id:'juchageumji',h:'주차금지',rom:'juchageumji',en:'No parking',note:'No parking. 주차 (parking) + 금지 (prohibition). Seen in narrow alleys and in front of shops.',img:'rl_juchageumji',boxes:[[119,182,125,37]],mask:[[126,220,96,22]],crop:[0,0,330,330]},
+ {deck:'rule',id:'chwaryeonggeumji',h:'촬영금지',rom:'chwaryeonggeumji',en:'No photography',note:'No photography. 촬영 (shooting photos or video) + 금지. Common in museums, theaters and some shops.',img:'rl_chwaryeonggeumji',boxes:[[109,188,115,37]],mask:[[104,226,126,21]],crop:[0,0,330,330]},
+ {deck:'rule',id:'juui',h:'주의',rom:'juui',en:'Caution',note:'Caution / watch out. Yellow warning signs for wet floors, steps and similar hazards.',img:'rl_juui',boxes:[[133,188,72,37]],mask:[[138,226,65,21]],crop:[0,0,330,330]},
+ {deck:'rule',id:'wiheom',h:'위험',rom:'wiheom',en:'Danger',note:'Danger. A stronger warning than 주의, so keep away.',img:'rl_wiheom',boxes:[[136,188,78,37]],mask:[[144,226,65,21]],crop:[0,0,330,330]},
+ {deck:'rule',id:'gongsajung',h:'공사중',rom:'gongsajung',en:'Under construction',note:'Under construction. 공사 (construction work) + 중 (in progress). Watch for it on sidewalks and building fronts.',img:'rl_gongsajung',boxes:[[127,186,87,36]],mask:[[110,224,124,20]],crop:[0,0,330,330]},
+ {deck:'rule',id:'anjeonjeil',h:'안전제일',rom:'anjeon-jeil',en:'Safety first',note:'Safety first. 안전 (safety) + 제일 (number one). A common slogan at construction sites, factories and public facilities.',img:'rl_anjeonjeil',boxes:[[111,186,130,36]],mask:[[131,224,90,20]],crop:[0,0,330,330]},
+ {deck:'rule',id:'churak',h:'추락주의',rom:'churak-juui',en:'Beware of falling',note:'Beware of falling. 추락 (falling from a height) + 주의 (caution). Seen near stairs, ledges, cliffs and the edges of construction sites.',img:'rl_churak',boxes:[[114,186,132,36]],mask:[[117,224,125,22]],crop:[0,0,330,330]},
  /* Weather & Alerts */
- g('weather','malgeum','맑음','malgeum','Clear / sunny','Clear / sunny. The noun form of 맑다 (to be clear). Used on forecast boards for clear skies.',{kind:'weather',icon:'sun',c1:'#2F8CFF',temp:'24°'}),
- g('weather','heurim','흐림','heurim','Cloudy','Cloudy. The noun form of 흐리다 (to be overcast). The forecast word for a grey, overcast day.',{kind:'weather',icon:'cloud',c1:'#6B7C93',temp:'19°'}),
- g('weather','bi','비','bi','Rain','Rain. A one-syllable word. When you see it in a forecast, carry an umbrella (우산).',{kind:'weather',icon:'rain',c1:'#3B6FD8',temp:'17°'}),
+ {deck:'weather',id:'malgeum',h:'맑음',rom:'malgeum',en:'Clear / sunny',note:'Clear / sunny. The noun form of 맑다 (to be clear). Used on forecast boards for clear skies.',img:'wt_malgeum',boxes:[[128,158,74,37]],mask:[[129,196,72,23]],crop:[0,0,333,246]},
+ {deck:'weather',id:'heurim',h:'흐림',rom:'heurim',en:'Cloudy',note:'Cloudy. The noun form of 흐리다 (to be overcast). The forecast word for a grey, overcast day.',img:'wt_heurim',boxes:[[133,157,74,38]],mask:[[137,197,66,22]],crop:[0,0,333,246]},
+ {deck:'weather',id:'bi',h:'비',rom:'bi',en:'Rain',note:'Rain. A one-syllable word. When you see it in a forecast, carry an umbrella (우산).',img:'wt_bi',boxes:[[155,160,40,38]],mask:[[140,199,60,24]],crop:[0,0,333,246]},
  g('weather','nun','눈','nun','Snow','Snow. 눈 also means \'eye\', but on a forecast board it means snow.',{kind:'weather',icon:'snow',c1:'#5BA7E8',temp:'-2°'}),
- g('weather','baram','바람','baram','Wind','Wind. Forecasts often show the wind speed in m/s next to it.',{kind:'weather',icon:'wind',c1:'#2E9BA8',temp:'15°'}),
- g('weather','angae','안개','angae','Fog','Fog. Common on river and mountain roads in the early morning.',{kind:'weather',icon:'fog',c1:'#7A8794',temp:'11°'}),
- g('weather','misemeonji','미세먼지','misemeonji','Fine dust','Fine dust (PM10/PM2.5). 미세 (tiny) + 먼지 (dust). Check the level before going out; masks are common on bad days.',{kind:'weather',icon:'dust',c1:'#A8742F',temp:'21°'}),
- g('weather','pogyeom','폭염','pogyeom','Heat wave','Heat wave. 폭 (violent) + 염 (heat). In a summer heat wave warning, drink water and avoid the midday sun.',{kind:'weather',icon:'heat',c1:'#E5483A',temp:'38°'}),
- g('weather','hanpa','한파','hanpa','Cold wave','Cold wave. 한 (cold) + 파 (wave). In a winter cold wave warning, dress warmly.',{kind:'weather',icon:'cold',c1:'#2F6FD8',temp:'-12°'}),
- g('weather','taepung','태풍','taepung','Typhoon','Typhoon. A strong tropical storm in summer and autumn; shops may close and flights can be cancelled.',{kind:'weather',icon:'typhoon',c1:'#5A3FB8',temp:'26°'}),
- /* Open, Closed & Deals */
- {deck:'shop',id:'yeongeopjung',h:'영업중',rom:'yeongeopjung',en:'Open (for business)',note:'Open for business. 영업 (business) + 중 (in progress). Hung on shop doors while the shop is open.',img:'ai_open',boxes:[[80,126,200,66]],crop:[0,0,360,600]},
- g('shop','junbijung','준비중','junbijung','Preparing (not open yet)','Getting ready (not open yet). 준비 (preparation) + 중. The shop is not serving customers right now.',{kind:'hanging',c1:'#455A64'}),
- g('shop','hyumu','휴무','hyumu','Day off (closed)','Day off / closed. 휴 (rest) + 무 (work). Shops post 정기휴무 for their regular closing day.',{kind:'hanging',c1:'#6D4C41'}),
- g('shop','isipsasi','24시','isipsasi','Open 24 hours','Open 24 hours. Read \'isipsa-si\' (24 o\'clock). Common on convenience stores and diners.',{kind:'led',c1:'#FF3B30',wall:'#15171d'}),
- g('shop','pojang','포장','pojang','Takeout (packaging)','Takeout. Literally \'packaging\'. At cafés and restaurants it means food to go.',{kind:'led',c1:'#FFB300',wall:'#15171d'}),
- g('shop','baedal','배달','baedal','Delivery','Delivery. Food delivery is huge in Korea; many restaurants post this sign or take orders by app.',{kind:'led',c1:'#34C3FF',wall:'#15171d'}),
- g('shop','harin','할인','harin','Discount','Discount. 할 (divide, cut) + 인 (pull down): a price reduction. Look for it on sale banners.',{kind:'banner',c1:'#FFD54F'}),
- g('shop','seil','세일','seil','Sale','Sale. The English word \'sale\' written in Hangul, often printed in big red letters.',{kind:'banner',c1:'#FFF176'}),
- g('shop','muryo','무료','muryo','Free (of charge)','Free of charge. 무 (none) + 료 (fee). Used in free Wi-Fi, free samples and free delivery.',{kind:'banner',c1:'#FFE082',c2:'#1B8A3E'}),
+ {deck:'weather',id:'baram',h:'강풍',rom:'gangpung',en:'Strong wind',note:'Strong wind. 강 (strong) + 풍 (wind). When a strong wind warning is issued, secure loose objects and take care outdoors.',img:'wt_baram',boxes:[[130,157,72,38]],mask:[[130,197,72,22]],crop:[0,0,333,246]},
+ {deck:'weather',id:'angae',h:'안개',rom:'angae',en:'Fog',note:'Fog. Common on river and mountain roads in the early morning.',img:'wt_angae',boxes:[[130,157,75,37]],mask:[[135,195,65,22]],crop:[0,0,333,246]},
+ {deck:'weather',id:'misemeonji',h:'미세먼지',rom:'misemeonji',en:'Fine dust',note:'Fine dust (PM10/PM2.5). 미세 (tiny) + 먼지 (dust). Check the level before going out; masks are common on bad days.',img:'wt_misemeonji',boxes:[[103,160,134,38]],mask:[[125,199,90,24]],crop:[0,0,333,246]},
+ {deck:'weather',id:'pogyeom',h:'폭염',rom:'pogyeom',en:'Heat wave',note:'Heat wave. 폭 (violent) + 염 (heat). In a summer heat wave warning, drink water and avoid the midday sun.',img:'wt_pogyeom',boxes:[[130,160,72,37]],mask:[[110,199,115,24]],crop:[0,0,333,246]},
+ {deck:'weather',id:'hanpa',h:'한파',rom:'hanpa',en:'Cold wave',note:'Cold wave. 한 (cold) + 파 (wave). In a winter cold wave warning, dress warmly.',img:'wt_hanpa',boxes:[[133,157,72,38]],mask:[[110,197,117,22]],crop:[0,0,333,246]},
+ {deck:'weather',id:'taepung',h:'태풍',rom:'taepung',en:'Typhoon',note:'Typhoon. A strong tropical storm in summer and autumn; shops may close and flights can be cancelled.',img:'wt_taepung',boxes:[[130,157,75,37]],mask:[[122,195,93,22]],crop:[0,0,333,246]},
  /* Café & Dessert */
- {deck:'cafe',id:'kape',h:'카페',rom:'kape',en:'Café',note:'Café. The French/English word \'café\' written in Hangul. You will see it everywhere in Korea.',img:'ai_cafe',boxes:[[96,72,168,86]],crop:[0,0,360,600]},
- g('cafe','keopi','커피','keopi','Coffee','Coffee. The English word written in Hangul. 커피 전문점 means a coffee specialty shop.',st('#FFB547',['cup'],{dark:true,wall:'#17161d'})),
- g('cafe','amerikano','아메리카노','amerikano','Americano','Americano. Espresso with water. The most ordered drink in Korea, usually served iced.',{kind:'chalk',icon:'cup',c1:'#2E3B34',wall:'#D9CDB4'}),
- g('cafe','latte','라떼','latte','Latte','Latte. Short for 카페라떼 (café latte): espresso with steamed milk. Flavored versions are common.',{kind:'chalk',icon:'cup',c1:'#3B2F2F',wall:'#E3D5BF'}),
- g('cafe','aiseu','아이스','aiseu','Iced','Iced. Say 아이스 to get your drink cold; many Koreans drink iced coffee even in winter.',{kind:'chalk',icon:'cup',c1:'#1F3B4D',wall:'#D6E2E8'}),
- g('cafe','dijeoteu','디저트','dijeoteu','Dessert','Dessert. The English word written in Hangul. Seen at cafés that sell cakes and sweets.',st('#EC6FA0',['cake'],{wall:'#F5E1E8'})),
- g('cafe','bingsu','빙수','bingsu','Shaved ice dessert','Shaved ice dessert, often topped with red beans or fruit. A summer favorite.',st('#4FB3E8',['bowl'],{wall:'#E1EEF4'})),
- g('cafe','beikeori','베이커리','beikeori','Bakery','Bakery. The English word written in Hangul. Korean bakeries sell both bread and cakes.',st('#9A5B2C',['cake','cup'],{c2:'#FFF1DC',wall:'#EBD9C8'})),
- g('cafe','keikeu','케이크','keikeu','Cake','Cake. The English word written in Hangul. Birthday cakes are sold at bakeries and many cafés.',{kind:'chalk',icon:'cake',c1:'#4A2C3A',wall:'#F0DCE4'}),
- /* Restaurants & Pubs */
- {deck:'food',id:'sikdang',h:'식당',rom:'sikdang',en:'Restaurant',note:'Restaurant. 식 (eating) + 당 (hall). A general word for a place to eat. Here it ends the shop name 조은식당 (Jo-eun Restaurant).',img:'rs',boxes:[[700,62,222,84]],crop:[440,0,540,540]},
- g('food','matjip','맛집','matjip','Must-try restaurant','Famous good restaurant. 맛 (taste) + 집 (house). A place known for tasty food, often with a queue.',st('#B3261E',['bowl'],{deco:'lanterns',c2:'#FFE9A8',wall:'#E8DCC8'})),
- g('food','hansik','한식','hansik','Korean food','Korean food. 한 (Korea) + 식 (meal). Signs for restaurants serving traditional Korean dishes.',st('#5D4037',['bowl'],{deco:'roof',c2:'#F7E9CF',wall:'#D9D0C0'})),
- g('food','bunsik','분식','bunsik','Snack bar','Snack bar. A casual, cheap spot for tteokbokki, kimbap and ramyeon.',st('#F2A93B',['bowl'],{c2:'#2B1B0E',wall:'#F3E6D2'})),
- g('food','chikin','치킨','chikin','Fried chicken','Fried chicken. From \'chicken\', but in Korea it usually means fried chicken, often with beer (치맥).',st('#E8452C',['chicken','beer'],{wall:'#E5E1D8'})),
- {deck:'food',id:'gogitjip',h:'고깃집',rom:'gogitjip',en:'BBQ restaurant',note:'BBQ restaurant. 고기 (meat) + 집 (house). You grill the meat yourself at the table.',img:'ai_gogitjip',boxes:[[70,100,220,72]],crop:[0,0,360,600]},
- g('food','gukbap','국밥','gukbap','Rice soup','Rice soup. 국 (soup) + 밥 (rice). A hearty comfort meal.',st('#5D4037',['bowl'],{c2:'#FFE0B2',wall:'#E2D8CA'})),
- g('food','hoetjip','횟집','hoetjip','Raw fish restaurant','Raw fish restaurant. 회 (sliced raw fish) + 집. A fish tank in the window shows the fish is fresh.',st('#1565C0',['fish','fish'],{water:true,wall:'#D7E4EE'})),
- {deck:'food',id:'pocha',h:'포장마차',rom:'pojangmacha',en:'Street tent bar',note:'Street tent bar. An orange tent selling snacks and soju, popular in the evening.',img:'ai_pocha',boxes:[[64,244,232,56]],crop:[0,0,360,600]},
- g('food','hopeu','호프','hopeu','Pub (beer hall)','Beer pub. A casual pub for draft beer and snacks, often open late.',st('#FFC107',['beer'],{dark:true,wall:'#17161d'})),
+ {deck:'cafe',id:'kape',h:'카페',rom:'kape',en:'Café',note:'Café. The French/English word \'café\' written in Hangul. You will see it everywhere in Korea.',img:'cf_kape',boxes:[[112,42,90,54]],crop:[0,0,315,315]},
+ {deck:'cafe',id:'aiseu-amerikano',h:'아이스아메리카노',rom:'aiseu-amerikano',en:'Iced Americano',note:'Iced Americano. 아이스 (ice) + 아메리카노. Espresso with water over ice, the most ordered drink in Korea, even in winter.',img:'cf_aiseu-amerikano',boxes:[[42,48,244,50]],crop:[0,0,315,315]},
+ {deck:'cafe',id:'orenji-juseu',h:'오렌지 주스',rom:'orenji-juseu',en:'Orange juice',note:'Orange juice. 오렌지 (orange) + 주스 (juice). Both words are English loanwords; juice is a common non-coffee choice at cafés.',img:'cf_orenji-juseu',boxes:[[90,40,178,46]],crop:[0,0,315,315]},
+ {deck:'cafe',id:'latte',h:'라떼',rom:'latte',en:'Latte',note:'Latte. Short for 카페라떼 (café latte): espresso with steamed milk. Flavored versions are common.',img:'cf_latte',boxes:[[112,42,98,56]],crop:[0,0,315,315]},
+ {deck:'cafe',id:'dijeoteu',h:'디저트집',rom:'dijeoteu-jip',en:'Dessert shop',note:'Dessert shop. 디저트 (dessert) + 집 (shop). Seen at cafés that sell cakes and sweets.',img:'cf_dijeoteu',boxes:[[88,42,138,52]],crop:[0,0,315,315]},
+ {deck:'cafe',id:'bingsu',h:'빙수집',rom:'bingsu-jip',en:'Shaved ice shop',note:'Shaved ice shop. 빙수 (shaved ice) + 집 (shop), often serving red bean or fruit toppings. A summer favorite.',img:'cf_bingsu',boxes:[[136,52,70,52]],crop:[0,0,315,315]},
+ {deck:'cafe',id:'ppangjip',h:'빵집',rom:'ppangjip',en:'Bakery',note:'Bakery. 빵 (bread) + 집 (house). A shop that bakes and sells bread; many also sell cakes and pastries.',img:'cf_ppangjip',boxes:[[132,48,94,56]],crop:[0,0,315,315]},
+ {deck:'cafe',id:'keikeu',h:'케이크가게',rom:'keikeu-gage',en:'Cake shop',note:'Cake shop. 케이크 (cake) + 가게 (shop). Birthday cakes are sold at bakeries and many cafés.',img:'cf_keikeu',boxes:[[102,52,112,52]],crop:[0,0,315,315]},
+ /* Restaurants */
+ {deck:'food',id:'sikdang',h:'식당',rom:'sikdang',en:'Restaurant',note:'Restaurant. 식 (eating) + 당 (hall). A general word for a place to eat, often written alone on a wooden signboard.',img:'fd_sikdang',boxes:[[108,26,104,62]],crop:[0,0,319,319]},
+ {deck:'food',id:'hansik',h:'한식',rom:'hansik',en:'Korean food',note:'Korean food. 한 (Korea) + 식 (meal). Signs for restaurants serving traditional Korean dishes.',img:'fd_hansik',boxes:[[116,98,84,40]],crop:[0,0,319,319]},
+ {deck:'food',id:'jungsikjip',h:'중식집',rom:'jungsikjip',en:'Chinese restaurant',note:'Chinese restaurant. 중식 (Chinese food) + 집 (house). Look for jajangmyeon, jjamppong and sweet-and-sour pork (tangsuyuk).',img:'fd_jungsikjip',boxes:[[86,22,148,66]],crop:[0,0,319,319]},
+ {deck:'food',id:'ilsik',h:'일식',rom:'ilsik',en:'Japanese food',note:'Japanese food. 일 (Japan) + 식 (meal). Signs for sushi, ramen and udon restaurants.',img:'fd_ilsik',boxes:[[108,24,96,54]],crop:[0,0,319,319]},
+ {deck:'food',id:'yangsik',h:'양식',rom:'yangsik',en:'Western food',note:'Western food. 양 (the West) + 식 (meal). Signs for pasta, steak and pizza restaurants.',img:'fd_yangsik',boxes:[[106,44,104,58]],crop:[0,0,319,319]},
+ {deck:'food',id:'bunsik',h:'분식집',rom:'bunsikjip',en:'Snack bar',note:'Snack bar. 분식 (flour-based snacks) + 집 (shop). A casual, cheap spot for tteokbokki, kimbap and ramyeon.',img:'fd_bunsik',boxes:[[92,32,146,56]],crop:[0,0,319,319]},
+ {deck:'food',id:'chikin',h:'치킨가게',rom:'chikin-gage',en:'Fried chicken shop',note:'Fried chicken shop. 치킨 (fried chicken) + 가게 (shop). From \'chicken\', but in Korea it usually means fried chicken, often with beer (치맥).',img:'fd_chikin',boxes:[[48,24,222,62]],crop:[0,0,319,319]},
+ {deck:'food',id:'gogitjip',h:'고깃집',rom:'gogitjip',en:'BBQ restaurant',note:'BBQ restaurant. 고기 (meat) + 집 (house). You grill the meat yourself at the table.',img:'fd_gogitjip',boxes:[[96,32,138,52]],crop:[0,0,319,319]},
+ {deck:'food',id:'hoetjip',h:'횟집',rom:'hoetjip',en:'Raw fish restaurant',note:'Raw fish restaurant. 회 (sliced raw fish) + 집. A fish tank in the window shows the fish is fresh.',img:'fd_hoetjip',boxes:[[106,28,126,64]],crop:[0,0,319,319]},
  /* Entertainment & Sights */
- {deck:'fun',id:'yeonghwagwan',h:'영화관',rom:'yeonghwagwan',en:'Cinema',note:'Cinema. 영화 (movie) + 관 (hall). 극장 is another word for theater.',img:'ai_cinema',boxes:[[64,100,232,78]],crop:[0,0,360,600]},
- {deck:'fun',id:'noraebang',h:'노래방',rom:'noraebang',en:'Karaoke room',note:'Karaoke room. 노래 (song) + 방 (room). You rent a private room by the hour.',img:'ai_noraebang',boxes:[[66,104,228,76]],crop:[0,0,360,600]},
- g('fun','pcbang','PC방','pi-si-bang','PC café (internet cafe)','PC café (internet café). Read \'pi-si-bang\'. Computers are rented by the hour, popular for gaming.',st('#35B0FF',['monitor'],{dark:true,wall:'#0f1626'})),
- g('fun','ograkshil','오락실','orakshil','Arcade','Arcade. 오락 (amusement) + 실 (room). Arcade machines and claw games.',st('#A66BFF',['monitor'],{dark:true,wall:'#161029'})),
- g('fun','jjimjilbang','찜질방','jjimjilbang','Korean spa / sauna','Korean spa / sauna. A bathhouse with hot rooms for sweating and resting. Many are open late, some 24 hours.',st('#B5442A',['steam'],{c2:'#FFF2DC',wall:'#E3DDD2'})),
- g('fun','bangmulgwan','박물관','bangmulgwan','Museum','Museum. 박물 (collected objects) + 관 (hall). Many are free or cheap and offer English guides.',st('#37474F',['book'],{deco:'columns',wall:'#D9DEE2'})),
- g('fun','misulgwan','미술관','misulgwan','Art museum','Art museum. 미술 (fine art) + 관 (hall). A place to see exhibitions.',st('#6D4C41',['frame'],{deco:'columns',wall:'#E4DAD0'})),
- g('fun','gongwon','공원','gongwon','Park','Park. 공 (public) + 원 (garden). Parks have walking paths and picnic areas, many along rivers.',{kind:'park',c1:'#6D4C41'}),
+ {deck:'fun',id:'yeonghwagwan',h:'영화관',rom:'yeonghwagwan',en:'Cinema',note:'Cinema. 영화 (movie) + 관 (hall). 극장 is another word for theater.',img:'fn_yeonghwagwan',boxes:[[148,66,175,62]],crop:[0,0,366,488]},
+ {deck:'fun',id:'noraebang',h:'노래방',rom:'noraebang',en:'Karaoke room',note:'Karaoke room. 노래 (song) + 방 (room). You rent a private room by the hour.',img:'fn_noraebang',boxes:[[142,63,170,60]],crop:[0,0,366,488]},
+ {deck:'fun',id:'pcbang',h:'PC방',rom:'pi-si-bang',en:'PC café (internet cafe)',note:'PC café (internet café). Read \'pi-si-bang\'. Computers are rented by the hour, popular for gaming.',img:'fn_pcbang',boxes:[[170,60,153,66]],crop:[0,0,366,488]},
+ {deck:'fun',id:'ograkshil',h:'오락실',rom:'orakshil',en:'Arcade',note:'Arcade. 오락 (amusement) + 실 (room). Arcade machines and claw games.',img:'fn_ograkshil',boxes:[[152,60,178,66]],crop:[0,0,366,488]},
+ {deck:'fun',id:'jjimjilbang',h:'찜질방',rom:'jjimjilbang',en:'Korean spa / sauna',note:'Korean spa / sauna. A bathhouse with hot rooms for sweating and resting. Many are open late, some 24 hours.',img:'fn_jjimjilbang',boxes:[[156,45,172,66]],crop:[0,0,366,488]},
+ {deck:'fun',id:'bangmulgwan',h:'박물관',rom:'bangmulgwan',en:'Museum',note:'Museum. 박물 (collected objects) + 관 (hall). Many are free or cheap and offer English guides.',img:'fn_bangmulgwan',boxes:[[173,63,160,60]],mask:[[26,386,52,14]],crop:[0,0,366,488]},
+ {deck:'fun',id:'misulgwan',h:'미술관',rom:'misulgwan',en:'Art museum',note:'Art museum. 미술 (fine art) + 관 (hall). A place to see exhibitions.',img:'fn_misulgwan',boxes:[[156,65,163,56]],crop:[0,0,366,488]},
+ {deck:'fun',id:'gongwon',h:'공원',rom:'gongwon',en:'Park',note:'Park. 공 (public) + 원 (garden). Parks have walking paths and picnic areas, many along rivers.',img:'fn_gongwon',boxes:[[170,63,127,60]],crop:[0,0,366,488]},
+ {deck:'fun',id:'norigongwon',h:'놀이공원',rom:'nori-gongwon',en:'Amusement park',note:'Amusement park. 놀이 (play) + 공원 (park). Big parks like Lotte World and Everland have rides, parades and shows.',img:'fn_norigongwon',boxes:[[85,87,104,30]],mask:[[70,122,130,16]],crop:[0,0,246,327]},
  /* Shopping */
- {deck:'shopping',id:'pyeonuijeom',h:'편의점',rom:'pyeonuijeom',en:'Convenience store',note:'Convenience store. 편의 (convenience) + 점 (shop). Chains like CU and GS25 are open late and on almost every street.',img:'cv',noMask:true,boxes:[[24,38,172,60],[356,34,118,58]],crop:[0,0,556,359]},
- g('shopping','mateu','마트','mateu','Supermarket','Supermarket. From \'mart\'; a larger grocery store.',st('#2E8B57',['cart'],{wall:'#E6E2D6'})),
- g('shopping','baekhwajeom','백화점','baekhwajeom','Department store','Department store. 백화 (a hundred goods) + 점 (shop). Big multi-floor stores with brands and food courts.',st('#4A148C',['bag'],{deco:'columns',wall:'#DEDAE6'})),
- g('shopping','sijang','시장','sijang','Traditional market','Traditional market. Street food and local goods; bring some cash.',st('#2E7D32',['bag','flower'],{deco:'tent',c2:'#F1F8E9',wall:'#e6dfd0'})),
- g('shopping','myeonseje','면세점','myeonsejeom','Duty-free shop','Duty-free shop. 면세 (tax exemption) + 점. You need your passport and flight ticket.',st('#0D47A1',['bag','plane'],{wall:'#DDE5EE'})),
- g('shopping','hwajangpum','화장품','hwajangpum','Cosmetics','Cosmetics. 화장 (makeup) + 품 (goods). Korean beauty shops are everywhere in tourist areas.',st('#F06292',['flower'],{wall:'#F7E2E9'})),
- g('shopping','seojeom','서점','seojeom','Bookstore','Bookstore. 서 (book) + 점 (shop). Look near subway stations and in malls.',st('#4E342E',['book'],{c2:'#FFF3E0',wall:'#E4D9CC'})),
- g('shopping','setakso','세탁소','setakso','Laundry / dry cleaner','Laundry / dry cleaner. 세탁 (washing) + 소 (place). Drop off clothes for cleaning or pressing.',st('#0097A7',['shirt'],{wall:'#DCE9EC'})),
- g('shopping','kkotjip','꽃집','kkotjip','Flower shop','Flower shop. 꽃 (flower) + 집 (house). Small shops on street corners.',st('#388E3C',['flower','flower'],{wall:'#E1EBDD'})),
- /* Health & Services */
- {deck:'service',id:'yakguk',h:'약국',rom:'yakguk',en:'Pharmacy',note:'Pharmacy. 약 (medicine) + 국 (office). Look for a bright sign above the entrance, often with a green cross.',img:'ph',boxes:[[160,3,162,72]],mask:[[214,194,66,62]],crop:[0,0,400,317]},
- {deck:'service',id:'yak',h:'약',rom:'yak',en:'Medicine',note:'Medicine. A red 약 sign often hangs in front of pharmacies. It is also the first syllable of 약국.',img:'ph',boxes:[[214,194,66,62]],mask:[[160,3,162,72]],crop:[60,50,300,267]},
- {deck:'service',id:'byeongwon',h:'병원',rom:'byeongwon',en:'Hospital',note:'Hospital. 병 (illness) + 원 (institution). Smaller clinics are called 의원 or use the specialty name.',img:'ai_hospital',boxes:[[86,110,188,86]],crop:[0,0,360,600]},
- g('service','eunhaeng','은행','eunhaeng','Bank','Bank. Go here for an ATM or to exchange money.',st('#0F5C3A',['coin'],{deco:'columns',wall:'#DDE5E0'})),
- g('service','ucheguk','우체국','ucheguk','Post office','Post office. Look for red signs; send letters and parcels here.',st('#D32F2F',['envelope'],{wall:'#E8DEDC'})),
- g('service','hwanjeon','환전','hwanjeon','Currency exchange','Currency exchange. 환 (exchange) + 전 (money). Common in tourist areas like Myeongdong.',st('#F9A825',['coin'],{c2:'#2B1B0E',wall:'#EDE4D0'})),
- g('service','miyongsil','미용실','miyongsil','Hair salon','Hair salon. 미용 (beauty care) + 실 (room). Look for a signboard with scissors.',st('#8E24AA',['scissors'],{wall:'#E8DDEB'})),
- g('service','angyeongjeom','안경점','angyeongjeom','Optical shop','Optical shop. 안경 (glasses) + 점 (shop). Eyeglasses can be made quickly and affordably.',st('#455A64',['glasses'],{wall:'#DDE3E7'})),
- /* Places to Stay */
- {deck:'stay',id:'hotel',h:'호텔',rom:'hotel',en:'Hotel',note:'Hotel. The English word written in Hangul; it sounds just like the English.',img:'ai_hotel',boxes:[[96,148,168,74]],crop:[0,0,360,600]},
- g('stay','motel','모텔','motel','Motel','Motel. A short-stay budget lodging, often with bright neon signs.',st('#FF5CC8',['bed'],{dark:true,wall:'#1A1020'})),
- g('stay','geseuteuhauseu','게스트하우스','geseuteuhauseu','Guesthouse','Guesthouse. Popular with backpackers; rooms and common spaces are often shared.',st('#E07B39',['bed','key'],{wall:'#EADFCF'})),
- g('stay','hanok','한옥','hanok','Traditional Korean house','Traditional Korean house. Look for tiled roofs and wooden frames; some are guesthouses you can stay in.',st('#6B4423',['key'],{deco:'roof',c2:'#F7E9CF',wall:'#D9D0C0'})),
- g('stay','pension','펜션','pension','Pension (holiday house)','Pension (holiday house). In Korea it means a private house rented by groups, often outside the city.',st('#2E7D32',['tree','bed'],{wall:'#E1EBDD'})),
- g('stay','risoteu','리조트','rijoteu','Resort','Resort. Large leisure complexes in places like Jeju and Gangwon.',st('#00ACC1',['tree','bed'],{wall:'#D8ECEF'})),
- /* Getting Around */
- g('move','hwanseung','환승','hwanseung','Transfer (between lines)','Transfer. 환 (switch) + 승 (ride). Follow the signs to change subway lines or buses.',{kind:'transit',c1:'#00A84D',num:'2',wall:'#DDE3E8'}),
- g('move','jihacheol','지하철','jihacheol','Subway','Subway. 지하 (underground) + 철 (iron, as in railway). Look for it at station entrances.',{kind:'plate',icon:'train',c1:'#0B5EA8'}),
- g('move','yeok','역','yeok','Station','Station. Written after a station\'s name, like 서울역 (Seoul Station).',{kind:'plate',icon:'train',c1:'#00497C'}),
- g('move','jeongnyujang','정류장','jeongnyujang','Bus stop','Bus stop. 정류 (stopping) + 장 (place). Written on bus stop poles and shelters.',{kind:'plate',icon:'bus',c1:'#2563EB'}),
- g('move','taeksi','택시','taeksi','Taxi','Taxi. The English word written in Hangul. Look for taxi stands and the rooftop sign of a cab.',{kind:'plate',icon:'taxi',c1:'#FFC400',c2:'#1B1B1B'}),
- g('move','seunggangjang','승강장','seunggangjang','Platform','Platform. 승강 (boarding and alighting) + 장 (place). Usually followed by a platform number.',{kind:'transit',c1:'#F57C00',num:'1',wall:'#DDE3E8'}),
- {deck:'move',id:'gonghang',h:'공항',rom:'gonghang',en:'Airport',note:'Airport. 공 (air) + 항 (port). Incheon and Gimpo are the main airports.',img:'ai_airport',boxes:[[138,94,144,66]],crop:[0,0,360,600]},
- g('move','teomineol','터미널','teomineol','Bus terminal','Bus terminal. The English word written in Hangul. Express and intercity buses depart from here.',{kind:'plate',icon:'bus',c1:'#00695C'}),
- g('move','gosokbeoseu','고속버스','gosokbeoseu','Express bus','Express bus. 고속 (high speed) + 버스. Intercity buses between major cities.',{kind:'plate',icon:'bus',c1:'#C62828'}),
- g('move','gicha','기차','gicha','Train','Train. 기 (steam) + 차 (vehicle). KTX is the high-speed train; buy tickets at a 매표소 or in the app.',{kind:'plate',icon:'train',c1:'#283593'}),
- /* Info & Facilities */
- g('info','annae','안내','annae','Information','Information / guidance. Look for information desks at stations, malls and tourist sites.',{kind:'plate',icon:'info',c1:'#0B5EA8'}),
- g('info','maepyoso','매표소','maepyoso','Ticket office','Ticket office. 매표 (selling tickets) + 소 (place). Buy tickets for trains, palaces and shows.',st('#6A1B9A',['ticket'],{wall:'#E4DDE8'})),
- g('info','bogwanham','보관함','bogwanham','Lockers','Locker. 보관 (storage) + 함 (box). Coin or card lockers in stations hold your luggage.',{kind:'plate',icon:'locker',c1:'#455A64'}),
- g('info','heupyeonsil','흡연실','heubyeonsil','Smoking room','Smoking room. 흡연 (smoking) + 실 (room). Smoking is allowed only in marked rooms or areas.',{kind:'plate',icon:'cig',c1:'#6D4C41'}),
- g('info','suyusil','수유실','suyusil','Nursing room','Nursing room. 수유 (feeding a baby) + 실 (room). A private room for feeding and changing babies.',{kind:'plate',icon:'baby',c1:'#EC407A'}),
- g('info','juchajang','주차장','juchajang','Parking lot','Parking lot. 주차 (parking) + 장 (place). Look for the blue P sign with 주차장 below it.',{kind:'plate',icon:'P',c1:'#1D5FD0'}),
- g('info','wifi','와이파이','waipai','Wi-Fi','Wi-Fi. The English word written in Hangul. Free Wi-Fi is common in cafés and stations.',{kind:'plate',icon:'wifi',c1:'#00897B'}),
- g('info','bunsilmul','분실물','bunsilmul','Lost property','Lost property. 분실 (losing) + 물 (item). Ask at the counter in a station or mall.',{kind:'plate',icon:'key',c1:'#5D4037'})
+ {deck:'shopping',id:'pyeonuijeom',h:'편의점',rom:'pyeonuijeom',en:'Convenience store',note:'Convenience store. 편의 (convenience) + 점 (shop). Chains like CU and GS25 are open late and on almost every street.',img:'sh_pyeonuijeom',boxes:[[445,52,292,120]],crop:[0,0,928,617]},
+ {deck:'shopping',id:'mateu',h:'마트',rom:'mateu',en:'Supermarket',note:'Supermarket. From \'mart\'; a larger grocery store.',img:'sh_mateu',boxes:[[123,20,100,38]],crop:[0,0,330,217]},
+ {deck:'shopping',id:'baekhwajeom',h:'백화점',rom:'baekhwajeom',en:'Department store',note:'Department store. 백화 (a hundred goods) + 점 (shop). Big multi-floor stores with brands and food courts.',img:'sh_baekhwajeom',boxes:[[103,32,125,40]],crop:[0,0,330,217]},
+ {deck:'shopping',id:'sijang',h:'시장',rom:'sijang',en:'Traditional market',note:'Traditional market. Street food and local goods; bring some cash.',img:'sh_sijang',boxes:[[115,48,112,45]],crop:[0,0,330,217]},
+ {deck:'shopping',id:'myeonseje',h:'면세점',rom:'myeonsejeom',en:'Duty-free shop',note:'Duty-free shop. 면세 (tax exemption) + 점. You need your passport and flight ticket.',img:'sh_myeonseje',boxes:[[98,31,133,44]],crop:[0,0,330,217]},
+ {deck:'shopping',id:'hwajangpum',h:'화장품',rom:'hwajangpum',en:'Cosmetics',note:'Cosmetics. 화장 (makeup) + 품 (goods). Korean beauty shops are everywhere in tourist areas.',img:'sh_hwajangpum',boxes:[[93,18,140,50]],crop:[0,0,330,217]},
+ {deck:'shopping',id:'seojeom',h:'서점',rom:'seojeom',en:'Bookstore',note:'Bookstore. 서 (book) + 점 (shop). Look near subway stations and in malls.',img:'sh_seojeom',boxes:[[123,15,92,43]],crop:[0,0,330,217]},
+ {deck:'shopping',id:'setakso',h:'세탁소',rom:'setakso',en:'Laundry / dry cleaner',note:'Laundry / dry cleaner. 세탁 (washing) + 소 (place). Drop off clothes for cleaning or pressing.',img:'sh_setakso',boxes:[[98,13,135,47]],crop:[0,0,330,217]},
+ {deck:'shopping',id:'kkotjip',h:'꽃집',rom:'kkotjip',en:'Flower shop',note:'Flower shop. 꽃 (flower) + 집 (house). Small shops on street corners.',img:'sh_kkotjip',boxes:[[93,11,100,49]],crop:[0,0,330,217]},
+ {deck:'shopping',id:'miyongsil',h:'미용실',rom:'miyongsil',en:'Hair salon',note:'Hair salon. 미용 (beauty care) + 실 (room). Look for a signboard with scissors.',img:'pb_miyongsil',boxes:[[101,35,122,52]],crop:[0,0,272,277]},
+ {deck:'shopping',id:'angyeongjeom',h:'안경점',rom:'angyeongjeom',en:'Optical shop',note:'Optical shop. 안경 (glasses) + 점 (shop). Eyeglasses can be made quickly and affordably.',img:'pb_angyeongjeom',boxes:[[123,41,116,50]],crop:[0,0,272,277]},
+ /* Public Institutions */
+ {deck:'service',id:'byeongwon',h:'병원',rom:'byeongwon',en:'Hospital',note:'Hospital. 병 (illness) + 원 (institution). Smaller clinics are called 의원 or use the specialty name.',img:'pb_byeongwon',boxes:[[108,60,104,52]],crop:[0,0,318,318]},
+ {deck:'service',id:'eunhaeng',h:'은행',rom:'eunhaeng',en:'Bank',note:'Bank. Go here for an ATM or to exchange money.',img:'pb_eunhaeng',boxes:[[148,92,80,46]],crop:[0,0,318,318]},
+ {deck:'service',id:'ucheguk',h:'우체국',rom:'ucheguk',en:'Post office',note:'Post office. Look for red signs; send letters and parcels here.',img:'pb_ucheguk',boxes:[[138,86,104,40]],crop:[0,0,318,318]},
+ {deck:'service',id:'gyeongchalseo',h:'경찰서',rom:'gyeongchalseo',en:'Police station',note:'Police station. 경찰 (police) + 서 (office). Look for the blue sign; for an emergency call 112.',img:'pb_gyeongchalseo',boxes:[[96,98,132,50]],crop:[0,0,318,318]},
+ {deck:'service',id:'sicheong',h:'시청',rom:'sicheong',en:'City hall',note:'City hall. 시 (city) + 청 (office). The main office of a city government, where you handle residence and other official paperwork.',img:'pb_sicheong',boxes:[[110,100,100,52]],crop:[0,0,318,318]},
+ {deck:'service',id:'hakgyo',h:'학교',rom:'hakgyo',en:'School',note:'School. 학 (learning) + 교 (school). Signs like 초등학교 (elementary), 중학교 (middle) and 고등학교 (high school) end with this word; the \'OO\' on the sign stands for the school\'s name.',img:'pb_hakgyo',boxes:[[168,104,62,44]],crop:[0,0,318,318]},
+ {deck:'service',id:'gonghang',h:'공항',rom:'gonghang',en:'Airport',note:'Airport. 공 (air) + 항 (port). Incheon and Gimpo are the main airports.',img:'pb_gonghang',boxes:[[138,46,98,54]],crop:[0,0,318,318]},
+ {deck:'service',id:'doseogwan',h:'도서관',rom:'doseogwan',en:'Library',note:'Library. 도서 (books) + 관 (hall). Public libraries (시립도서관) are free to enter and often have quiet reading rooms.',img:'pb_doseogwan',boxes:[[116,72,108,42]],crop:[0,0,318,318]},
+ {deck:'service',id:'sobangseo',h:'소방서',rom:'sobangseo',en:'Fire station',note:'Fire station. 소방 (firefighting) + 서 (office). The number 119 on the sign is the emergency line for fires and ambulances.',img:'pb_sobangseo',boxes:[[108,42,134,52]],crop:[0,0,318,318]},
+ /* Korean Place Names */
+ {deck:'stay',id:'seoul',h:'서울',rom:'seoul',en:'Seoul',note:'Seoul. The capital and largest city of Korea. You will see this name on subway lines, buses and tickets all over the country.',img:'rg_seoul',boxes:[[205,113,70,36]],crop:[0,0,329,241]},
+ {deck:'stay',id:'incheon',h:'인천',rom:'incheon',en:'Incheon',note:'Incheon. 인 (benevolent) + 천 (river). The port city west of Seoul that is home to Incheon International Airport.',img:'rg_incheon',boxes:[[208,112,66,36]],crop:[0,0,328,241]},
+ {deck:'stay',id:'busan',h:'부산',rom:'busan',en:'Busan',note:'Busan. 부 (cauldron) + 산 (mountain). Korea\'s big port city in the southeast, known for its beaches, seafood markets and film festival.',img:'rg_busan',boxes:[[198,116,70,34]],crop:[0,0,328,241]},
+ {deck:'stay',id:'gyeongju',h:'경주',rom:'gyeongju',en:'Gyeongju',note:'Gyeongju. 경 (celebration) + 주 (region). The ancient capital of the Silla kingdom, often called a museum without walls, with royal tombs and temples.',img:'rg_gyeongju',boxes:[[212,114,72,34]],crop:[0,0,329,240]},
+ {deck:'stay',id:'jeonju',h:'전주',rom:'jeonju',en:'Jeonju',note:'Jeonju. 전 (whole) + 주 (region). Famous for its hanok village and as the home of bibimbap.',img:'rg_jeonju',boxes:[[216,116,62,34]],crop:[0,0,328,240]},
+ {deck:'stay',id:'gangwon',h:'강원',rom:'gangwon',en:'Gangwon',note:'Gangwon. A province in the northeast named after two old cities, 강릉 and 원주. Mountains, ski resorts and the east coast are its draws; the 2018 Winter Olympics were held here.',img:'rg_gangwon',boxes:[[208,116,66,34]],crop:[0,0,328,240]},
+ {deck:'stay',id:'suwon',h:'수원',rom:'suwon',en:'Suwon',note:'Suwon. 수 (water) + 원 (plain). A city just south of Seoul known for Hwaseong Fortress, a UNESCO World Heritage site.',img:'rg_suwon',boxes:[[220,104,68,36]],crop:[0,0,329,242]},
+ {deck:'stay',id:'daegu',h:'대구',rom:'daegu',en:'Daegu',note:'Daegu. 대 (big) + 구 (hill). A large inland city in the southeast, known for its markets, apples and very hot summers.',img:'rg_daegu',boxes:[[220,104,64,36]],crop:[0,0,328,242]},
+ {deck:'stay',id:'daejeon',h:'대전',rom:'daejeon',en:'Daejeon',note:'Daejeon. 대 (big) + 전 (field). A city in central Korea, a stop on the KTX line and a hub of science and research.',img:'rg_daejeon',boxes:[[216,104,66,36]],crop:[0,0,328,242]},
+ /* Transportation */
+ {deck:'move',id:'jihacheol',h:'지하철',rom:'jihacheol',en:'Subway',note:'Subway. 지하 (underground) + 철 (iron, as in railway). Look for it at station entrances.',img:'mv_jihacheol',boxes:[[212,33,48,28]],crop:[0,0,325,237]},
+ {deck:'move',id:'beoseu',h:'버스',rom:'beoseu',en:'Bus',note:'Bus. The English word written in Hangul. City buses run on numbered routes, so check the route number on the front and at the stop.',img:'mv_beoseu',boxes:[[48,126,40,28]],crop:[0,0,323,237]},
+ {deck:'move',id:'kikbodeu',h:'킥보드',rom:'kikbodeu',en:'Kick scooter',note:'Kick scooter. 킥 (kick) + 보드 (board). Shared electric scooters are rented with an app, and a helmet is required by law in Korea.',img:'mv_kikbodeu',boxes:[[30,72,44,24]],mask:[[254,56,40,34]],crop:[0,0,325,237]},
+ {deck:'move',id:'jajeongeo',h:'자전거',rom:'jajeongeo',en:'Bicycle',note:'Bicycle. 자전 (moving by itself) + 거 (vehicle). In Seoul you can rent shared bikes called 따릉이 from docks with an app.',img:'mv_jajeongeo',boxes:[[112,78,48,26]],crop:[0,0,325,240]},
+ {deck:'move',id:'jeongnyujang',h:'정류장',rom:'jeongnyujang',en:'Bus stop',note:'Bus stop. 정류 (stopping) + 장 (place). Written on bus stop poles and shelters.',img:'mv_jeongnyujang',boxes:[[143,30,60,26]],crop:[0,0,323,240]},
+ {deck:'move',id:'taeksi',h:'택시',rom:'taeksi',en:'Taxi',note:'Taxi. The English word written in Hangul. Look for taxi stands and the rooftop sign of a cab.',img:'mv_taeksi',boxes:[[40,94,34,20]],crop:[0,0,325,240]},
+ {deck:'move',id:'gosokbeoseu',h:'고속버스',rom:'gosokbeoseu',en:'Express bus',note:'Express bus. 고속 (high speed) + 버스. Intercity buses between major cities.',img:'mv_gosokbeoseu',boxes:[[110,156,126,38]],crop:[0,0,325,240]},
+ {deck:'move',id:'gicha',h:'기차',rom:'gicha',en:'Train',note:'Train. 기 (steam) + 차 (vehicle). KTX is the high-speed train; buy tickets at a 매표소 or in the app.',img:'mv_gicha',boxes:[[140,154,44,36]],crop:[0,0,323,240]},
+ {deck:'move',id:'bihaenggi',h:'비행기',rom:'bihaenggi',en:'Airplane',note:'Airplane. 비행 (flying) + 기 (machine). Look for the airplane symbol on signs inside airports and on the way to the gates.',img:'mv_bihaenggi',boxes:[[112,152,100,40]],mask:[[158,14,50,24]],crop:[0,0,325,240]},
+ /* Info / Facilities */
+ {deck:'info',id:'annae',h:'안내',rom:'annae',en:'Information',note:'Information / guidance. Look for information desks at stations, malls and tourist sites.',img:'if_annae',boxes:[[118,180,92,34]],mask:[[150,66,46,28]],crop:[0,0,325,237]},
+ {deck:'info',id:'maepyoso',h:'매표소',rom:'maepyoso',en:'Ticket office',note:'Ticket office. 매표 (selling tickets) + 소 (place). Buy tickets for trains, palaces and shows.',img:'if_maepyoso',boxes:[[114,182,100,36]],mask:[[154,30,80,28]],crop:[0,0,325,237]},
+ {deck:'info',id:'bogwanham',h:'보관함',rom:'bogwanham',en:'Lockers',note:'Locker. 보관 (storage) + 함 (box). Coin or card lockers in stations hold your luggage.',img:'if_bogwanham',boxes:[[108,182,124,36]],mask:[[26,88,52,22]],crop:[0,0,325,237]},
+ {deck:'info',id:'heupyeonsil',h:'흡연실',rom:'heubyeonsil',en:'Smoking room',note:'Smoking room. 흡연 (smoking) + 실 (room). Smoking is allowed only in marked rooms or areas.',img:'if_heupyeonsil',boxes:[[112,176,114,36]],mask:[[166,14,46,20],[44,98,48,20]],crop:[0,0,325,238]},
+ {deck:'info',id:'suyusil',h:'수유실',rom:'suyusil',en:'Nursing room',note:'Nursing room. 수유 (feeding a baby) + 실 (room). A private room for feeding and changing babies.',img:'if_suyusil',boxes:[[120,176,116,36]],mask:[[28,100,50,22]],crop:[0,0,325,238]},
+ {deck:'info',id:'juchajang',h:'주차장',rom:'juchajang',en:'Parking lot',note:'Parking lot. 주차 (parking) + 장 (place). Look for the blue P sign with 주차장 below it.',img:'if_juchajang',boxes:[[122,178,96,34]],mask:[[54,104,56,22]],crop:[0,0,325,238]},
+ {deck:'info',id:'wifi',h:'와이파이',rom:'waipai',en:'Wi-Fi',note:'Wi-Fi. The English word written in Hangul. Free Wi-Fi is common in cafés and stations.',img:'if_wifi',boxes:[[108,166,124,36]],mask:[[186,58,50,24],[250,68,38,26]],crop:[0,0,325,238]},
+ {deck:'info',id:'bunsilmul',h:'분실물',rom:'bunsilmul',en:'Lost property',note:'Lost property. 분실 (losing) + 물 (item). Ask at the counter in a station or mall.',img:'if_bunsilmul',boxes:[[118,184,116,34]],mask:[[148,36,80,22],[10,100,52,22],[272,100,44,22]],crop:[0,0,325,238]},
 ];
-const CARD_KO={"ipgu": ["들어가는 곳", "'들 입(入)'과 '입 구(口)'가 합쳐진 말로, 건물이나 장소로 들어가는 문을 가리켜요. 반대말은 출구예요."], "chulgu": ["나가는 곳", "'날 출(出)'과 '입 구(口)'가 합쳐진 말이에요. 지하철역에서는 '3번 출구'처럼 번호와 함께 나와요."], "bisanggu": ["비상시에 쓰는 탈출구", "'비상'(위급한 때)과 '구'(출구)가 합쳐진 말이에요. 초록색 바탕에 달리는 사람이 그려진 표지로, 건물에 들어가면 위치를 미리 확인해 두세요."], "dangginseyo": ["문을 당기라는 뜻", "'당기다'에 높임 표현 '-세요'가 붙은 말로, 문을 몸 쪽으로 끌어당기라는 안내예요. 유리문에 스티커로 자주 붙어 있어요."], "miseyo": ["문을 밀라는 뜻", "'밀다'에 '-세요'가 붙은 말이에요(ㄹ이 빠져서 '미세요'). 문을 앞으로 밀라는 안내이고, 반대는 '당기세요'예요."], "hwajangsil": ["용변을 보는 곳", "'화장'(얼굴을 꾸밈)과 '실'(방)이 합쳐진 말로, 변기가 있는 공용 공간이에요. 파란색 표지에 남녀 그림이 함께 있어요. 여행 중 가장 자주 쓰게 될 단어예요."], "gyedan": ["층을 오르내리는 층층대", "건물이나 지하철역에서 층을 오르내릴 때 쓰는 계단이에요. 계단 그림과 함께 표시돼요."], "ellibeiteo": ["승강기", "영어 elevator를 한글로 적은 외래어로, '승강기'라고도 해요. 위·아래 화살표 버튼이 있어요."], "geumyeon": ["담배를 피우지 말라는 뜻", "'금지'의 '금'과 '담배 연기'의 '연'이 합쳐진 말이에요. 카페, 지하철역, 아파트 등에서 흔히 볼 수 있어요."], "churipgeumji": ["들어가면 안 된다는 뜻", "'출입'(드나듦)과 '금지'가 합쳐진 말이에요. 공사장이나 관계자 구역에서 볼 수 있으니 안으로 들어가지 마세요."], "juchageumji": ["차를 세우면 안 된다는 뜻", "'주차'(차를 세움)와 '금지'가 합쳐진 말이에요. 좁은 골목이나 가게 앞에서 자주 볼 수 있어요."], "chwaryeonggeumji": ["사진이나 영상을 찍으면 안 된다는 뜻", "'촬영'(사진·영상을 찍음)과 '금지'가 합쳐진 말이에요. 박물관, 공연장, 일부 가게에서 볼 수 있어요."], "juui": ["조심하라는 뜻", "마음에 두고 조심하라는 뜻이에요. 미끄러운 바닥이나 계단 같은 곳에 노란색 경고 표지로 붙어 있어요."], "wiheom": ["다칠 수 있는 위험한 상태", "다치거나 사고가 날 수 있다는 뜻이에요. '주의'보다 더 강한 경고이니 가까이 가지 마세요."], "gongsajung": ["공사를 하고 있는 중", "'공사'(건설 작업)와 '중'(진행 중)이 합쳐진 말이에요. 길이나 건물 앞에서 볼 수 있고, 지나갈 때 조심하세요."], "malgeum": ["구름이 거의 없는 날씨", "'맑다'를 명사로 만든 말이에요. 일기예보 전광판에서 구름이 거의 없는 날씨를 나타내요."], "heurim": ["구름이 많아 어두운 날씨", "'흐리다'를 명사로 만든 말이에요. 구름이 많이 껴서 하늘이 어두운 날씨를 말해요."], "bi": ["하늘에서 내리는 물방울", "한 글자짜리 쉬운 단어예요. 예보에 '비'가 보이면 우산을 챙기세요."], "nun": ["하늘에서 내리는 하얀 얼음 결정", "'눈'은 신체의 눈이라는 뜻도 있지만, 일기예보에서는 하늘에서 내리는 눈을 말해요."], "baram": ["공기가 움직이는 것", "공기가 움직이는 현상이에요. 일기예보에서는 풍속(초속 몇 미터)과 함께 나오는 경우가 많아요."], "angae": ["공기 중에 낀 짙은 수증기", "아주 작은 물방울이 공기 중에 떠서 앞이 잘 안 보이는 현상이에요. 이른 아침 강가나 산길에 자주 껴요."], "misemeonji": ["공기 중의 아주 작은 먼지", "'미세'(아주 작음)와 '먼지'가 합쳐진 말이에요. 외출 전에 수치를 확인하고, 나쁜 날에는 마스크를 많이 써요."], "pogyeom": ["매우 심한 더위", "'폭'(갑작스럽고 심함)과 '염'(더위)이 합쳐진 말이에요. 여름 폭염 특보가 내리면 물을 자주 마시고 한낮 외출을 피하세요."], "hanpa": ["갑자기 닥치는 매서운 추위", "'한'(추위)과 '파'(물결)가 합쳐진 말이에요. 겨울에 한파 특보가 내리면 따뜻하게 입고 나가세요."], "taepung": ["강한 바람과 많은 비를 동반한 폭풍", "여름과 가을에 찾아오는 강한 열대 폭풍이에요. 태풍이 오면 가게가 문을 닫고 비행기가 결항될 수 있어요."], "yeongeopjung": ["가게가 문을 열고 장사하는 중", "'영업'(장사)과 '중'(진행 중)이 합쳐진 말이에요. 가게가 문을 열었을 때 출입문에 걸어 두어요."], "junbijung": ["아직 장사를 시작하지 않은 상태", "'준비'와 '중'이 합쳐진 말이에요. 가게가 아직 열지 않았거나 잠시 쉬는 중이라는 뜻이에요."], "hyumu": ["일을 쉬는 날", "'휴'(쉼)와 '무'(일)가 합쳐진 말이에요. 가게마다 '정기휴무'라고 쉬는 요일을 알려 줘요."], "isipsasi": ["하루 종일 문을 연다는 뜻", "'이십사 시'라고 읽어요. 편의점이나 식당에서 하루 24시간 영업한다는 표시예요."], "pojang": ["음식을 싸서 가져간다는 뜻", "원래 '물건을 싸는 것'이라는 뜻인데, 식당과 카페에서는 음식을 싸서 가져가는 주문을 말해요. '포장돼요?'라고 물어볼 수 있어요."], "baedal": ["주문한 것을 집까지 가져다줌", "주문한 음식을 집이나 사무실로 가져다주는 서비스예요. 한국은 배달 문화가 발달해서 많은 식당이 배달을 해요."], "harin": ["값을 깎아 줌", "정해진 가격에서 값을 깎아 준다는 뜻이에요. 세일 현수막에 '30% 할인'처럼 자주 쓰여요."], "seil": ["정해진 기간 동안 값을 싸게 팔기", "영어 sale을 한글로 적은 말이에요. 큰 빨간 글씨로 가게 앞에 붙어 있는 경우가 많아요."], "muryo": ["돈을 내지 않아도 됨", "'무'(없음)와 '료'(요금)가 합쳐진 말이에요. 무료 와이파이, 무료 배송처럼 다양하게 쓰여요."], "kape": ["커피와 음료를 파는 가게", "영어 café를 한글로 적은 말이에요. 한국에는 카페가 정말 많아서 거리 어디서나 볼 수 있어요."], "keopi": ["볶은 원두로 만든 음료", "영어 coffee를 한글로 적은 말이에요. '커피 전문점'은 커피를 전문으로 파는 가게를 뜻해요."], "amerikano": ["에스프레소에 물을 탄 커피", "에스프레소에 물을 섞은 커피예요. 한국에서 가장 많이 주문하는 음료이고, 겨울에도 차갑게 마시는 사람이 많아요."], "latte": ["에스프레소에 우유를 넣은 커피", "'카페라떼'의 줄임말이에요. 에스프레소에 데운 우유를 넣은 커피이고, 바닐라 라떼 같은 종류도 많아요."], "aiseu": ["차갑게 마신다는 뜻", "영어 ice에서 온 말이에요. 음료 앞에 '아이스'를 붙이면 차갑게 나와요. 따뜻한 음료는 '핫' 또는 '따뜻한'이라고 해요."], "dijeoteu": ["식사 뒤에 먹는 달콤한 음식", "영어 dessert를 한글로 적은 말이에요. 케이크, 마카롱 같은 단 음식을 파는 카페에서 볼 수 있어요."], "bingsu": ["얼음을 갈아 만든 디저트", "곱게 간 얼음 위에 팥이나 과일을 올린 디저트예요. 여름에 특히 인기가 많아요."], "beikeori": ["빵과 케이크를 파는 가게", "영어 bakery를 한글로 적은 말이에요. 한국의 베이커리는 빵뿐 아니라 케이크도 함께 팔아요."], "keikeu": ["밀가루, 달걀, 설탕으로 만든 달콤한 빵", "영어 cake를 한글로 적은 말이에요. 생일 케이크는 베이커리나 카페에서 살 수 있어요."], "sikdang": ["음식을 파는 가게", "'식'(먹음)과 '당'(집)이 합쳐진 말로, 밥을 먹는 가게를 가리켜요. 사진 속 간판은 가게 이름 '조은식당'의 끝부분이에요."], "matjip": ["음식이 맛있기로 유명한 가게", "'맛'과 '집'이 합쳐진 말이에요. 음식이 맛있어서 소문이 난 식당을 말하고, 줄을 서는 경우도 많아요."], "hansik": ["한국 전통 음식", "'한'(한국)과 '식'(음식)이 합쳐진 말이에요. 밥, 국, 반찬이 나오는 한국 음식을 파는 식당에 붙어 있어요."], "bunsik": ["떡볶이, 김밥 같은 간단한 음식", "떡볶이, 김밥, 라면 같은 간단한 음식을 싸게 파는 가게예요. 학생들이 즐겨 찾아요."], "chikin": ["튀긴 닭 요리", "영어 chicken에서 온 말이지만 한국에서는 보통 튀긴 닭을 말해요. 맥주와 함께 먹는 '치맥' 문화가 유명해요."], "gogitjip": ["고기를 구워 먹는 식당", "'고기'와 '집'이 합쳐진 말이에요. 테이블에서 직접 고기를 구워 먹는 식당을 말해요."], "gukbap": ["국에 밥을 말아 먹는 음식", "'국'과 '밥'이 합쳐진 말이에요. 뜨끈한 국물에 밥이 들어간 든든한 한 끼예요."], "hoetjip": ["생선회를 파는 식당", "'회'(날생선)와 '집'이 합쳐진 말이에요. 가게 앞 수족관에 살아 있는 물고기를 두는 경우가 많아요."], "pocha": ["천막을 친 길거리 술집", "'포장'(천막)과 '마차'가 합쳐진 말이에요. 주황색 천막에서 안주와 소주를 파는 가게로, 저녁에 인기가 많아요."], "hopeu": ["맥주와 안주를 파는 술집", "생맥주와 안주를 파는 가벼운 술집이에요. 밤늦게까지 여는 곳이 많아요."], "yeonghwagwan": ["영화를 상영하는 곳", "'영화'와 '관'(건물)이 합쳐진 말이에요. '극장'이라고도 불러요."], "noraebang": ["노래를 부르는 방", "'노래'와 '방'이 합쳐진 말이에요. 친구들과 방을 시간 단위로 빌려 노래를 불러요."], "pcbang": ["컴퓨터를 빌려 쓰는 가게", "'피시방'이라고 읽어요. 시간 단위로 컴퓨터를 빌려 게임이나 인터넷을 하는 가게예요."], "ograkshil": ["게임기가 있는 가게", "'오락'과 '실'이 합쳐진 말이에요. 동전을 넣고 하는 게임기와 인형 뽑기가 있어요."], "jjimjilbang": ["뜨거운 방에서 땀을 빼는 목욕 시설", "뜨거운 방에서 땀을 빼고 쉬는 대중 목욕 시설이에요. 밤늦게까지, 또는 24시간 여는 곳이 많아요."], "bangmulgwan": ["유물과 자료를 전시하는 곳", "'박물'(여러 가지 물건)과 '관'이 합쳐진 말이에요. 입장료가 싸거나 무료인 곳이 많고 영어 안내도 있어요."], "misulgwan": ["그림과 조각 같은 미술품을 전시하는 곳", "'미술'과 '관'이 합쳐진 말이에요. 그림, 조각 등의 전시를 보러 가는 곳이에요."], "gongwon": ["누구나 쉬고 산책할 수 있는 공공 정원", "'공'(함께)과 '원'(동산)이 합쳐진 말이에요. 산책로와 쉼터가 있고, 강가에 있는 공원도 많아요."], "pyeonuijeom": ["생활용품과 간단한 음식을 파는 가게", "'편의'(편리함)와 '점'(가게)이 합쳐진 말이에요. CU, GS25 같은 체인이 거의 모든 거리에 있고 밤늦게까지 열어요."], "mateu": ["식료품과 생활용품을 파는 큰 가게", "영어 mart를 한글로 적은 말이에요. 편의점보다 크고 여러 가지 물건을 팔아요."], "baekhwajeom": ["여러 층에 다양한 물건을 파는 큰 상점", "'백 가지 물건'이라는 뜻의 '백화'와 '점'이 합쳐진 말이에요. 여러 층에 브랜드 매장과 식당가가 있어요."], "sijang": ["여러 가게가 모여 물건을 사고파는 곳", "상인들이 물건을 파는 전통 시장이에요. 길거리 음식도 많고 현금을 쓰는 곳이 많아요."], "myeonseje": ["세금이 면제된 물건을 파는 가게", "'면세'(세금을 면함)와 '점'이 합쳐진 말이에요. 여권과 출국 항공권을 보여 줘야 살 수 있어요."], "hwajangpum": ["얼굴과 피부를 가꾸는 제품", "'화장'(얼굴을 꾸밈)과 '품'(물건)이 합쳐진 말이에요. 명동 같은 관광지에는 화장품 가게가 아주 많아요."], "seojeom": ["책을 파는 가게", "'서'(책)와 '점'(가게)이 합쳐진 말이에요. 지하철역 근처나 쇼핑몰에서 찾을 수 있어요."], "setakso": ["빨래와 다림질을 해 주는 곳", "'세탁'(빨래)과 '소'(곳)가 합쳐진 말이에요. 옷을 맡기면 빨아서 다려 줘요."], "kkotjip": ["꽃을 파는 가게", "'꽃'과 '집'이 합쳐진 말이에요. 거리 모퉁이에서 작은 꽃집을 쉽게 볼 수 있어요."], "yakguk": ["약을 파는 곳", "'약'과 '국'(관청·가게)이 합쳐진 말이에요. 입구 위에 환한 간판이 있고 초록 십자가가 함께 있기도 해요."], "yak": ["병을 낫게 하는 물질", "병을 고치거나 아픔을 줄이는 물질이에요. 약국 앞에 빨간 '약' 표지가 걸려 있는 경우가 많아요."], "byeongwon": ["아픈 사람을 치료하는 곳", "'병'과 '원'(기관)이 합쳐진 말이에요. 규모가 작은 곳은 '의원'이나 진료과 이름으로 불러요."], "eunhaeng": ["돈을 맡기고 찾는 곳", "돈을 맡기거나 찾고 바꾸는 금융 기관이에요. ATM(현금 인출기)도 은행 안이나 옆에 있어요."], "ucheguk": ["편지와 택배를 보내는 곳", "편지와 소포를 부치는 곳이에요. 빨간색 간판과 빨간 우체통이 눈에 띄어요."], "hwanjeon": ["돈을 다른 나라 돈으로 바꿈", "'환'(바꿈)과 '전'(돈)이 합쳐진 말이에요. 명동 같은 관광지에서 환전소를 쉽게 찾을 수 있어요."], "miyongsil": ["머리를 자르고 꾸미는 곳", "'미용'(아름답게 꾸밈)과 '실'이 합쳐진 말이에요. 가위 그림이 있는 간판이 많고, 머리 손질을 받을 수 있어요."], "angyeongjeom": ["안경을 맞추고 파는 가게", "'안경'과 '점'(가게)이 합쳐진 말이에요. 안경을 빠르고 저렴하게 맞출 수 있어요."], "hotel": ["돈을 내고 묵는 숙박 시설", "영어 hotel을 한글로 적은 말이에요. 발음이 영어와 비슷해서 알아보기 쉬워요."], "motel": ["저렴하게 묵는 숙박 시설", "영어 motel을 한글로 적은 말이에요. 저렴하게 묵는 숙소로, 네온사인이 화려한 곳이 많아요."], "geseuteuhauseu": ["여행자가 묵는 소규모 숙소", "영어 guesthouse를 한글로 적은 말이에요. 배낭여행자가 많이 찾고, 방이나 공용 공간을 함께 쓰는 곳이 많아요."], "hanok": ["한국 전통 가옥", "기와지붕과 나무 기둥이 특징인 한국 전통 집이에요. 일부는 숙소로 운영돼서 하룻밤 묵을 수 있어요."], "pension": ["집 한 채를 빌려 묵는 숙박 시설", "영어 pension에서 온 말로, 한국에서는 휴양지의 독채 숙소를 말해요. 가족이나 친구들과 함께 빌려 묵는 경우가 많아요."], "risoteu": ["휴양을 위한 큰 숙박·놀이 시설", "영어 resort를 한글로 적은 말이에요. 제주나 강원도 같은 휴양지에 숙소와 놀이 시설이 함께 있어요."], "hwanseung": ["다른 노선으로 갈아탐", "'환'(바꿈)과 '승'(탐)이 합쳐진 말이에요. 지하철이나 버스를 갈아탈 때 이 표지를 따라가세요."], "jihacheol": ["땅속을 달리는 철도", "'지하'(땅 아래)와 '철'(철도)이 합쳐진 말이에요. 역 입구에서 볼 수 있어요."], "yeok": ["기차나 지하철이 서는 곳", "기차나 지하철이 멈추는 곳이에요. '서울역'처럼 이름 뒤에 붙어요."], "jeongnyujang": ["버스가 서는 곳", "'정류'(멈춤)와 '장'(곳)이 합쳐진 말이에요. 버스 정류장 표지판과 쉼터에 쓰여 있어요."], "taeksi": ["요금을 내고 타는 승용차", "영어 taxi를 한글로 적은 말이에요. 택시 승강장 표지와 택시 지붕의 등에서 볼 수 있어요."], "seunggangjang": ["열차를 타고 내리는 곳", "'승강'(타고 내림)과 '장'이 합쳐진 말이에요. 승강장 번호와 함께 나와요."], "gonghang": ["비행기가 뜨고 내리는 곳", "'공'(하늘)과 '항'(항구)이 합쳐진 말이에요. 인천공항과 김포공항이 대표적이에요."], "teomineol": ["버스가 출발하고 도착하는 큰 정류장", "영어 terminal을 한글로 적은 말이에요. 고속버스와 시외버스가 이곳에서 출발해요."], "gosokbeoseu": ["도시 사이를 빠르게 달리는 버스", "'고속'(빠른 속도)과 '버스'가 합쳐진 말이에요. 서울과 다른 도시를 오가는 장거리 버스예요."], "gicha": ["철길 위를 달리는 열차", "원래 '증기'로 달리던 차라는 뜻이에요. KTX는 고속열차이고, 표는 매표소나 앱에서 살 수 있어요."], "annae": ["길이나 정보를 알려 줌", "필요한 길이나 정보를 알려 준다는 뜻이에요. 역, 쇼핑몰, 관광지에 안내 데스크가 있어요."], "maepyoso": ["표를 파는 곳", "'매표'(표를 팖)와 '소'가 합쳐진 말이에요. 기차, 궁, 공연 표를 살 수 있어요."], "bogwanham": ["물건을 맡겨 두는 상자", "'보관'(맡아 둠)과 '함'(상자)이 합쳐진 말이에요. 역에서 짐을 잠깐 넣어 둘 수 있어요."], "heupyeonsil": ["담배를 피울 수 있는 방", "'흡연'(담배를 피움)과 '실'이 합쳐진 말이에요. 정해진 곳에서만 담배를 피울 수 있어요."], "suyusil": ["아기에게 젖이나 분유를 먹이는 방", "'수유'(젖을 먹임)와 '실'이 합쳐진 말이에요. 아기를 돌보는 사람이 쓸 수 있는 방이에요."], "juchajang": ["자동차를 세워 두는 곳", "'주차'와 '장'이 합쳐진 말이에요. 파란 P 표지 아래에 쓰여 있어요."], "wifi": ["무선 인터넷", "영어 Wi-Fi를 한글로 적은 말이에요. 카페와 역에서 무료 와이파이를 쉽게 찾을 수 있어요."], "bunsilmul": ["잃어버린 물건", "'분실'(잃어버림)과 '물'(물건)이 합쳐진 말이에요. 역이나 쇼핑몰의 분실물 센터에서 찾을 수 있어요."]};
+const CARD_KO={"ipgu": ["들어가는 곳", "'들 입(入)'과 '입 구(口)'가 합쳐진 말로, 건물이나 장소로 들어가는 문을 가리켜요. 반대말은 출구예요."], "chulgu": ["나가는 곳", "'날 출(出)'과 '입 구(口)'가 합쳐진 말이에요. 지하철역에서는 '3번 출구'처럼 번호와 함께 나와요."], "bisanggu": ["비상시에 쓰는 탈출구", "'비상'(위급한 때)과 '구'(출구)가 합쳐진 말이에요. 초록색 바탕에 달리는 사람이 그려진 표지로, 건물에 들어가면 위치를 미리 확인해 두세요."], "dangginseyo": ["문을 당기라는 뜻", "'당기다'에 높임 표현 '-세요'가 붙은 말로, 문을 몸 쪽으로 끌어당기라는 안내예요. 유리문에 스티커로 자주 붙어 있어요."], "miseyo": ["문을 밀라는 뜻", "'밀다'에 '-세요'가 붙은 말이에요(ㄹ이 빠져서 '미세요'). 문을 앞으로 밀라는 안내이고, 반대는 '당기세요'예요."], "hwajangsil": ["용변을 보는 곳", "'화장'(얼굴을 꾸밈)과 '실'(방)이 합쳐진 말로, 변기가 있는 공용 공간이에요. 파란색 표지에 남녀 그림이 함께 있어요. 여행 중 가장 자주 쓰게 될 단어예요."], "gyedan": ["층을 오르내리는 층층대", "건물이나 지하철역에서 층을 오르내릴 때 쓰는 계단이에요. 계단 그림과 함께 표시돼요."], "ellibeiteo": ["승강기", "영어 elevator를 한글로 적은 외래어로, '승강기'라고도 해요. 위·아래 화살표 버튼이 있어요."], "geumyeon": ["담배를 피우지 말라는 뜻", "'금지'의 '금'과 '담배 연기'의 '연'이 합쳐진 말이에요. 카페, 지하철역, 아파트 등에서 흔히 볼 수 있어요."], "churipgeumji": ["들어가면 안 된다는 뜻", "'출입'(드나듦)과 '금지'가 합쳐진 말이에요. 공사장이나 관계자 구역에서 볼 수 있으니 안으로 들어가지 마세요."], "juchageumji": ["차를 세우면 안 된다는 뜻", "'주차'(차를 세움)와 '금지'가 합쳐진 말이에요. 좁은 골목이나 가게 앞에서 자주 볼 수 있어요."], "chwaryeonggeumji": ["사진이나 영상을 찍으면 안 된다는 뜻", "'촬영'(사진·영상을 찍음)과 '금지'가 합쳐진 말이에요. 박물관, 공연장, 일부 가게에서 볼 수 있어요."], "juui": ["조심하라는 뜻", "마음에 두고 조심하라는 뜻이에요. 미끄러운 바닥이나 계단 같은 곳에 노란색 경고 표지로 붙어 있어요."], "wiheom": ["다칠 수 있는 위험한 상태", "다치거나 사고가 날 수 있다는 뜻이에요. '주의'보다 더 강한 경고이니 가까이 가지 마세요."], "gongsajung": ["공사를 하고 있는 중", "'공사'(건설 작업)와 '중'(진행 중)이 합쳐진 말이에요. 길이나 건물 앞에서 볼 수 있고, 지나갈 때 조심하세요."], "malgeum": ["구름이 거의 없는 날씨", "'맑다'를 명사로 만든 말이에요. 일기예보 전광판에서 구름이 거의 없는 날씨를 나타내요."], "heurim": ["구름이 많아 어두운 날씨", "'흐리다'를 명사로 만든 말이에요. 구름이 많이 껴서 하늘이 어두운 날씨를 말해요."], "bi": ["하늘에서 내리는 물방울", "한 글자짜리 쉬운 단어예요. 예보에 '비'가 보이면 우산을 챙기세요."], "nun": ["하늘에서 내리는 하얀 얼음 결정", "'눈'은 신체의 눈이라는 뜻도 있지만, 일기예보에서는 하늘에서 내리는 눈을 말해요."], "baram": ["세게 부는 바람", "'강'(강함)과 '풍'(바람)이 합쳐진 말이에요. 강풍 특보가 내리면 날아갈 만한 물건을 단단히 고정하고 밖에서 조심하세요."], "angae": ["공기 중에 낀 짙은 수증기", "아주 작은 물방울이 공기 중에 떠서 앞이 잘 안 보이는 현상이에요. 이른 아침 강가나 산길에 자주 껴요."], "misemeonji": ["공기 중의 아주 작은 먼지", "'미세'(아주 작음)와 '먼지'가 합쳐진 말이에요. 외출 전에 수치를 확인하고, 나쁜 날에는 마스크를 많이 써요."], "pogyeom": ["매우 심한 더위", "'폭'(갑작스럽고 심함)과 '염'(더위)이 합쳐진 말이에요. 여름 폭염 특보가 내리면 물을 자주 마시고 한낮 외출을 피하세요."], "hanpa": ["갑자기 닥치는 매서운 추위", "'한'(추위)과 '파'(물결)가 합쳐진 말이에요. 겨울에 한파 특보가 내리면 따뜻하게 입고 나가세요."], "taepung": ["강한 바람과 많은 비를 동반한 폭풍", "여름과 가을에 찾아오는 강한 열대 폭풍이에요. 태풍이 오면 가게가 문을 닫고 비행기가 결항될 수 있어요."], "kape": ["커피와 음료를 파는 가게", "영어 café를 한글로 적은 말이에요. 한국에는 카페가 정말 많아서 거리 어디서나 볼 수 있어요."], "aiseu-amerikano": ["차갑게 마시는 아메리카노", "'아이스'(얼음)와 '아메리카노'가 합쳐진 말이에요. 에스프레소에 물을 섞고 얼음을 넣은 커피로, 한국에서 가장 많이 주문하고 겨울에도 차갑게 마시는 사람이 많아요."], "orenji-juseu": ["오렌지로 만든 음료", "영어 orange와 juice를 한글로 적은 말이에요. 카페에서 커피 말고 마실 수 있는 음료로 인기가 많아요."], "latte": ["에스프레소에 우유를 넣은 커피", "'카페라떼'의 줄임말이에요. 에스프레소에 데운 우유를 넣은 커피이고, 바닐라 라떼 같은 종류도 많아요."], "dijeoteu": ["디저트를 파는 가게", "'디저트'와 '집'(가게)이 합쳐진 말이에요. 케이크, 마카롱 같은 단 음식을 파는 카페에서 볼 수 있어요."], "bingsu": ["빙수를 파는 가게", "'빙수'(곱게 간 얼음)와 '집'(가게)이 합쳐진 말이에요. 팥이나 과일을 올린 빙수를 파는 곳으로, 여름에 특히 인기가 많아요."], "ppangjip": ["빵을 굽고 파는 가게", "'빵'과 '집'(가게)이 합쳐진 말이에요. 빵을 직접 구워 파는 가게로, 케이크와 간단한 디저트를 함께 파는 곳도 많아요."], "keikeu": ["케이크를 파는 가게", "'케이크'와 '가게'가 합쳐진 말이에요. 생일 케이크는 베이커리나 카페에서 살 수 있어요."], "sikdang": ["음식을 파는 가게", "'식'(먹음)과 '당'(집)이 합쳐진 말로, 밥을 먹는 가게를 가리켜요. 간판에 '식당'이라고만 써 둔 곳도 많아요."], "hansik": ["한국 전통 음식", "'한'(한국)과 '식'(음식)이 합쳐진 말이에요. 밥, 국, 반찬이 나오는 한국 음식을 파는 식당에 붙어 있어요."], "bunsik": ["떡볶이, 김밥 같은 간단한 음식", "'분식'(밀가루 음식)과 '집'(가게)이 합쳐진 말이에요. 떡볶이, 김밥, 라면 같은 간단한 음식을 싸게 파는 가게로, 학생들이 즐겨 찾아요."], "chikin": ["튀긴 닭을 파는 가게", "'치킨'(튀긴 닭)과 '가게'가 합쳐진 말이에요. 영어 chicken에서 온 말이지만 한국에서는 보통 튀긴 닭을 말하고, 맥주와 함께 먹는 '치맥' 문화가 유명해요."], "gogitjip": ["고기를 구워 먹는 식당", "'고기'와 '집'이 합쳐진 말이에요. 테이블에서 직접 고기를 구워 먹는 식당을 말해요."], "hoetjip": ["생선회를 파는 식당", "'회'(날생선)와 '집'이 합쳐진 말이에요. 가게 앞 수족관에 살아 있는 물고기를 두는 경우가 많아요."], "yeonghwagwan": ["영화를 상영하는 곳", "'영화'와 '관'(건물)이 합쳐진 말이에요. '극장'이라고도 불러요."], "noraebang": ["노래를 부르는 방", "'노래'와 '방'이 합쳐진 말이에요. 친구들과 방을 시간 단위로 빌려 노래를 불러요."], "pcbang": ["컴퓨터를 빌려 쓰는 가게", "'피시방'이라고 읽어요. 시간 단위로 컴퓨터를 빌려 게임이나 인터넷을 하는 가게예요."], "ograkshil": ["게임기가 있는 가게", "'오락'과 '실'이 합쳐진 말이에요. 동전을 넣고 하는 게임기와 인형 뽑기가 있어요."], "jjimjilbang": ["뜨거운 방에서 땀을 빼는 목욕 시설", "뜨거운 방에서 땀을 빼고 쉬는 대중 목욕 시설이에요. 밤늦게까지, 또는 24시간 여는 곳이 많아요."], "bangmulgwan": ["유물과 자료를 전시하는 곳", "'박물'(여러 가지 물건)과 '관'이 합쳐진 말이에요. 입장료가 싸거나 무료인 곳이 많고 영어 안내도 있어요."], "misulgwan": ["그림과 조각 같은 미술품을 전시하는 곳", "'미술'과 '관'이 합쳐진 말이에요. 그림, 조각 등의 전시를 보러 가는 곳이에요."], "gongwon": ["누구나 쉬고 산책할 수 있는 공공 정원", "'공'(함께)과 '원'(동산)이 합쳐진 말이에요. 산책로와 쉼터가 있고, 강가에 있는 공원도 많아요."], "pyeonuijeom": ["생활용품과 간단한 음식을 파는 가게", "'편의'(편리함)와 '점'(가게)이 합쳐진 말이에요. CU, GS25 같은 체인이 거의 모든 거리에 있고 밤늦게까지 열어요."], "mateu": ["식료품과 생활용품을 파는 큰 가게", "영어 mart를 한글로 적은 말이에요. 편의점보다 크고 여러 가지 물건을 팔아요."], "baekhwajeom": ["여러 층에 다양한 물건을 파는 큰 상점", "'백 가지 물건'이라는 뜻의 '백화'와 '점'이 합쳐진 말이에요. 여러 층에 브랜드 매장과 식당가가 있어요."], "sijang": ["여러 가게가 모여 물건을 사고파는 곳", "상인들이 물건을 파는 전통 시장이에요. 길거리 음식도 많고 현금을 쓰는 곳이 많아요."], "myeonseje": ["세금이 면제된 물건을 파는 가게", "'면세'(세금을 면함)와 '점'이 합쳐진 말이에요. 여권과 출국 항공권을 보여 줘야 살 수 있어요."], "hwajangpum": ["얼굴과 피부를 가꾸는 제품", "'화장'(얼굴을 꾸밈)과 '품'(물건)이 합쳐진 말이에요. 명동 같은 관광지에는 화장품 가게가 아주 많아요."], "seojeom": ["책을 파는 가게", "'서'(책)와 '점'(가게)이 합쳐진 말이에요. 지하철역 근처나 쇼핑몰에서 찾을 수 있어요."], "setakso": ["빨래와 다림질을 해 주는 곳", "'세탁'(빨래)과 '소'(곳)가 합쳐진 말이에요. 옷을 맡기면 빨아서 다려 줘요."], "kkotjip": ["꽃을 파는 가게", "'꽃'과 '집'이 합쳐진 말이에요. 거리 모퉁이에서 작은 꽃집을 쉽게 볼 수 있어요."], "byeongwon": ["아픈 사람을 치료하는 곳", "'병'과 '원'(기관)이 합쳐진 말이에요. 규모가 작은 곳은 '의원'이나 진료과 이름으로 불러요."], "eunhaeng": ["돈을 맡기고 찾는 곳", "돈을 맡기거나 찾고 바꾸는 금융 기관이에요. ATM(현금 인출기)도 은행 안이나 옆에 있어요."], "ucheguk": ["편지와 택배를 보내는 곳", "편지와 소포를 부치는 곳이에요. 빨간색 간판과 빨간 우체통이 눈에 띄어요."], "miyongsil": ["머리를 자르고 꾸미는 곳", "'미용'(아름답게 꾸밈)과 '실'이 합쳐진 말이에요. 가위 그림이 있는 간판이 많고, 머리 손질을 받을 수 있어요."], "angyeongjeom": ["안경을 맞추고 파는 가게", "'안경'과 '점'(가게)이 합쳐진 말이에요. 안경을 빠르고 저렴하게 맞출 수 있어요."], "jihacheol": ["땅속을 달리는 철도", "'지하'(땅 아래)와 '철'(철도)이 합쳐진 말이에요. 역 입구에서 볼 수 있어요."], "jeongnyujang": ["버스가 서는 곳", "'정류'(멈춤)와 '장'(곳)이 합쳐진 말이에요. 버스 정류장 표지판과 쉼터에 쓰여 있어요."], "taeksi": ["요금을 내고 타는 승용차", "영어 taxi를 한글로 적은 말이에요. 택시 승강장 표지와 택시 지붕의 등에서 볼 수 있어요."], "gonghang": ["비행기가 뜨고 내리는 곳", "'공'(하늘)과 '항'(항구)이 합쳐진 말이에요. 인천공항과 김포공항이 대표적이에요."], "gosokbeoseu": ["도시 사이를 빠르게 달리는 버스", "'고속'(빠른 속도)과 '버스'가 합쳐진 말이에요. 서울과 다른 도시를 오가는 장거리 버스예요."], "gicha": ["철길 위를 달리는 열차", "원래 '증기'로 달리던 차라는 뜻이에요. KTX는 고속열차이고, 표는 매표소나 앱에서 살 수 있어요."], "annae": ["길이나 정보를 알려 줌", "필요한 길이나 정보를 알려 준다는 뜻이에요. 역, 쇼핑몰, 관광지에 안내 데스크가 있어요."], "maepyoso": ["표를 파는 곳", "'매표'(표를 팖)와 '소'가 합쳐진 말이에요. 기차, 궁, 공연 표를 살 수 있어요."], "bogwanham": ["물건을 맡겨 두는 상자", "'보관'(맡아 둠)과 '함'(상자)이 합쳐진 말이에요. 역에서 짐을 잠깐 넣어 둘 수 있어요."], "heupyeonsil": ["담배를 피울 수 있는 방", "'흡연'(담배를 피움)과 '실'이 합쳐진 말이에요. 정해진 곳에서만 담배를 피울 수 있어요."], "suyusil": ["아기에게 젖이나 분유를 먹이는 방", "'수유'(젖을 먹임)와 '실'이 합쳐진 말이에요. 아기를 돌보는 사람이 쓸 수 있는 방이에요."], "juchajang": ["자동차를 세워 두는 곳", "'주차'와 '장'이 합쳐진 말이에요. 파란 P 표지 아래에 쓰여 있어요."], "wifi": ["무선 인터넷", "영어 Wi-Fi를 한글로 적은 말이에요. 카페와 역에서 무료 와이파이를 쉽게 찾을 수 있어요."], "bunsilmul": ["잃어버린 물건", "'분실'(잃어버림)과 '물'(물건)이 합쳐진 말이에요. 역이나 쇼핑몰의 분실물 센터에서 찾을 수 있어요."], "anjeonjeil": ["무엇보다 안전이 가장 중요하다는 뜻", "'안전'(위험이 없음)과 '제일'(첫째)이 합쳐진 말이에요. 공사장, 공장, 공공시설에서 자주 보이는 구호예요."], "churak": ["높은 곳에서 떨어질 수 있으니 조심하라는 뜻", "'추락'(높은 곳에서 떨어짐)과 '주의'(조심함)가 합쳐진 말이에요. 계단 끝, 절벽, 공사장 가장자리 같은 곳에 붙어 있어요."], "norigongwon": ["놀이기구를 즐기는 공원", "'놀이'(즐겁게 놂)와 '공원'(누구나 쉬는 정원)이 합쳐진 말이에요. 롯데월드, 에버랜드처럼 놀이기구와 퍼레이드, 공연을 즐기는 곳이에요."], "jungsikjip": ["중국 음식을 파는 가게", "'중식'(중국 음식)과 '집'(가게)이 합쳐진 말이에요. 짜장면, 짬뽕, 탕수육을 파는 식당에 붙어 있어요."], "ilsik": ["일본 음식", "'일'(일본)과 '식'(음식)이 합쳐진 말이에요. 초밥, 라멘, 우동 같은 일본 음식을 파는 식당에 붙어 있어요."], "yangsik": ["서양 음식", "'양'(서양)과 '식'(음식)이 합쳐진 말이에요. 파스타, 스테이크, 피자 같은 서양 음식을 파는 식당에 붙어 있어요."], "gyeongchalseo": ["범죄를 막고 시민을 지키는 곳", "'경찰'과 '서'(관청)가 합쳐진 말이에요. 파란색 간판이 눈에 띄고, 위급할 때는 112로 전화해요."], "sicheong": ["도시의 행정을 맡는 관청", "'시'(도시)와 '청'(관청)이 합쳐진 말이에요. 주민등록 같은 공적인 서류 업무를 보는 도시의 중심 관청이에요."], "hakgyo": ["배우고 가르치는 곳", "'학'(배움)과 '교'(학교)가 합쳐진 말이에요. 초등학교, 중학교, 고등학교처럼 학교 이름 끝에 붙고, 간판의 'OO'은 학교 이름 자리예요."], "doseogwan": ["책을 빌리고 읽는 곳", "'도서'(책)와 '관'(건물)이 합쳐진 말이에요. 시립도서관은 누구나 무료로 들어가 조용히 책을 볼 수 있어요."], "sobangseo": ["불을 끄고 사람을 구하는 곳", "'소방'(불을 끔)과 '서'(관청)가 합쳐진 말이에요. 간판의 119는 화재와 구급 신고 전화번호예요."], "beoseu": ["도시를 달리는 대중교통 차량", "영어 bus를 한글로 적은 말이에요. 시내버스는 노선 번호로 구분하니, 버스 앞면과 정류장에서 번호를 확인하세요."], "kikbodeu": ["발로 밀며 타는 전동 이동수단", "'킥'(발로 참)과 '보드'(판)가 합쳐진 말이에요. 공유 전동 킥보드는 앱으로 빌려 타고, 한국에서는 헬멧을 꼭 써야 해요."], "jajeongeo": ["두 바퀴를 굴려 타는 탈것", "'자전'(스스로 움직임)과 '거'(탈것)가 합쳐진 말이에요. 서울에서는 앱으로 따릉이 공유 자전거를 빌려 탈 수 있어요."], "bihaenggi": ["하늘을 날아다니는 탈것", "'비행'(하늘을 남)과 '기'(기계)가 합쳐진 말이에요. 공항 안과 탑승구로 가는 길의 표지판에서 비행기 그림을 찾아보세요."], "seoul": ["대한민국의 수도", "한국의 수도이자 가장 큰 도시예요. 전국의 지하철 노선, 버스, 승차권에서 이 이름을 볼 수 있어요."], "incheon": ["서울 서쪽의 항구 도시", "'인'(어짊)과 '천'(내)이 합쳐진 말이에요. 인천국제공항이 있는 서울 서쪽의 항구 도시예요."], "busan": ["한국 남동쪽의 큰 항구 도시", "'부'(가마솥)와 '산'(산)이 합쳐진 말이에요. 해수욕장, 수산시장, 영화제로 유명한 한국의 대표 항구 도시예요."], "gyeongju": ["신라의 옛 수도", "'경'(경사)과 '주'(고을)가 합쳐진 말이에요. 신라의 수도였던 도시로, 왕릉과 절이 많아 '지붕 없는 박물관'이라고 불러요."], "jeonju": ["한옥마을과 비빔밥의 도시", "'전'(온전함)과 '주'(고을)가 합쳐진 말이에요. 한옥마을과 비빔밥으로 유명한 도시예요."], "gangwon": ["한국 북동쪽의 도(道)", "옛 도시 강릉과 원주의 이름을 한 글자씩 따서 만든 이름이에요. 산, 스키장, 동해안이 유명하고 2018년 동계올림픽이 열렸어요."], "suwon": ["서울 남쪽의 성곽 도시", "'수'(물)와 '원'(들판)이 합쳐진 말이에요. 유네스코 세계유산인 화성이 있는 서울 남쪽의 도시예요."], "daegu": ["한국 남동쪽 내륙의 큰 도시", "'대'(큼)와 '구'(언덕)가 합쳐진 말이에요. 시장과 사과, 무더운 여름으로 유명한 내륙의 큰 도시예요."], "daejeon": ["한국 중부의 과학 도시", "'대'(큼)와 '전'(밭)이 합쳐진 말이에요. KTX가 서는 한국 중부의 도시이고, 과학과 연구의 중심지예요."]};
 const CARD=Object.fromEntries(CARDS.map(c=>[c.id,c]));
 const DECK=Object.fromEntries(DECKS.map(d=>[d.id,d]));
 const STEPS=[1,3,7,14,30];
@@ -486,6 +547,8 @@ const GI={
  car:c=>`<path d="M10 66 V50 q0-8 8-8 H24 L34 24 H66 L76 42 H82 q8 0 8 8 V66Z" fill="${c}"/><circle cx="30" cy="70" r="10" fill="${c}" stroke="#fff" stroke-width="3"/><circle cx="70" cy="70" r="10" fill="${c}" stroke="#fff" stroke-width="3"/>`,
  camera:c=>`<rect x="10" y="30" width="80" height="54" rx="9" fill="${c}"/><rect x="34" y="20" width="32" height="14" rx="4" fill="${c}"/><circle cx="50" cy="57" r="16" fill="#fff"/><circle cx="50" cy="57" r="9" fill="${c}"/>`,
  P:c=>`<text x="50" y="84" font-size="100" font-weight="900" text-anchor="middle" fill="${c}" font-family="Arial,Helvetica,sans-serif">P</text>`,
+ bike:c=>`<g ${L(c,6)}><circle cx="24" cy="66" r="18"/><circle cx="76" cy="66" r="18"/><path d="M24 66 L40 38 H62 L76 66 M40 38 L50 66 H24 M62 38 L57 27 H69 M40 38 L35 30 H27"/></g>`,
+ kickboard:c=>`<rect x="22" y="69" width="52" height="9" rx="4" fill="${c}"/><g ${L(c,6)}><circle cx="20" cy="82" r="9"/><circle cx="80" cy="82" r="9"/><path d="M76 74 L66 16 H79"/></g>`,
  bus:c=>`<rect x="12" y="16" width="76" height="62" rx="12" fill="${c}"/><rect x="20" y="26" width="60" height="22" rx="4" fill="#fff" opacity=".9"/><circle cx="30" cy="64" r="5" fill="#fff"/><circle cx="70" cy="64" r="5" fill="#fff"/><rect x="22" y="78" width="14" height="12" rx="3" fill="${c}"/><rect x="64" y="78" width="14" height="12" rx="3" fill="${c}"/>`,
  train:c=>`<rect x="22" y="10" width="56" height="68" rx="16" fill="${c}"/><rect x="30" y="22" width="40" height="22" rx="5" fill="#fff" opacity=".9"/><circle cx="36" cy="62" r="5" fill="#fff"/><circle cx="64" cy="62" r="5" fill="#fff"/><path d="M32 78 L22 94 M68 78 L78 94" ${L(c)}/>`,
  swap:c=>`<path d="M12 34 H82 M66 18 L84 34 L66 50 M88 68 H18 M34 52 L16 68 L34 84" ${L(c,9)}/>`,
@@ -685,7 +748,7 @@ function sign(c,o={}){
     if(c.noMask&&o.hint)chip=`<div class="qchip">${o.hint}</div>`;
   }else{
     const dim='M0 0H'+sc.w+'V'+sc.h+'H0Z'+bx.map(b=>rr(b[0],b[1],b[2],b[3],r)).join('');
-    layer=`<path d="${dim}" fill="#000" fill-opacity=".55" fill-rule="evenodd"/>`+bx.map(b=>`<path d="${rr(b[0],b[1],b[2],b[3],r)}" fill="none" stroke="#FFD23F" stroke-width="${sw*3.2}" stroke-opacity=".3"/><path class="hl" d="${rr(b[0],b[1],b[2],b[3],r)}" fill="none" stroke="#FFD23F" stroke-width="${sw}"/>`).join('');
+    layer=`<g class="hlg"><path d="${dim}" fill="#000" fill-opacity=".55" fill-rule="evenodd"/>`+bx.map(b=>`<path d="${rr(b[0],b[1],b[2],b[3],r)}" fill="none" stroke="#FFD23F" stroke-width="${sw*3.2}" stroke-opacity=".3"/><path class="hl" d="${rr(b[0],b[1],b[2],b[3],r)}" fill="none" stroke="#FFD23F" stroke-width="${sw}"/>`).join('')+`</g>`;
   }
   return `<div class="ph"><div class="phbg" style="background:${sc.bg};background-size:cover;background-position:center"></div>
   <svg class="sign" viewBox="${cx} ${cy} ${cw} ${ch}" preserveAspectRatio="xMidYMid meet"><defs><clipPath id="${id}"><rect x="${cx}" y="${cy}" width="${cw}" height="${ch}"/></clipPath></defs>
@@ -707,18 +770,22 @@ const P={
  rank:'M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z',
  quiz:'M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z',
  cards:'M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm1.5 4v2H15.5V7zm0 4v2h7v-2z',
+ shuffle:'M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z',
  flame:'M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z'
 };
 const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24"><path d="${P[n]}"/></svg>`;
 
 /* ============ STATE ============ */
 const KEY='gantan-design-v4';
-const defaults=()=>({inq:[],stats:{click:{},right:{},wrong:{}},onboarded:false,level:'little',picked:[],prog:{},bm:{},day:0,days:{},newToday:{},best:0,
+const defaults=()=>({seen:{},inq:[],stats:{click:{},right:{},wrong:{}},onboarded:false,level:'little',picked:[],prog:{},bm:{},day:0,days:{},newToday:{},best:0,attend:{},
   set:{goal:10,newPerDay:10,quiz:'sometimes',autoplay:false,haptics:true,theme:'system',lang:'en'}});
 let S=defaults();
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(defaults(),JSON.parse(r))}catch(e){}
 if(!S.stats)S.stats={click:{},right:{},wrong:{}};
 if(!S.inq)S.inq=[];
+if(!S.seen)S.seen={};
+['prog','bm','seen'].forEach(k=>{if(S[k])Object.keys(S[k]).forEach(id=>{if(!CARD[id])delete S[k][id]})});
+S.picked=(S.picked||[]).filter(id=>DECK[id]);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 function countStat(kind,id){const m=S.stats[kind];m[id]=(m[id]||0)+1;save()}
 const $=s=>document.querySelector(s);
@@ -731,7 +798,16 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyThem
 applyTheme();
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2000)}
 function buzz(){if(S.set.haptics)try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}}
-function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+/* Text-to-speech: the Android app ships a native "KoTts" plugin (the WebView has no speechSynthesis); browsers use speechSynthesis. */
+const TTS={native:!!(window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.KoTts),ok:null};
+const ttsOK=()=>TTS.native?TTS.ok!==false:(typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined');
+if(TTS.native)Capacitor.Plugins.KoTts.isAvailable({lang:'ko-KR'}).then(r=>{TTS.ok=!!(r&&r.available)}).catch(()=>{TTS.ok=false});
+function speak(t){
+  const fail=()=>{try{toast('Pronunciation is not available on this device')}catch(e){}};
+  if(TTS.native){Capacitor.Plugins.KoTts.speak({text:t,lang:'ko-KR',rate:.85}).catch(fail);return}
+  if(!ttsOK()){fail();return}
+  try{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){fail()}
+}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const activeDecks=()=>S.picked.length?S.picked:DECKS.map(d=>d.id);
 const dayLabel=o=>new Date(Date.now()+(S.day+o)*864e5).toLocaleDateString('en',{weekday:'short'});
@@ -760,7 +836,7 @@ function go(name,p={},replace=false){
   const el=document.createElement('div');
   el.className='screen '+(R[name].cls||'')+(p.anim===false?'':' enter');
   el.innerHTML=R[name](p);app.appendChild(el);
-  $('#sb').classList.toggle('on-primary',name==='splash');$('#menubtn')&&$('#menubtn').classList.toggle('on-primary',name==='splash');$('#homebtn')&&$('#homebtn').classList.toggle('on-primary',name==='splash');
+  $('#sb').classList.toggle('on-primary',name==='splash');$('#menubtn')&&$('#menubtn').classList.toggle('on-primary',name==='splash');$('#homebtn')&&$('#homebtn').classList.toggle('on-primary',name==='splash');$('#hlbtn')&&$('#hlbtn').classList.toggle('on-primary',name==='splash');
   AFTER[name]&&AFTER[name](el,p);
 }
 function back(){const h=hist.pop();if(h)go(h.name,Object.assign({},h.p,{noHist:true,anim:false}));else go('home',{noHist:true})}
@@ -779,7 +855,7 @@ AFTER.splash=()=>{setTimeout(()=>{if(cur.name==='splash')go(S.onboarded?'home':'
 const dots=n=>`<div class="dots">${[0,1,2].map(i=>`<i class="${i===n?'on':''}"></i>`).join('')}</div>`;
 R.onb1=()=>`<div class="onb" style="display:flex;flex-direction:column;flex:1">
  <div class="row" style="justify-content:flex-end;height:48px"><button class="btn txt" style="width:auto;padding:0 8px" data-act="go" data-to="onb3">Skip</button></div>
- <div class="hero"><div style="width:300px;height:300px;border-radius:32px;overflow:hidden;box-shadow:var(--shadow)">${sign(CARD.yakguk)}</div>
+ <div class="hero"><div style="width:300px;height:300px;border-radius:32px;overflow:hidden;box-shadow:var(--shadow)">${sign(CARD.hwajangsil)}</div>
  <h1 class="tl" style="margin-top:12px">Read the signs of Korea</h1><p class="body ts">Learn real Korean signs in minutes. Swipe to learn.</p></div>
  ${dots(0)}<button class="btn pri" data-act="go" data-to="onb2">Next</button></div>`;
 R.onb2=()=>`<div class="onb" style="display:flex;flex-direction:column;flex:1;padding-bottom:calc(var(--safe-bot) + 20px)">
@@ -788,7 +864,7 @@ R.onb2=()=>`<div class="onb" style="display:flex;flex-direction:column;flex:1;pa
  <div class="stage" style="margin:8px 0 0" id="stage"></div>
  <div class="row between" style="padding:10px 6px;font-weight:700"><span style="color:var(--unknown)">← Don't know</span><span style="color:var(--bookmark)">↑ Like</span><span style="color:var(--known)">Know →</span></div>
  ${dots(1)}<button class="btn pri" id="onb2next" disabled data-act="go" data-to="onb3">Next</button></div>`;
-AFTER.onb2=()=>{ses={demo:true,q:['yakguk','sikdang','chulgu'],n:0,hist:null,handled:new Set(),init:new Set(),know:0,again:0,saved:0,againIds:[]};renderStage()};
+AFTER.onb2=()=>{ses={demo:true,q:['ipgu','sikdang','chulgu'],n:0,hist:null,handled:new Set(),init:new Set(),know:0,again:0,saved:0,againIds:[]};renderStage()};
 R.onb3=()=>`<div class="onb" style="display:flex;flex-direction:column;flex:1;overflow:auto">
  <div style="height:24px"></div><h1 class="tl">What do you want to read first?</h1><p class="body ts" style="margin:6px 0 14px">Pick up to 3 topics.</p>
  <div class="seg" id="lvseg"><button data-act="lvl" data-v="little" class="${S.level==='little'?'on':''}">I read a little Hangul</button><button data-act="lvl" data-v="most" class="${S.level==='most'?'on':''}">I read most Hangul</button></div>
@@ -798,7 +874,7 @@ R.onb3=()=>`<div class="onb" style="display:flex;flex-direction:column;flex:1;ov
 /* ----- S-10 home ----- */
 function deckCard(d){const st=deckStat(d.id);return `<button class="dcard" data-act="deck" data-id="${d.id}">
  <div class="th">${sign(CARDS.find(c=>c.deck===d.id))}</div>
- <div class="bd"><div class="tm" style="font-size:16px;line-height:22px">${d.icon} ${d.name}</div>
+ <div class="bd"><div class="tm dk-t">${d.icon} ${d.name}</div>
  <div class="bar"><i style="width:${st.known/st.total*100}%"></i></div>
  <div class="row between cap ts"><span>${st.known}/${st.total}</span><span class="lv">${[1,2,3].map(i=>`<i class="${i<=d.lv?'on':''}"></i>`).join('')}</span></div></div></button>`}
 function ring(done,goal,size=84){const r=size/2-8,c=2*Math.PI*r,f=Math.min(1,done/goal);const ok=done>=goal;
@@ -806,24 +882,29 @@ function ring(done,goal,size=84){const r=size/2-8,c=2*Math.PI*r,f=Math.min(1,don
  <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-weight="700" font-size="${ok?24:17}" fill="var(--tp)">${ok?'✓':done+'/'+goal}</text></svg>`}
 /* ----- S-10 home (marketplace-style) ----- */
 const HOME={chip:'all'};
-const DECK_COLOR={door:'#2F6FED',rule:'#E5484D',weather:'#4DA3FF',shop:'#F5A524',cafe:'#8B5E3C',food:'#E8452C',fun:'#8E44AD',shopping:'#2E8B57',service:'#00A6A6',stay:'#C28A2C',move:'#1D6FD8',info:'#546E7A'};
-const DECK_SHORT={door:'Notices',rule:'Warnings',weather:'Weather',shop:'Deals',cafe:'Cafés',food:'Food',fun:'Fun',shopping:'Shopping',service:'Health',stay:'Stay',move:'Transit',info:'Info'};
-const POPULAR=['hwajangsil','ipgu','yeongeopjung','yakguk','kape','pyeonuijeom','jihacheol','geumyeon','chulgu','sikdang','byeongwon','isipsasi','yeok','noraebang','yeonghwagwan','wifi'];
+const DECK_COLOR={door:'#2F6FED',rule:'#E5484D',weather:'#4DA3FF',cafe:'#8B5E3C',food:'#E8452C',fun:'#8E44AD',shopping:'#2E8B57',service:'#00A6A6',stay:'#C28A2C',move:'#1D6FD8',info:'#546E7A'};
+const DECK_SHORT={door:'Notices',rule:'Warnings',weather:'Weather',cafe:'Cafés',food:'Food',fun:'Play',shopping:'Shopping / Services',service:'Public',stay:'Regions',move:'Transport',info:'Info'};
+const POPULAR=['hwajangsil','ipgu','gonghang','kape','pyeonuijeom','jihacheol','geumyeon','chulgu','sikdang','byeongwon','noraebang','yeonghwagwan','wifi'];
 const HEART_ON='M12 21s-7-4.35-9.5-8.5C.5 9 2.5 5 6.5 5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3 4 0 6 4 4 7.5C19 16.65 12 21 12 21z';
 const heartSvg=on=>`<svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="${HEART_ON}" fill="${on?'#E5484D':'none'}" stroke="${on?'#E5484D':'currentColor'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
 const SEARCH_P='M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z';
-const ALIAS={hwajangsil:'toilet bathroom wc lavatory loo',yakguk:'drugstore chemist medicine',yak:'drug pill',pyeonuijeom:'convenience store cu gs25 7-eleven',chulgu:'exit way out',ipgu:'entrance way in',jihacheol:'metro subway train',yeok:'station',taeksi:'cab taxi',kape:'coffee cafe',byeongwon:'hospital doctor clinic',eunhaeng:'bank atm money',hwanjeon:'money exchange',wifi:'wi-fi internet',isipsasi:'24 hours all night',yeongeopjung:'open',junbijung:'closed',hyumu:'closed day off',geumyeon:'smoking',gonghang:'airport plane flight'};
-const homeList=chip=>chip==='all'?POPULAR.map(i=>CARD[i]).filter(Boolean):CARDS.filter(c=>c.deck===chip);
+const ALIAS={hwajangsil:'toilet bathroom wc lavatory loo',gyeongchalseo:'police cop emergency 112',sicheong:'city hall government office',hakgyo:'school class student',pyeonuijeom:'convenience store cu gs25 7-eleven',chulgu:'exit way out',ipgu:'entrance way in',jihacheol:'metro subway train',taeksi:'cab taxi',kape:'coffee cafe',byeongwon:'hospital doctor clinic',eunhaeng:'bank atm money',wifi:'wi-fi internet',geumyeon:'smoking',gonghang:'airport plane flight'};
+/* "Let's Learn Sign Words": a fresh random pick on every app start, a new one on every reroll */
+const HOME_N=8,HOME_ALL=14,HOME_CACHE={};
+const homeList=chip=>HOME_CACHE[chip]||(HOME_CACHE[chip]=chip==='all'?shuffle(CARDS).slice(0,HOME_ALL):shuffle(CARDS.filter(c=>c.deck===chip)));
+function homeReroll(chip){
+  const full=chip==='all'?CARDS:CARDS.filter(c=>c.deck===chip);
+  const seen=new Set((HOME_CACHE[chip]||[]).slice(0,HOME_N).map(c=>c.id));
+  const next=shuffle(full.filter(c=>!seen.has(c.id))).concat(shuffle(full.filter(c=>seen.has(c.id))));
+  HOME_CACHE[chip]=chip==='all'?next.slice(0,HOME_ALL):next;
+}
 const homeCard=c=>`<div class="hcard"><button class="him" data-act="peek" data-id="${c.id}" aria-label="${c.en}">${sign(c)}</button><button class="hheart" data-act="heart" data-id="${c.id}" aria-label="Like ${c.en}">${heartSvg(!!S.bm[c.id])}</button><div class="hb"><div class="hh">${c.h}</div><div class="bs ts">${c.en}</div></div></div>`;
 function homePop(){
   const g=document.getElementById('home-pop');if(!g)return;
   const l=homeList(HOME.chip);
-  g.innerHTML=l.slice(0,8).map(homeCard).join('');
+  g.innerHTML=l.slice(0,HOME_N).map(homeCard).join('');
 }
 R.home=()=>{
-  const done=S.days[S.day]||0,goal=S.set.goal,q=buildQueue(),sk=streak();
-  const first=!Object.keys(S.prog).length;
-  const cover=CARD[q[0]]||CARD.hwajangsil;
   const chips=[['all','All'],...DECKS.map(d=>[d.id,DECK_SHORT[d.id]])];
   return `<div class="scroll" style="padding-top:8px">
   <label class="hsearch">${`<svg class="ic" viewBox="0 0 24 24"><path d="${SEARCH_P}"/></svg>`}<input id="hq" type="search" placeholder="Search signs, e.g. toilet or 카페" autocomplete="off" aria-label="Search signs"></label>
@@ -831,19 +912,14 @@ R.home=()=>{
   <div id="home-main">
   <div id="home-notice">${noticeHTML()}</div>
   <div class="hcar" id="hcar">
-  <button class="hbanner" data-act="today" ${q.length?'':'disabled'}>
-    <div class="hbt"><span class="hbtag">${first?'Welcome':'Today'}</span>
-      <div class="hbh">${q.length?(first?'Learn your first '+q.length+' signs':q.length+' signs are waiting for you'):'All done for today!'}</div>
-      <div class="bs" style="opacity:.75;margin-top:6px">${done}/${goal} today · 🔥 ${sk}-day streak</div></div>
-    <div class="hbimg">${sign(cover)}</div>
-  </button>
+  <div class="hbanner hb4" id="hb-att" data-act="attgo" role="button" tabindex="0">${attBannerHTML()}</div>
   <button class="hbanner hb2" data-act="tab" data-t="quiz"><div class="hbt"><span class="hbtag">Quiz</span><div class="hbh">Can you read the sign?</div><div class="bs" style="opacity:.75;margin-top:6px">Names are hidden. Hints after 20 seconds.</div></div><div class="hbimg">${sign(CARD.kape,{quiz:true})}</div></button>
   <button class="hbanner hb3" data-act="deck" data-id="weather"><div class="hbt"><span class="hbtag">New</span><div class="hbh">Weather signs are here</div><div class="bs" style="opacity:.75;margin-top:6px">Rain, snow, fine dust and more.</div></div><div class="hbimg">${sign(CARD.misemeonji)}</div></button>
   </div>
   <div class="hdots" id="hdots"><button class="hdot on" aria-label="Slide 1"></button><button class="hdot" aria-label="Slide 2"></button><button class="hdot" aria-label="Slide 3"></button></div>
   <div class="hsec"><h2>Korean Learning Hub</h2><button class="hmore" data-act="go" data-to="decks" aria-label="All decks">${ic('next')}</button></div>
   <div class="hbrands">${DECKS.slice(0,8).map(d=>`<button class="hbrand" data-act="deck" data-id="${d.id}"><i style="background:${DECK_COLOR[d.id]}">${d.icon}</i><span>${DECK_SHORT[d.id]}</span></button>`).join('')}</div>
-  <div class="hsec"><h2 id="home-pop-title">Let's Learn Sign Words</h2><button class="hmore" data-act="go" data-to="popular" aria-label="More signs">${ic('next')}</button></div>
+  <div class="hsec"><div class="hsl"><h2 id="home-pop-title">Let's Learn Sign Words</h2><button class="hreroll" data-act="reroll" aria-label="Shuffle signs">${ic('shuffle')}</button></div><button class="hmore" data-act="go" data-to="popular" aria-label="More signs">${ic('next')}</button></div>
   <div class="hchips" id="hchips" style="margin-top:0">${chips.map(c=>`<button class="hchip ${HOME.chip===c[0]?'on':''}" data-act="hchip" data-id="${c[0]}">${c[1]}</button>`).join('')}</div>
   <div class="hpop" id="home-pop" style="margin-top:14px"></div>
   </div></div>${tab('home')}`};
@@ -873,7 +949,7 @@ AFTER.home=()=>{
   inp.addEventListener('input',()=>{
     const t=inp.value.trim().toLowerCase(),main=document.getElementById('home-main'),res=document.getElementById('home-res');
     if(!t){main.style.display='';res.style.display='none';return}
-    const hits=CARDS.filter(c=>c.h.includes(t)||c.rom.toLowerCase().includes(t)||c.en.toLowerCase().includes(t)||DECK[c.deck].name.toLowerCase().includes(t)||(ALIAS[c.id]||'').includes(t)||(LANG==='ko'&&((CARD_KO[c.id]||[''])[0]).includes(t))).slice(0,30);
+    const hits=CARDS.filter(c=>c.h.includes(t)||c.rom.toLowerCase().includes(t)||c.en.toLowerCase().includes(t)||DECK[c.deck].name.toLowerCase().includes(t)||(ALIAS[c.id]||'').includes(t)||(LANG==='ko'&&((CARD_KO[c.id]||[''])[0]).includes(t))||(LANG==='ja'&&((CARD_JA[c.id]||[''])[0]).includes(t))).slice(0,30);
     main.style.display='none';res.style.display='';
     res.innerHTML=hits.length?hits.map(c=>`<button class="item" data-act="peek" data-id="${c.id}"><div class="thumb">${sign(c)}</div><div class="grow"><div class="tm">${c.h}</div><div class="bs ts">${c.en} · ${DECK[c.deck].name}</div></div>${ic('next')}</button>`).join(''):`<p class="bs ts" style="text-align:center;padding:48px 0">No signs found.</p>`;
   });
@@ -881,7 +957,7 @@ AFTER.home=()=>{
 R.decks=()=>`<div class="hdr"><button class="iconbtn" data-act="back">${ic('back')}</button><span class="t">All decks</span></div>
  <div class="scroll" style="padding-top:0"><div class="grid2">${DECKS.map(d=>`<div>${deckCard(d)}</div>`).join('')}</div></div>`;
 R.decks.cls='home';
-R.popular=()=>{const l=HOME.chip==='all'?POPULAR.map(i=>CARD[i]).filter(Boolean):homeList(HOME.chip);
+R.popular=()=>{const l=homeList(HOME.chip);
  return `<div class="hdr"><button class="iconbtn" data-act="back">${ic('back')}</button><span class="t">${HOME.chip==='all'?"Let's Learn Sign Words":DECK[HOME.chip].name}</span></div>
  <div class="scroll" style="padding-top:0"><div class="hpop">${l.map(homeCard).join('')}</div></div>`};
 R.popular.cls='home';
@@ -895,17 +971,63 @@ R.deck=({id})=>{
   <div class="seg3"><i style="flex:${st.fresh||.01};background:var(--divider)"></i><i style="flex:${st.learning||.01};background:var(--unknown)"></i><i style="flex:${st.known||.01};background:var(--known)"></i></div>
   <div class="row between cap ts"><span>New ${st.fresh}</span><span>Learning ${st.learning}</span><span>Known ${st.known}</span></div>
   <div class="tm sec-t">Signs</div>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${cs.map(c=>`<button class="thumb" style="width:100%;height:auto;aspect-ratio:1;position:relative" data-act="peek" data-id="${c.id}"><div style="${S.prog[c.id]?'':'filter:blur(6px)'};width:100%;height:100%">${sign(c)}</div>${S.prog[c.id]?'':'<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;text-shadow:0 1px 6px #000">?</span>'}</button>`).join('')}</div></div>
-  <div style="padding:12px 16px calc(var(--safe-bot) + 12px)"><button class="btn pri" data-act="study-deck" data-id="${id}">${st.known===st.total?'Review this deck':'Study this deck'}</button></div>`};
+  <p class="bs ts" style="margin:-6px 0 10px">Tap an image to browse this category.</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${cs.map(c=>`<button class="thumb" style="width:100%;height:auto;aspect-ratio:1;position:relative" data-act="browse" data-id="${c.id}"><div style="${(S.prog[c.id]||S.seen[c.id])?'':'filter:blur(6px)'};width:100%;height:100%">${sign(c)}</div>${(S.prog[c.id]||S.seen[c.id])?'':'<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;text-shadow:0 1px 6px #000">?</span>'}</button>`).join('')}</div></div>`};
+
+/* ----- attendance calendar: real dates, one check-in per day, streak comments ----- */
+const ATT={y:null,m:null};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const LOCALE={en:'en-US',ko:'ko-KR',ja:'ja-JP'};
+function attStreak(){ // consecutive attended days ending today (or yesterday while today is still open)
+  const a=S.attend||{},d=new Date();d.setHours(12,0,0,0);
+  if(!a[ymd(d)])d.setDate(d.getDate()-1);
+  let n=0;while(a[ymd(d)]){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+function attMsg(n){
+  const week=n%7===0&&n%30!==0,month=n%30===0;
+  if(LANG==='ko')return (n===1?'1일 출석입니다!':`연속 ${n}일 출석입니다!`)+(month?' 한 달 동안 출석해 주셔서 감사합니다!':week?' 꾸준한 당신을 응원합니다!':'');
+  if(LANG==='ja')return (n===1?'1日目の出席です！':`連続${n}日出席です！`)+(month?' 1か月間、出席してくれてありがとうございます！':week?' コツコツ続けるあなたを応援しています！':'');
+  return (n===1?'Checked in for 1 day!':`Checked in ${n} days in a row!`)+(month?' Thank you for showing up all month!':week?" We're cheering for you!":'');
+}
+function attHTML(){
+  const now=new Date(),loc=LOCALE[LANG]||'en-US',att=S.attend||{},todayKey=ymd(now);
+  if(ATT.y==null){ATT.y=now.getFullYear();ATT.m=now.getMonth()}
+  const first=new Date(ATT.y,ATT.m,1),dim=new Date(ATT.y,ATT.m+1,0).getDate(),lead=first.getDay();
+  const isNow=ATT.y===now.getFullYear()&&ATT.m===now.getMonth(),done=!!att[todayKey];
+  let count=0;for(let d=1;d<=dim;d++)if(att[ymd(new Date(ATT.y,ATT.m,d))])count++;
+  const wd=[0,1,2,3,4,5,6].map(i=>`<span class="wd ${i===0?'sun':i===6?'sat':''}">${new Date(2023,0,1+i).toLocaleDateString(loc,{weekday:'short'})}</span>`).join('');
+  let cells='<i></i>'.repeat(lead);
+  for(let d=1;d<=dim;d++){
+    const dt=new Date(ATT.y,ATT.m,d),k=ymd(dt),on=!!att[k],t=k===todayKey,fut=dt>now&&!t,dow=dt.getDay();
+    cells+=`<span class="d ${on?'att':''} ${t?'today':''} ${fut?'fut':''} ${dow===0?'sun':dow===6?'sat':''}" ${on?'aria-label="✓"':''}>${d}</span>`;
+  }
+  const summary=LANG==='ko'?`이번 달 ${count}일 출석`:LANG==='ja'?`今月 ${count}日出席`:`${count} ${count===1?'day':'days'} this month`;
+  const title=new Intl.DateTimeFormat(loc,{year:'numeric',month:'long'}).format(first);
+  return `<div class="attbar"><button class="attnav" data-act="attprev" aria-label="Previous month">${ic('back')}</button><div class="atttl"><b>${title}</b><span class="cap ts">${summary}</span></div><button class="attnav" data-act="attnext" aria-label="Next month" ${isNow?'disabled':''}>${ic('next')}</button></div>
+   <div class="attgrid">${wd}${cells}</div>
+   <button class="btn pri attbtn ${done?'done':''}" data-act="attend" ${done?'disabled':''}>${done?'✓ Checked in today':'Check in today'}</button>
+   ${done?`<div class="attmsg">${attMsg(attStreak())}</div>`:''}`;
+}
+/* home carousel slide: "Did you check in today?" with a one-tap check-in */
+function attBannerHTML(){
+  const done=!!(S.attend||{})[ymd(new Date())],n=attStreak();
+  return `<div class="hbt"><span class="hbtag">Attendance</span>
+   <div class="hbh">${done?'Checked in today!':'Did you check in today?'}</div>
+   <div class="bs hbsub">${done?attMsg(n):n>0?(LANG==='ko'?`지금 연속 ${n}일 출석 중이에요`:LANG==='ja'?`いま連続${n}日出席中です`:`You're on a ${n}-day streak`):'Tap the button to check in and start your streak'}</div>
+   <button class="hbbtn" type="button" data-act="${done?'attgo':'attend'}">${done?'View calendar':'Check in today'}</button></div>
+  <div class="hbcal ${done?'ok':''}" aria-hidden="true"><i>${new Date().toLocaleDateString(LOCALE[LANG]||'en-US',{month:'short'})}</i><b>${new Date().getDate()}</b>${done?'<em>✓</em>':''}</div>`;
+}
+function attBannerRender(){const el=document.getElementById('hb-att');if(el)el.innerHTML=attBannerHTML()}
+function attRender(pop){const el=document.getElementById('att-card');if(!el)return;el.innerHTML=attHTML();if(pop){const m=el.querySelector('.attmsg');if(m)m.classList.add('pop')}}
 
 /* ----- S-30 progress ----- */
 R.progress=()=>{
   let learned=0,learning=0;CARDS.forEach(c=>{const p=S.prog[c.id];if(!p)return;(p.st==='known'||p.step>=1)?learned++:learning++});
-  const sk=streak();const arr=[6,5,4,3,2,1,0].map(o=>S.days[S.day-o]||0);const mx=Math.max(1,...arr);
-  const none=!Object.keys(S.prog).length;
+  const sk=streak();ATT.y=null;
   return `<div class="hdr"><span class="t tl" style="padding-left:12px">My progress</span><button class="iconbtn" data-act="go" data-to="settings">${ic('gear')}</button></div>
   <div class="scroll" style="padding-top:0"><div class="stat"><div><b style="color:var(--known)">${learned}</b><span class="bs ts">Signs learned</span></div><div><b style="color:var(--unknown)">${learning}</b><span class="bs ts">Learning</span></div><div><b>${sk}</b><span class="bs ts">Day streak</span></div><div><b>${S.best}</b><span class="bs ts">Best streak</span></div></div>
-  <div class="tm sec-t">Last 7 days</div><div class="card-s" style="padding:12px 12px 8px"><div class="chart">${arr.map((v,i)=>`<div><span class="cap ts">${v||''}</span><i class="${i===6?'today':''}" style="height:${Math.max(4,v/mx*80)}px"></i><span class="cap ts">${dayLabel(i-6)}</span></div>`).join('')}</div>${none?'<p class="bs ts" style="text-align:center;padding:6px">Start learning to see your progress.</p>':''}</div>
+  <div class="tm sec-t">Attendance</div><div class="card-s att" id="att-card">${attHTML()}</div>
   <div class="tm sec-t">Decks</div>${DECKS.map(d=>{const s=deckStat(d.id);return `<button class="item" data-act="deck" data-id="${d.id}"><span style="font-size:24px">${d.icon}</span><div class="grow"><b>${d.name}</b><div class="bar"><i style="width:${s.known/s.total*100}%"></i></div></div><span class="cap ts">${s.known}/${s.total}</span></button>`}).join('')}
   <button class="item" data-act="go" data-to="bookmarks" style="margin-top:12px"><span style="color:var(--bookmark);font-size:24px">★</span><b class="grow">Likes</b><span class="pill">${Object.keys(S.bm).length}</span>${ic('next')}</button></div>${tab('progress')}`};
 
@@ -1026,7 +1148,7 @@ R.quizsel=()=>{
   const pool=qPool().length,n=Math.min(QZ.n,pool);
   return `<div class="hdr"><span class="t tl" style="padding-left:12px">Quiz</span></div>
   <div class="scroll" style="padding-top:0">
-   <p class="bs ts" style="margin:0 4px 12px">Each sign's name is hidden. Type what it says.</p>
+   <p class="bs ts" style="margin:0 4px 12px">Each sign's name is hidden. Type it, pick it from choices, or listen and choose.</p>
    <div class="row between" style="margin:0 4px 10px"><h2 class="tm">Pick categories</h2><button class="hchip" style="height:34px;padding:0 14px;font-size:14px" data-act="qall">${QZ.sel.size===DECKS.length?'Clear':'All categories'}</button></div>
    <div class="grid2" id="qcats">${DECKS.map(d=>qcat(d)).join('')}</div>
    <div class="grp-t">Questions</div>
@@ -1044,24 +1166,66 @@ function qRefresh(){
   b.disabled=!pool;b.textContent=pool?'Start quiz · '+n+' questions':'Start quiz';
   document.querySelector('[data-act=qall]').textContent=QZ.sel.size===DECKS.length?'Clear':'All categories';
 }
+/* --- multiple choice: wrong options differ from the answer by exactly one syllable, and that syllable differs by one jamo (often one stroke) --- */
+const HANGUL_PAIRS={ // [slot, a, b]: slot 0 = initial, 1 = vowel, 2 = final (jamo indexes in Unicode syllable order)
+ L:[[0,15],[0,1],[2,3],[3,16],[6,7],[7,17],[9,12],[12,14],[11,18],[9,10]],
+ V:[[0,2],[0,4],[4,6],[8,12],[8,13],[13,17],[1,5],[18,20],[2,6]],
+ T:[[0,21],[0,1],[1,24],[4,8],[16,21],[16,17],[8,16]]};
+const ALTS=(()=>{const m={L:{},V:{},T:{}};for(const k of ['L','V','T'])for(const [a,b] of HANGUL_PAIRS[k]){(m[k][a]=m[k][a]||[]).push(b);(m[k][b]=m[k][b]||[]).push(a)}return m})();
+const isHangul=ch=>{const k=ch.charCodeAt(0);return k>=0xAC00&&k<=0xD7A3};
+function syllableVariants(ch){
+  const k=ch.charCodeAt(0)-0xAC00,L=Math.floor(k/588),V=Math.floor((k%588)/28),T=k%28,out=[];
+  const mk=(l,v,t)=>String.fromCharCode(0xAC00+(l*21+v)*28+t);
+  (ALTS.L[L]||[]).forEach(l=>out.push(mk(l,V,T)));
+  (ALTS.V[V]||[]).forEach(v=>out.push(mk(L,v,T)));
+  (ALTS.T[T]||[]).forEach(t=>out.push(mk(L,V,t)));
+  return out;
+}
+function qOptions(c,n=4){
+  const chars=[...c.h],real=new Set(CARDS.map(x=>x.h)),pools=[];
+  chars.forEach((ch,i)=>{if(!isHangul(ch))return;
+    const list=shuffle(syllableVariants(ch).map(v=>chars.slice(0,i).join('')+v+chars.slice(i+1).join('')).filter(w=>w!==c.h&&!real.has(w)));
+    if(list.length)pools.push(list)});
+  const wrong=[];
+  for(let round=0;wrong.length<n-1&&round<8;round++){ // take one variant from each syllable in turn, so the changes land on different letters
+    for(const p of shuffle(pools)){const w=p[round];if(w&&!wrong.includes(w)&&wrong.length<n-1)wrong.push(w)}}
+  if(wrong.length<n-1){ // very short or unusual words: fall back to other card names of the same length
+    for(const x of shuffle(CARDS)){if(wrong.length>=n-1)break;if(x.h!==c.h&&[...x.h].length===chars.length&&!wrong.includes(x.h))wrong.push(x.h)}}
+  return shuffle([c.h,...wrong.slice(0,n-1)]);
+}
+function qTypes(n){ // typing, multiple choice and listening are mixed evenly; listening needs working speech
+  const kinds=ttsOK()?['type','mc','listen']:['type','mc'],t=[];
+  while(t.length<n)t.push(...shuffle(kinds));
+  return shuffle(t.slice(0,n));
+}
 function qStart(cards){
   const q=shuffle(cards).slice(0,QZ.n);
   if(!q.length){toast('Pick at least one category');return}
-  QZ.run={q:q.map(c=>c.id),i:0,ans:[],t0:Date.now(),hint:false};
+  QZ.run={q:q.map(c=>c.id),types:qTypes(q.length),i:0,ans:[],t0:Date.now(),hint:false};
   go('quiz');
 }
 R.quiz=()=>`<div class="study-top"><button class="iconbtn" data-act="qend" aria-label="Close">${ic('close')}</button><div class="prog"><i id="qbar" style="width:0"></i></div><span class="cap ts" id="qcount" style="min-width:42px;text-align:right"></span></div>
  <div class="qhint"><div class="qhb"><i id="qtb"></i></div><span class="cap" id="qtl"></span></div>
  <div class="qstage" id="qimg"></div>
+ <div class="qtype" id="qtype"></div>
+ <button class="qplay" id="qplay" data-act="qplay" type="button" hidden>${ic('vol')}<span>Listen</span></button>
+ <div class="qopts" id="qopts" hidden></div>
  <form class="qform" id="qf" autocomplete="off"><input class="qin" id="qin" type="text" placeholder="Type the name on the sign" aria-label="Answer" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="qgo" type="submit" aria-label="Submit">${ic('next')}</button></form>
  <div class="qpass"><button class="btn txt" type="button" data-act="qpass">Pass</button></div>`;
 function qShow(){
-  const r=QZ.run,c=CARD[r.q[r.i]];
-  r.t0=Date.now();r.hint=false;
+  const r=QZ.run,c=CARD[r.q[r.i]],t=r.types[r.i];
+  r.t0=Date.now();r.hint=false;r.cur={type:t,opts:t==='type'?null:qOptions(c)};
   document.getElementById('qimg').innerHTML=sign(c,{quiz:true});
   document.getElementById('qbar').style.width=(r.i/r.q.length*100)+'%';
   document.getElementById('qcount').textContent=(r.i+1)+'/'+r.q.length;
-  const inp=document.getElementById('qin');inp.value='';try{inp.focus({preventScroll:true})}catch(e){}
+  const f=document.getElementById('qf'),o=document.getElementById('qopts'),p=document.getElementById('qplay'),inp=document.getElementById('qin');
+  f.hidden=t!=='type';o.hidden=t==='type';p.hidden=t!=='listen';
+  document.getElementById('qtype').textContent=t==='type'?'':t==='mc'?'Pick the correct spelling':'Listen and pick the word you hear';
+  inp.value='';
+  if(t==='type'){try{inp.focus({preventScroll:true})}catch(e){}}
+  else{try{inp.blur()}catch(e){}
+    o.innerHTML=r.cur.opts.map((w,i)=>`<button class="qopt" type="button" data-act="qopt" data-i="${i}">${w}</button>`).join('')}
+  if(t==='listen')setTimeout(()=>{if(QZ.run===r&&cur.name==='quiz'&&r.cur.type==='listen'&&r.q[r.i]===c.id)speak(c.h)},400);
   qTick();
 }
 function qTick(){
@@ -1105,18 +1269,23 @@ function qEndDlg(){
 const RK={m:'click',all:false,full:false};
 const h32=t=>{let h=2166136261;for(const ch of t){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const rnd=(id,k)=>(h32(id+k)%1000)/1000;
+/* Starting numbers: a random 0-60 per card and metric, drawn once per device and kept (not wiped by "Reset progress").
+   Real activity (card taps, quiz right/wrong answers in S.stats) is added on top. */
+const RK_KEY='gantan-rank-seed-v1';
+let RKSEED={};
+try{RKSEED=JSON.parse(localStorage.getItem(RK_KEY))||{}}catch(e){}
 function seedStat(c){
-  const pi=POPULAR.indexOf(c.id),len=[...c.h].length;
-  const click=Math.round(150+rnd(c.id,'c')*900+(pi>=0?(POPULAR.length-pi)*140:0)+((c.deck==='door'||c.deck==='rule')?300:0));
-  const att=Math.round(260+rnd(c.id,'a')*900);
-  const acc=Math.max(.22,Math.min(.96,.93-.065*(len-1)+(rnd(c.id,'x')-.5)*.30+((c.deck==='door'||c.deck==='cafe')?.05:0)));
-  const right=Math.round(att*acc);
-  return {click,right,wrong:att-right};
+  if(!RKSEED[c.id]){
+    const r=()=>Math.floor(Math.random()*61);
+    RKSEED[c.id]={click:r(),right:r(),wrong:r()};
+    try{localStorage.setItem(RK_KEY,JSON.stringify(RKSEED))}catch(e){}
+  }
+  return RKSEED[c.id];
 }
 function rankRows(m,full){
   return CARDS.map(c=>{const b=seedStat(c);
     const click=b.click+(S.stats.click[c.id]||0),right=b.right+(S.stats.right[c.id]||0),wrong=b.wrong+(S.stats.wrong[c.id]||0);
-    return {c,click,right,wrong,rate:Math.round(wrong/(right+wrong)*100)}}).sort((a,b)=>b[m]-a[m]).slice(0,full?CARDS.length:20);
+    return {c,click,right,wrong,rate:right+wrong?Math.round(wrong/(right+wrong)*100):0}}).sort((a,b)=>b[m]-a[m]).slice(0,full?CARDS.length:20);
 }
 const RK_TITLE={click:'Most clicked signs',right:'Most correct signs',wrong:'Most missed signs'};
 const fmt=n=>n.toLocaleString('en-US');
@@ -1151,8 +1320,8 @@ const FEATURES=[
  ['❓','Quiz','The sign\'s name is hidden. Type what you read. After 20 seconds you get the initial consonants as a hint, and answers are revealed at the end.'],
  ['🏆','Ranking','See which signs learners click, solve and miss the most.'],
  ['❤️','Likes','Cards you hearted are saved here so you can study them again.'],
- ['📚','Categories','Notices, warnings, weather, cafés, restaurants, entertainment, shopping, services, stays, transport and facilities: over 100 real sign words.'],
- ['🌐','Languages','Switch between English and 한국어 with the globe button.'],
+ ['📚','Categories','Notices, warnings, weather, cafés, restaurants, entertainment, shopping, services, place names, transport and facilities: nearly 100 real sign words.'],
+ ['🌐','Languages','Switch between English, 한국어 and 日本語 with the globe button.'],
  ['💬','Inquiries','Write to us with questions or ideas.']
 ];
 R.about=()=>`<div class="hdr"><button class="iconbtn" data-act="back">${ic('back')}</button><span class="t">App</span></div>
@@ -1232,6 +1401,42 @@ R.events=()=>{
   `<div style="text-align:center;padding:90px 20px"><div style="font-size:56px">🎁</div><h2 class="tm" style="margin:10px 0 4px">No events right now</h2><p class="bs ts">Events will appear here.</p></div>`}</div>`;
 };
 
+
+/* ----- Category browser: one image at a time, never repeating ----- */
+const BR={deck:null,order:[],i:0,done:false,marks:{}};
+function brRetryX(){
+  const ids=BR.order.filter(id=>BR.marks[id]==='x');if(!ids.length)return;
+  BR.order=shuffle(ids);BR.i=0;BR.done=false;BR.marks={};
+  document.getElementById('bact').style.display='';brShow(true);
+}
+function brStart(deck,firstId){
+  const ids=CARDS.filter(c=>c.deck===deck).map(c=>c.id);
+  BR.deck=deck;BR.order=firstId?[firstId,...shuffle(ids.filter(x=>x!==firstId))]:shuffle(ids);BR.i=0;BR.done=false;BR.marks={};
+  go('browse',{anim:false},!!(cur&&cur.name==='browse'));
+}
+R.browse=()=>`<div class="hdr"><button class="iconbtn" data-act="back">${ic('back')}</button><span class="t">${DECK[BR.deck].name}</span><span class="cap ts" id="bcount" style="padding-right:14px"></span></div>
+ <div class="stage" id="bstage"></div>
+ <div class="actions" id="bact" style="justify-content:space-between;padding-left:56px;padding-right:56px"><button class="ab b64 no" data-act="brnext" data-v="x" aria-label="Mark X">${ic('close')}</button><button class="ab b64 yes" data-act="brnext" data-v="ok" aria-label="Mark check">${ic('check')}</button></div>`;
+function brShow(pop){
+  const st=document.getElementById('bstage');if(!st)return;
+  const total=BR.order.length;
+  document.getElementById('bcount').textContent=Math.min(BR.i+1,total)+'/'+total;
+  const act=document.getElementById('bact');
+  if(BR.done){
+    act.style.display='none';
+    const nx=BR.order.filter(id=>BR.marks[id]==='x').length,nok=BR.order.filter(id=>BR.marks[id]==='ok').length;
+    st.innerHTML=`<div class="empty-stage" style="padding:0 24px;justify-content:center"><div class="tm" style="margin-bottom:18px">You've seen every sign in this category.</div>
+      <div class="row" style="gap:12px;width:100%;margin-bottom:20px"><div class="brcnt x"><i>${ic('close')}</i><b>${nx}</b></div><div class="brcnt ok"><i>${ic('check')}</i><b>${nok}</b></div></div>
+      <button class="btn pri" data-act="brrestart">Start over</button><button class="btn sec" style="margin-top:8px" data-act="brretryx" ${nx?'':'disabled'}>Retry the ✕ ones</button><button class="btn txt" style="margin-top:4px" data-act="brdeck">Back</button></div>`;
+    return;
+  }
+  act.style.display='';
+  const c=CARD[BR.order[BR.i]];S.seen[c.id]=1;save();
+  st.innerHTML=`<div class="card top ${pop?'pop':''}" id="btop">${faceHTML(c,{first:BR.i<2})}</div>`;
+  document.getElementById('btop').addEventListener('click',e=>{if(e.target.closest('.snd'))return;e.currentTarget.classList.toggle('flipped')});
+}
+AFTER.browse=()=>brShow(false);
+
 /* ============ STUDY ============ */
 let ses=null;
 R.study=()=>{
@@ -1246,7 +1451,7 @@ AFTER.study=()=>{renderStage()};
 
 function faceHTML(c,{first,demo}={}){
   const bm=S.bm[c.id];
-  return `<div class="flipper"><div class="face front">${sign(c)}<span class="chipd">${DECK[c.deck].name}</span>${bm?'<span class="bmf">★</span>':''}${first?'<div class="flip-hint">Find the highlight · Tap to flip</div>':''}</div>
+  return `<div class="flipper"><div class="face front">${sign(c)}<span class="chipd">${DECK[c.deck].name}</span>${bm?'<span class="bmf">★</span>':''}${first?'<div class="flip-hint"><span>Find the highlighted word</span><span>Tap the screen once more to flip the card and see its meaning!</span></div>':''}</div>
   <div class="face back"><div class="thumb">${sign(c)}</div><div class="disp">${c.h}</div><div class="rom">${c.rom}</div><div class="en">${c.en}</div>
   <button class="snd" data-act="speak" aria-label="Play pronunciation">${ic('vol')}</button><p class="note">${c.note}</p></div></div>`;
 }
@@ -1375,7 +1580,7 @@ function caughtUp(){
 
 /* ----- S-22 result ----- */
 R.result=()=>{
-  const s=ses||{handled:new Set([1,2,3,4,5,6,7,8]),know:6,again:2,saved:1,againIds:['dangginseyo','yak']};
+  const s=ses||{handled:new Set([1,2,3,4,5,6,7,8]),know:6,again:2,saved:1,againIds:['dangginseyo','sikdang']};
   const n=s.handled.size,perfect=s.again===0&&n>0;const done=S.days[S.day]||0,sk=streak();
   return `<div class="scroll" style="padding-top:24px;text-align:center"><div class="celebrate">${perfect?'🏆':'🎉'}</div><h1 class="tl" style="margin:6px 0 16px">${perfect?'Perfect!':'Nice work!'}</h1>
   <div class="card-s row" style="padding:16px 8px"><div style="flex:1"><div class="tl">${n}</div><div class="cap ts">Reviewed</div></div><div style="flex:1"><div class="tl" style="color:var(--known)">${s.know}</div><div class="cap ts">Know</div></div><div style="flex:1"><div class="tl" style="color:var(--unknown)">${s.again}</div><div class="cap ts">Review again</div></div></div>
@@ -1424,7 +1629,7 @@ function tabGo(t){
 const A={
  go:d=>go(d.to),back,
  tab:d=>tabGo(d.t),
- lvl:d=>{S.level=d.v;S.picked=d.v==='little'?['door','cafe','food']:['door','shop','move'];save();go('onb3',{anim:false},true)},
+ lvl:d=>{S.level=d.v;S.picked=d.v==='little'?['door','cafe','food']:['door','shopping','move'];save();go('onb3',{anim:false},true)},
  pick:d=>{const i=S.picked.indexOf(d.id);if(i>=0)S.picked.splice(i,1);else if(S.picked.length<3)S.picked.push(d.id);else toast('Pick up to 3 topics');save();go('onb3',{anim:false},true)},
  finish:()=>{S.onboarded=true;save();hist=[];go('home',{noHist:true},true)},
  deck:d=>go('deck',{id:d.id}),
@@ -1432,7 +1637,13 @@ const A={
  today:()=>startSession({}),
  'study-bm':()=>startSession({bookmarks:true}),
  peek:d=>peek(d.id),
- speak:()=>speak(CARD[ses.q[0]].h),speak2:d=>speak(d.t),
+ speak:()=>{const id=(cur&&cur.name==='browse')?BR.order[BR.i]:ses.q[0];speak(CARD[id].h)},
+ browse:d=>{countStat('click',d.id);brStart(CARD[d.id].deck,d.id)},
+ brnext:d=>{BR.marks[BR.order[BR.i]]=d.v;BR.i++;if(BR.i>=BR.order.length)BR.done=true;brShow(true)},
+ brretryx:()=>brRetryX(),
+ brrestart:()=>brStart(BR.deck,null),
+ brdeck:()=>back(),
+speak2:d=>speak(d.t),
  closeov:closeOv,
  practice:d=>{closeOv();startSession({deck:d.id,practice:true,noquiz:false})},
  fly:d=>fly(d.d),
@@ -1448,7 +1659,7 @@ const A={
  seg:d=>{S.set[d.k]=d.v;save();if(d.k==='theme')applyTheme();go('settings',{anim:false,noHist:true},true)},
  replay:()=>go('onb1'),
  reset:()=>resetDlg(),'reset-pick':()=>resetPick(),
- 'reset-all':()=>{const keep=S.set;S=defaults();S.set=keep;S.onboarded=true;save();hist=[];toast('Progress reset');go('home',{noHist:true},true)},
+ 'reset-all':()=>{const keep=S.set,keepAtt=S.attend;S=defaults();S.set=keep;S.attend=keepAtt||{};S.onboarded=true;save();hist=[];toast('Progress reset');go('home',{noHist:true},true)},
  'reset-deck':d=>{CARDS.filter(c=>c.deck===d.id).forEach(c=>{delete S.prog[c.id];delete S.bm[c.id]});save();closeOv();toast('Progress reset');hist=[];go('home',{noHist:true},true)},
  rkmore:()=>{RK.all=!RK.all;rkRender();if(!RK.all)document.querySelector('#rk-title').scrollIntoView({block:'start',behavior:'smooth'})},
  rk:d=>{RK.m=d.m;RK.all=false;rkRender();document.querySelector('#rk-title').scrollIntoView({block:'nearest'})},
@@ -1459,12 +1670,19 @@ const A={
  qn:d=>{QZ.n=+d.v;document.querySelectorAll('#qn button').forEach(b=>b.classList.toggle('on',b.dataset.v===d.v));qRefresh()},
  qstart:()=>qStart(qPool()),
  qpass:()=>qNext('',true),
+ attend:()=>{const k=ymd(new Date());if(S.attend[k])return;S.attend[k]=1;save();ATT.y=null;attRender(true);attBannerRender();toast(attMsg(attStreak()))},
+ attgo:()=>{tabGo('progress');setTimeout(()=>{const sc=document.querySelector('.scroll'),c=document.getElementById('att-card');if(sc&&c)sc.scrollTop=c.offsetTop-60},60)},
+ attprev:()=>{const d=new Date(ATT.y,ATT.m-1,1);ATT.y=d.getFullYear();ATT.m=d.getMonth();attRender()},
+ attnext:()=>{const d=new Date(ATT.y,ATT.m+1,1),n=new Date();if(d>new Date(n.getFullYear(),n.getMonth(),1))return;ATT.y=d.getFullYear();ATT.m=d.getMonth();attRender()},
+ qopt:d=>{const r=QZ.run;if(r&&r.cur&&r.cur.opts)qNext(r.cur.opts[+d.i],false)},
+ qplay:()=>{const r=QZ.run;if(r)speak(CARD[r.q[r.i]].h)},
  qend:()=>qEndDlg(),
  'qend-yes':()=>{closeOv();clearInterval(QZ.tick);if(QZ.run&&QZ.run.ans.length)go('quizres',{},true);else go('quizsel',{noHist:true},true)},
  qretry:()=>{const ids=QZ.run.ans.filter(a=>!a.ok).map(a=>a.id);qStart(ids.map(i=>CARD[i]))},
  qnew:()=>go('quizsel',{noHist:true},true),
  lang:()=>langOpen(true),
  heart:d=>{const id=d.id;if(S.bm[id]){delete S.bm[id];toast('Removed from likes')}else{S.bm[id]=Date.now();toast('Added to likes')}save();document.querySelectorAll('.hheart[data-id="'+id+'"]').forEach(b=>b.innerHTML=heartSvg(!!S.bm[id]))},
+ reroll:()=>{homeReroll(HOME.chip);homePop();const b=document.querySelector('.hreroll');if(b){b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin')}const g=document.getElementById('home-pop');if(g){g.classList.remove('flip');void g.offsetWidth;g.classList.add('flip')}},
  hchip:d=>{HOME.chip=d.id;document.querySelectorAll('#hchips .hchip').forEach(b=>b.classList.toggle('on',b.dataset.id===d.id));homePop()},
  notices:()=>noticesOpen(),
  'hl-save':()=>{const c=CARD[HL.id],sc=sceneOf(c);BOXES[HL.id]=(c.boxes||sc.boxes).map(b=>[b[0]/sc.w,b[1]/sc.h,b[2]/sc.w,b[3]/sc.h]);try{localStorage.setItem('gantan-boxes',JSON.stringify(BOXES))}catch(e){}toast('Box saved');hlJson()},
@@ -1485,7 +1703,7 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ============ LANGUAGES (UI text is translated from English by dictionary; add a language = add an entry below) ============ */
-const LANGS=[{code:'en',native:'English',en:'English'},{code:'ko',native:'한국어',en:'Korean'}];
+const LANGS=[{code:'en',native:'English',en:'English'},{code:'ko',native:'한국어',en:'Korean'},{code:'ja',native:'日本語',en:'Japanese'}];
 const LANG_BY=Object.fromEntries(LANGS.map(l=>[l.code,l]));
 let LANG=(S.set&&LANG_BY[S.set.lang])?S.set.lang:'en';
 const TR={ko:{
@@ -1495,11 +1713,11 @@ const TR={ko:{
  'Go to Home':'홈으로 가기','Open prototype menu':'프로토타입 메뉴 열기','Close menu':'메뉴 닫기','Play pronunciation':'발음 듣기','Search signs':'표지판 검색','All decks':'전체 덱','More signs':'표지판 더 보기','Remove':'삭제',"Don't know":'몰라요','Undo':'되돌리기','Save for later':'나중에 보기','Know':'알아요','Quiz':'퀴즈','Language':'언어','Save box':'박스 저장',
  'Skip':'건너뛰기','Learn real Korean signs in minutes. Swipe to learn.':'진짜 한국 간판을 몇 분 만에 배워요. 스와이프로 배우세요.','Next':'다음','Swipe right if you know it.':'알면 오른쪽으로 넘기세요.',"Left if you don't.":'모르면 왼쪽으로요.','KNOW':'알아요','REVIEW':'복습','SAVE':'저장','REMOVE':'해제',
  "← Don't know":'← 몰라요','↑ Save':'↑ 저장','Know →':'알아요 →','Swipe up to save for later':'위로 밀면 나중에 보기에 저장돼요',
- 'Health & Services':'건강·서비스','Doors & Directions':'문과 방향','Rules & Warnings':'규칙과 경고','Open, Closed & Deals':'영업·할인','Café & Dessert':'카페·디저트','Restaurants & Pubs':'식당·술집','Entertainment & Sights':'엔터테인먼트·관광','Shopping':'쇼핑','Places to Stay':'숙박','Getting Around':'이동','Info & Facilities':'안내·시설',
- 'Entrances, exits, restrooms and door stickers you meet every day.':'매일 마주치는 입구, 출구, 화장실, 문 스티커.','No smoking, no entry, caution. Signs that keep you out of trouble.':'금연, 출입금지, 주의. 곤란을 피하게 해 주는 표지판.','Is the shop open? Is it on sale? Takeout or delivery?':'가게가 열렸나요? 할인 중인가요? 포장인가요, 배달인가요?',"Signs and menu boards at Korea's countless cafés.":'한국의 수많은 카페 간판과 메뉴판.','Types of eateries, from snack bars to BBQ and street tents.':'분식집부터 고깃집, 포장마차까지 음식점의 종류.','Cinema, karaoke, saunas, museums and parks.':'영화관, 노래방, 찜질방, 박물관, 공원.','Marts, markets, department stores and specialty shops.':'마트, 시장, 백화점, 전문점.','Pharmacy, hospital, bank, post office and more.':'약국, 병원, 은행, 우체국 등.','Hotels, guesthouses, hanok and pensions.':'호텔, 게스트하우스, 한옥, 펜션.','Subway, bus, train, taxi and airport signs.':'지하철, 버스, 기차, 택시, 공항 표지판.','Information desks, lockers, nursing rooms and Wi-Fi.':'안내 데스크, 보관함, 수유실, 와이파이.',
+ 'Public Institutions':'공공기관','Doors & Directions':'문과 방향','Rules & Warnings':'규칙과 경고','Café & Dessert':'카페·디저트','Restaurants':'식당','Play Facilities':'놀이시설','Shopping':'쇼핑','Shopping / Services':'쇼핑/생활','Korean Place Names':'한국 지역 이름','Transportation':'이동수단','Info / Facilities':'안내/시설',
+ 'Entrances, exits, restrooms and door stickers you meet every day.':'매일 마주치는 입구, 출구, 화장실, 문 스티커.','No smoking, no entry, caution. Signs that keep you out of trouble.':'금연, 출입금지, 주의. 곤란을 피하게 해 주는 표지판.',"Signs and menu boards at Korea's countless cafés.":'한국의 수많은 카페 간판과 메뉴판.','Types of eateries, from snack bars and BBQ to Chinese, Japanese and Western restaurants.':'분식집과 고깃집부터 중식·일식·양식당까지 음식점의 종류.','Cinema, karaoke, saunas, museums and parks.':'영화관, 노래방, 찜질방, 박물관, 공원.','Marts, markets, department stores and specialty shops.':'마트, 시장, 백화점, 전문점.','Hospital, bank, post office, police, fire station, city hall, school, library and airport.':'병원, 은행, 우체국, 경찰서, 소방서, 시청, 학교, 도서관, 공항 등.','Names of major Korean cities and regions you see on signs and tickets.':'표지판과 승차권에서 볼 수 있는 한국의 주요 도시와 지역 이름.','Subway, bus, train, taxi, airplane, kick scooter and bicycle signs.':'지하철, 버스, 기차, 택시, 비행기, 킥보드, 자전거 표지판.','Information desks, lockers, nursing rooms and Wi-Fi.':'안내 데스크, 보관함, 수유실, 와이파이.',
  'I read a little Hangul':'한글을 조금 읽어요','I read most Hangul':'한글을 대부분 읽어요','What do you want to read first?':'먼저 무엇을 읽고 싶나요?','Pick up to 3 topics.':'주제를 최대 3개 고르세요.','Start learning':'학습 시작',
- 'All':'전체','Doors':'문','Rules':'규칙','Deals':'할인','Cafés':'카페','Food':'음식','Fun':'놀이','Health':'건강','Stay':'숙박','Transit':'교통','Info':'안내','Welcome':'환영해요','Today':'오늘',
- 'Search signs, e.g. toilet or 카페':'표지판 검색 (예: 화장실, toilet)','Pick categories':'카테고리를 고르세요',"Each sign's name is hidden. Type what it says.":'간판 이름이 가려져 있어요. 보이는 글자를 입력해 보세요.','All categories':'전체 카테고리','Clear':'선택 해제','Questions':'문제 수','Start quiz':'퀴즈 시작','Type the name on the sign':'간판의 이름을 입력하세요','Pass':'넘기기','Hint unlocked':'힌트가 열렸어요','Quiz results':'퀴즈 결과','Passed':'넘김','No answer':'답 없음','Retry the wrong ones':'틀린 문제 다시 풀기','New quiz':'새 퀴즈','Perfect score!':'만점이에요!','Great job!':'잘했어요!','Keep practicing!':'조금 더 연습해요!','No answers yet':'아직 답이 없어요','End this quiz?':'퀴즈를 끝낼까요?','Answers so far are shown in the results.':'지금까지의 답은 결과에서 볼 수 있어요.','End quiz':'퀴즈 종료','Pick at least one category':'카테고리를 하나 이상 고르세요','Answer':'답','Close':'닫기','Submit':'제출','Ranking':'랭킹','Show more':'더보기','Show less':'접기','Clicked':'클릭','Correct':'정답','Missed':'오답','Most clicked signs':'가장 많이 클릭한 간판','Most correct signs':'가장 많이 맞힌 간판','Most missed signs':'가장 많이 틀린 간판','What learners from around the world click, solve and miss most.':'전 세계 학습자들이 가장 많이 누르고, 맞히고, 틀리는 간판이에요.','Sample community data for this prototype, plus your own activity.':'프로토타입용 샘플 커뮤니티 데이터에 내 활동이 더해져 있어요.','Can you read the sign?':'간판을 읽을 수 있나요?','Names are hidden. Hints after 20 seconds.':'이름이 가려져 있어요. 20초 뒤에 힌트가 나와요.','New':'새로운','Weather signs are here':'날씨 간판이 새로 나왔어요','Rain, snow, fine dust and more.':'비, 눈, 미세먼지 등.','Menu':'메뉴','App':'어플','Full ranking':'랭킹 전체확인','Likes':'좋아요','Inquiries':'문의사항','Write':'글쓰기','Title':'제목','Message':'내용','Received':'접수됨','Delete':'삭제','Like':'좋아요','LIKE':'좋아요','UNLIKE':'좋아요 취소','↑ Like':'↑ 좋아요','Open menu':'메뉴 열기','Swipe up to like it':'위로 밀면 좋아요에 저장돼요','Added to likes':'좋아요에 추가했어요','Removed from likes':'좋아요에서 뺐어요','No likes yet':'좋아요한 카드가 없어요','Tap the heart on a card, or swipe up on it, to like it.':'카드의 하트를 누르거나 위로 밀면 좋아요에 저장돼요.','No inquiries yet':'문의사항이 없어요','Tap Write to send us a question or idea.':'글쓰기를 눌러 궁금한 점이나 의견을 남겨 주세요.','What is your question about?':'어떤 내용인가요?','Write your question or idea here':'궁금한 점이나 의견을 적어 주세요','Inquiry submitted':'문의사항을 등록했어요','Enter a title and a message':'제목과 내용을 입력해 주세요','Learn the Korean words you see on real signs.':'거리에서 마주치는 간판의 한국어 단어를 배워요.','Swipe cards':'카드 스와이프','Categories':'카테고리','Search words, pick a category and browse sign cards. Tap a card to see its meaning and hear it.':'단어를 검색하고 카테고리를 골라 간판 카드를 둘러봐요. 카드를 누르면 뜻을 보고 발음을 들을 수 있어요.','Swipe right if you know a sign, left if you do not, and up to like it. Tap a card to flip it and read the meaning.':'알면 오른쪽, 모르면 왼쪽, 마음에 들면 위로 밀어요. 카드를 누르면 뒤집혀서 뜻이 나와요.',"The sign's name is hidden. Type what you read. After 20 seconds you get the initial consonants as a hint, and answers are revealed at the end.":'간판 이름이 가려져 있어요. 읽은 글자를 입력하세요. 20초가 지나면 초성 힌트가 나오고, 정답은 마지막에 공개돼요.','See which signs learners click, solve and miss the most.':'학습자들이 가장 많이 누르고, 맞히고, 틀리는 간판을 볼 수 있어요.','Cards you hearted are saved here so you can study them again.':'하트를 누른 카드가 모여 있어요. 다시 보며 공부할 수 있어요.','Notices, warnings, weather, cafés, restaurants, entertainment, shopping, services, stays, transport and facilities: over 100 real sign words.':'안내문, 경고문, 날씨, 카페, 음식, 놀이, 쇼핑, 건강·서비스, 숙박, 교통, 안내시설까지 100개가 넘는 실제 간판 단어가 있어요.','Switch between English and 한국어 with the globe button.':'지구본 버튼으로 English와 한국어를 바꿀 수 있어요.','Write to us with questions or ideas.':'궁금한 점이나 의견을 보내 주세요.','Full ranking':'랭킹 전체확인','Announcements':'공지사항','Announcements will appear here.':'공지사항이 올라오면 여기에 보여요.','Events':'이벤트','No events right now':'진행 중인 이벤트가 없어요','Events will appear here.':'이벤트가 열리면 여기에 보여요.','Ongoing':'진행 중','Upcoming':'예정','Ended':'종료','No announcements yet':'공지사항이 없어요','Korean Learning Hub':'한국어 배움터','Notices':'안내문','Warnings':'경고문','Weather':'날씨','Notices & Directions':'안내문과 방향','Warning Signs':'경고문','Weather & Alerts':'날씨·기상 특보','Forecast boards and weather warnings on streets and in stations.':'거리와 역에서 보는 일기예보와 기상 특보.',"Let's Learn Sign Words":'간판 단어를 알아보자','Study':'학습','No signs found.':'표지판을 찾지 못했어요.',
+ 'All':'전체','Doors':'문','Rules':'규칙','Cafés':'카페','Food':'음식','Play':'놀이시설','Public':'공공기관','Regions':'지역','Transport':'이동수단','Info':'안내','Welcome':'환영해요','Today':'오늘',
+ 'Search signs, e.g. toilet or 카페':'표지판 검색 (예: 화장실, toilet)','Pick categories':'카테고리를 고르세요',"Each sign's name is hidden. Type it, pick it from choices, or listen and choose.":'간판 이름이 가려져 있어요. 직접 입력하거나, 보기에서 고르거나, 소리를 듣고 맞혀 보세요.','All categories':'전체 카테고리','Clear':'선택 해제','Questions':'문제 수','Start quiz':'퀴즈 시작','Type the name on the sign':'간판의 이름을 입력하세요','Pass':'넘기기','Hint unlocked':'힌트가 열렸어요','Quiz results':'퀴즈 결과','Passed':'넘김','No answer':'답 없음','Retry the wrong ones':'틀린 문제 다시 풀기','New quiz':'새 퀴즈','Perfect score!':'만점이에요!','Great job!':'잘했어요!','Keep practicing!':'조금 더 연습해요!','No answers yet':'아직 답이 없어요','End this quiz?':'퀴즈를 끝낼까요?','Answers so far are shown in the results.':'지금까지의 답은 결과에서 볼 수 있어요.','End quiz':'퀴즈 종료','Pick at least one category':'카테고리를 하나 이상 고르세요','Answer':'답','Close':'닫기','Submit':'제출','Ranking':'랭킹','Show more':'더보기','Show less':'접기','Clicked':'클릭','Correct':'정답','Missed':'오답','Most clicked signs':'가장 많이 클릭한 간판','Most correct signs':'가장 많이 맞힌 간판','Most missed signs':'가장 많이 틀린 간판','What learners from around the world click, solve and miss most.':'전 세계 학습자들이 가장 많이 누르고, 맞히고, 틀리는 간판이에요.','Sample community data for this prototype, plus your own activity.':'프로토타입용 샘플 커뮤니티 데이터에 내 활동이 더해져 있어요.','Can you read the sign?':'간판을 읽을 수 있나요?','Names are hidden. Hints after 20 seconds.':'이름이 가려져 있어요. 20초 뒤에 힌트가 나와요.','New':'새로운','Weather signs are here':'날씨 간판이 새로 나왔어요','Rain, snow, fine dust and more.':'비, 눈, 미세먼지 등.','Menu':'메뉴','App':'어플','Full ranking':'랭킹 전체확인','Likes':'좋아요','Inquiries':'문의사항','Write':'글쓰기','Title':'제목','Message':'내용','Received':'접수됨','Delete':'삭제','Like':'좋아요','LIKE':'좋아요','UNLIKE':'좋아요 취소','↑ Like':'↑ 좋아요','Open menu':'메뉴 열기','Swipe up to like it':'위로 밀면 좋아요에 저장돼요','Added to likes':'좋아요에 추가했어요','Removed from likes':'좋아요에서 뺐어요','No likes yet':'좋아요한 카드가 없어요','Tap the heart on a card, or swipe up on it, to like it.':'카드의 하트를 누르거나 위로 밀면 좋아요에 저장돼요.','No inquiries yet':'문의사항이 없어요','Tap Write to send us a question or idea.':'글쓰기를 눌러 궁금한 점이나 의견을 남겨 주세요.','What is your question about?':'어떤 내용인가요?','Write your question or idea here':'궁금한 점이나 의견을 적어 주세요','Inquiry submitted':'문의사항을 등록했어요','Enter a title and a message':'제목과 내용을 입력해 주세요','Learn the Korean words you see on real signs.':'거리에서 마주치는 간판의 한국어 단어를 배워요.','Swipe cards':'카드 스와이프','Categories':'카테고리','Search words, pick a category and browse sign cards. Tap a card to see its meaning and hear it.':'단어를 검색하고 카테고리를 골라 간판 카드를 둘러봐요. 카드를 누르면 뜻을 보고 발음을 들을 수 있어요.','Swipe right if you know a sign, left if you do not, and up to like it. Tap a card to flip it and read the meaning.':'알면 오른쪽, 모르면 왼쪽, 마음에 들면 위로 밀어요. 카드를 누르면 뒤집혀서 뜻이 나와요.',"The sign's name is hidden. Type what you read. After 20 seconds you get the initial consonants as a hint, and answers are revealed at the end.":'간판 이름이 가려져 있어요. 읽은 글자를 입력하세요. 20초가 지나면 초성 힌트가 나오고, 정답은 마지막에 공개돼요.','See which signs learners click, solve and miss the most.':'학습자들이 가장 많이 누르고, 맞히고, 틀리는 간판을 볼 수 있어요.','Cards you hearted are saved here so you can study them again.':'하트를 누른 카드가 모여 있어요. 다시 보며 공부할 수 있어요.','Notices, warnings, weather, cafés, restaurants, entertainment, shopping, services, place names, transport and facilities: nearly 100 real sign words.':'안내문, 경고문, 날씨, 카페, 음식, 놀이, 쇼핑, 공공기관, 지역 이름, 이동수단, 안내/시설까지 100개에 가까운 실제 간판 단어가 있어요.','Switch between English, 한국어 and 日本語 with the globe button.':'지구본 버튼으로 English, 한국어, 日本語를 바꿀 수 있어요.','Write to us with questions or ideas.':'궁금한 점이나 의견을 보내 주세요.','Full ranking':'랭킹 전체확인','Announcements':'공지사항','Announcements will appear here.':'공지사항이 올라오면 여기에 보여요.','Events':'이벤트','No events right now':'진행 중인 이벤트가 없어요','Events will appear here.':'이벤트가 열리면 여기에 보여요.','Ongoing':'진행 중','Upcoming':'예정','Ended':'종료','No announcements yet':'공지사항이 없어요','Tap an image to browse this category.':'이미지를 눌러 이 카테고리의 간판을 하나씩 살펴보세요.',"You've seen every sign in this category.":'이 카테고리의 간판을 모두 봤어요.','Start over':'처음부터 다시','Back to deck':'덱으로 돌아가기','Retry the ✕ ones':'X표시 다시','Back':'돌아가기','Mark X':'X 표시','Mark check':'체크 표시','Languages':'언어','Current time':'현재 시각','Korean Learning Hub':'한국어 배움터','Notices':'안내문','Warnings':'경고문','Weather':'날씨','Notices & Directions':'안내문과 방향','Warning Signs':'경고문','Weather & Alerts':'날씨·기상 특보','Forecast boards and weather warnings on streets and in stations.':'거리와 역에서 보는 일기예보와 기상 특보.',"Let's Learn Sign Words":'간판 단어를 알아보자','Study':'학습','No signs found.':'표지판을 찾지 못했어요.',
  'All done for today!':'오늘 할 일을 모두 끝냈어요!','Signs':'표지판','Study this deck':'이 덱 학습하기','Review this deck':'이 덱 복습하기',
  'Signs learned':'익힌 표지판','Learning':'학습 중','Day streak':'연속 학습일','Best streak':'최고 기록','Last 7 days':'최근 7일','Start learning to see your progress.':'학습을 시작하면 기록이 보여요.','Decks':'덱','Study all':'전체 학습',
  'Nothing saved yet':'저장한 카드가 없어요','Swipe up on a card to save it for later.':'카드를 위로 밀면 나중에 보기에 저장돼요.',
@@ -1524,6 +1742,20 @@ const TRP={ko:[
  [/^Save (.+)$/,(m,x)=>'저장: '+(TR.ko[x]||x)]
 ]};
 CARDS.forEach(c=>{const k=CARD_KO[c.id];if(k){TR.ko[c.en]=k[0];TR.ko[c.note]=k[1]}});
+const CARD_JA={"ipgu": ["入口", "「入る」を意味する入と、口を合わせた漢字語です。日本語の「入口」と同じ漢字で、反対の意味の言葉は出口にあたる출구です。"], "chulgu": ["出口", "日本語の「出口」と同じ漢字語です。地下鉄の駅では「3番出口」のように、番号と一緒に表示されます。"], "bisanggu": ["非常口", "日本語と同じ漢字で書く「非常口」です。緑色の背景に走る人の絵が描かれていて、ホテルや建物に入ったら場所を先に確認しておきましょう。"], "dangginseyo": ["ドアを引いてください", "動詞「당기다（引く）」に丁寧な語尾「-세요」が付いた表現です。ガラスのドアにステッカーでよく貼られています。"], "miseyo": ["ドアを押してください", "動詞「밀다（押す）」に「-세요」が付いたもので、ㄹが落ちて「미세요」になります。反対の表現は「당기세요」です。"], "hwajangsil": ["トイレ・化粧室", "「化粧」と「室」を合わせた漢字語で、日本語の「化粧室」と同じです。青い表示に男女の絵が付いています。旅行中に最もよく使う言葉です。"], "gyedan": ["階段", "日本語の「階段」と同じ漢字語です。建物や地下鉄の駅の階段に、階段の絵とともに表示されます。"], "ellibeiteo": ["エレベーター", "英語のelevatorをハングルで書いた外来語です。上下の矢印のボタンが目印です。"], "geumyeon": ["禁煙", "日本語と同じ漢字語の「禁煙」です。カフェ、地下鉄の駅、マンションなどでよく見かけます。"], "churipgeumji": ["立入禁止", "「出入禁止」と書く漢字語で、「立入禁止」にあたります。工事現場や関係者以外の区域で見かけるので、中に入らないでください。"], "juchageumji": ["駐車禁止", "日本語と同じ漢字語の「駐車禁止」です。狭い路地やお店の前でよく見かけます。"], "chwaryeonggeumji": ["撮影禁止", "日本語と同じ漢字語の「撮影禁止」です。博物館、公演会場、一部のお店で見かけます。"], "juui": ["注意", "日本語の「注意」と同じ漢字語です。濡れた床や階段など、危ない場所に黄色い警告表示で貼られています。"], "wiheom": ["危険", "「危險」と書く漢字語で、日本語の「危険」にあたります。「주의」より強い警告なので、近づかないでください。"], "gongsajung": ["工事中", "日本語と同じ漢字語の「工事中」です。道や建物の前で見かけるので、通るときは気をつけましょう。"], "malgeum": ["晴れ", "「맑다（晴れている・澄んでいる）」を名詞にした言葉です。天気予報の電光掲示板では、雲がほとんどない天気を表します。"], "heurim": ["曇り", "「흐리다（曇っている）」を名詞にした言葉です。雲が多くて空が暗い天気を指します。"], "bi": ["雨", "1文字のやさしい単語です。予報に「비」とあったら傘（우산）を持っていきましょう。"], "nun": ["雪", "「눈」には「目」という意味もありますが、天気予報では雪のことです。"], "baram": ["強風", "日本語と同じ漢字語の「強風」です。強風注意報が出たら、飛ばされそうな物を固定し、外出時は気をつけましょう。"], "angae": ["霧", "小さな水滴が空気中に浮かんで、前が見えにくくなる現象です。早朝の川沿いや山道でよく発生します。"], "misemeonji": ["微細粉塵（PM2.5・PM10）", "「微細」と「먼지（ほこり）」を合わせた言葉です。外出前に数値を確認し、悪い日はマスクをする人が多いです。"], "pogyeom": ["猛暑", "「暴炎」と書き、日本語の「猛暑」にあたります。夏に猛暑特報が出たら、水をこまめに飲み、昼間の外出を避けましょう。"], "hanpa": ["寒波", "日本語と同じ漢字語の「寒波」です。冬に寒波特報が出たら、暖かい服装で出かけましょう。"], "taepung": ["台風", "日本語と同じ漢字語の「台風」です。夏から秋にやってくる強い熱帯低気圧で、お店が閉まったり飛行機が欠航したりすることがあります。"], "kape": ["カフェ", "フランス語・英語のcaféをハングルで書いた外来語です。韓国では街のどこでも見かけます。"], "aiseu-amerikano": ["アイスアメリカーノ", "「아이스（アイス）」と「아메리카노」を合わせた言葉です。エスプレッソを水で割って氷を入れたコーヒーで、韓国で最もよく注文され、冬でも冷たいまま飲む人が多いです。"], "orenji-juseu": ["オレンジジュース", "英語のorangeとjuiceをハングルで書いた言葉です。カフェでコーヒー以外に選べる飲み物として人気があります。"], "latte": ["ラテ", "「카페라떼（カフェラテ）」の略です。エスプレッソに温めたミルクを入れたコーヒーで、バニララテなど種類も豊富です。"], "dijeoteu": ["デザート店", "「디저트（デザート）」と「집（店）」を合わせた言葉です。ケーキやマカロンなど甘いものを売るカフェで見かけます。"], "bingsu": ["かき氷店（ピンス専門店）", "「빙수（かき氷）」と「집（店）」を合わせた言葉です。小豆や果物をのせたかき氷を出すお店で、夏に特に人気があります。"], "ppangjip": ["パン屋", "「빵（パン）」と「집（店）」を合わせた言葉です。パンを焼いて売るお店で、ケーキや軽いデザートも一緒に売っているところが多いです。"], "keikeu": ["ケーキ屋", "「케이크（ケーキ）」と「가게（店）」を合わせた言葉です。誕生日ケーキはベーカリーやカフェで買えます。"], "sikdang": ["食堂・レストラン", "「食」と「堂」を合わせた漢字語で、日本語の「食堂」と同じです。看板に「식당」とだけ書かれているお店も多いです。"], "hansik": ["韓国料理", "「韓」と「食」を合わせた漢字語です。ご飯、スープ、おかずが出る韓国料理のお店に掲げられています。"], "bunsik": ["軽食（粉食）", "「분식（粉食）」と「집（店）」を合わせた言葉です。トッポッキ、キンパ、ラーメンなどの軽食を安く出すお店で、学生によく利用されます。"], "chikin": ["フライドチキン店", "「치킨（フライドチキン）」と「가게（店）」を合わせた言葉です。英語のchickenからきた言葉ですが、韓国では普通、揚げた鶏料理を指し、ビールと一緒に食べる「치맥」の文化が有名です。"], "gogitjip": ["焼肉店", "「고기（肉）」と「집（店）」を合わせた言葉です。テーブルで自分で肉を焼いて食べるお店を指します。"], "hoetjip": ["刺身店", "「회（刺身）」と「집（店）」を合わせた言葉です。お店の前の水槽に生きた魚を入れていることが多いです。"], "yeonghwagwan": ["映画館", "日本語と同じ漢字語の「映画館」です。「극장（劇場）」とも呼びます。"], "noraebang": ["カラオケボックス", "「노래（歌）」と「방（部屋）」を合わせた言葉です。友達と部屋を時間単位で借りて歌います。"], "pcbang": ["ネットカフェ（PC部屋）", "「ピシバン」と読みます。時間単位でパソコンを借りて、ゲームやインターネットをするお店です。"], "ograkshil": ["ゲームセンター", "「娯楽室」と書く漢字語です。コインを入れて遊ぶゲーム機やクレーンゲームがあります。"], "jjimjilbang": ["チムジルバン（韓国式サウナ）", "熱い部屋で汗を流して休める大衆浴場です。夜遅くまで、または24時間営業のところも多いです。"], "bangmulgwan": ["博物館", "日本語と同じ漢字語の「博物館」です。入場料が安いか無料のところが多く、英語の案内もあります。"], "misulgwan": ["美術館", "日本語と同じ漢字語の「美術館」です。絵や彫刻などの展示を見に行く場所です。"], "gongwon": ["公園", "日本語と同じ漢字語の「公園」です。散歩道や休憩所があり、川沿いにある公園も多いです。"], "pyeonuijeom": ["コンビニ", "「便宜」と「店」を合わせた漢字語です。CUやGS25のようなチェーンがほぼ全ての通りにあり、夜遅くまで開いています。"], "mateu": ["スーパーマーケット", "英語のmartをハングルで書いた言葉です。コンビニより大きく、いろいろな商品を売っています。"], "baekhwajeom": ["デパート", "「百貨店」と書く漢字語で、日本語の「百貨店」と同じです。複数の階にブランド店やレストラン街があります。"], "sijang": ["市場", "日本語と同じ漢字語の「市場」です。屋台料理も多く、現金だけの店も多いので、少し現金を持っていきましょう。"], "myeonseje": ["免税店", "日本語と同じ漢字語の「免税店」です。パスポートと出国の航空券を見せないと買えません。"], "hwajangpum": ["化粧品", "日本語と同じ漢字語の「化粧品」です。明洞のような観光地には化粧品のお店がとても多いです。"], "seojeom": ["書店", "日本語と同じ漢字語の「書店」です。地下鉄の駅の近くやショッピングモールで見つかります。"], "setakso": ["クリーニング店", "「洗濯所」と書きます。服を預けると洗ってアイロンをかけてくれます。"], "kkotjip": ["花屋", "「꽃（花）」と「집（店）」を合わせた言葉です。街角で小さな花屋をよく見かけます。"], "byeongwon": ["病院", "日本語と同じ漢字語の「病院」です。規模が小さいところは「의원（医院）」や診療科の名前で呼びます。"], "eunhaeng": ["銀行", "日本語と同じ漢字語の「銀行」です。ATM（現金自動預け払い機）も銀行の中や横にあります。"], "ucheguk": ["郵便局", "「郵遞局」と書き、日本語の「郵便局」にあたります。赤い看板と赤いポストが目印で、手紙や小包を送れます。"], "miyongsil": ["美容室", "日本語と同じ漢字語の「美容室」です。はさみの絵が付いた看板が多く、ヘアカットなどを受けられます。"], "angyeongjeom": ["眼鏡店", "「眼鏡店」にあたる漢字語です。メガネを早く、手頃な値段で作れます。"], "jihacheol": ["地下鉄", "日本語と同じ漢字語の「地下鉄」です。駅の入口で見かけます。"], "jeongnyujang": ["バス停", "「停留場」と書きます。バス停の標識や待合所に書かれています。"], "taeksi": ["タクシー", "英語のtaxiをハングルで書いた言葉です。タクシー乗り場の表示やタクシーの屋根の表示灯で見かけます。"], "gonghang": ["空港", "日本語と同じ漢字語の「空港」です。仁川空港と金浦空港が代表的です。"], "gosokbeoseu": ["高速バス", "日本語と同じ漢字の「高速」とバスを合わせた言葉です。ソウルと他の都市を結ぶ長距離バスです。"], "gicha": ["列車・汽車", "「汽車」と書きます。KTXは高速列車で、切符は売り場やアプリで買えます。"], "annae": ["案内", "日本語と同じ漢字語の「案内」です。駅、ショッピングモール、観光地に案内所があります。"], "maepyoso": ["切符売り場", "「売票所」と書きます。電車、宮殿、公演などのチケットを買えます。"], "bogwanham": ["ロッカー", "「保管函」と書きます。駅のコインロッカーなどで、荷物を一時的に預けられます。"], "heupyeonsil": ["喫煙室", "日本語と同じ漢字語の「喫煙室」です。決められた場所でのみ喫煙できます。"], "suyusil": ["授乳室", "日本語と同じ漢字語の「授乳室」です。赤ちゃんの世話をする人が使える部屋です。"], "juchajang": ["駐車場", "日本語と同じ漢字語の「駐車場」です。青いPの表示の下に書かれています。"], "wifi": ["Wi-Fi（無線インターネット）", "英語のWi-Fiをハングルで書いた言葉です。カフェや駅で無料Wi-Fiを簡単に見つけられます。"], "bunsilmul": ["落とし物", "「紛失物」と書きます。駅やショッピングモールの遺失物センターで探せます。"], "anjeonjeil": ["安全第一", "日本語と同じ漢字語の「安全第一」です。工事現場や工場、公共施設でよく見かけるスローガンです。"], "churak": ["墜落注意", "日本語の「墜落注意」にあたる漢字語です。階段の端、崖、工事現場の縁などで見かけます。"], "norigongwon": ["遊園地", "「놀이（遊び）」と「공원（公園）」を合わせた言葉で、日本語の「遊園地」にあたります。ロッテワールドやエバーランドのように、乗り物やパレード、ショーを楽しめる場所です。"], "jungsikjip": ["中華料理店", "「중식（中華料理）」と「집（店）」を合わせた言葉です。ジャージャー麺、チャンポン、酢豚のようなメニューを出すお店に掲げられています。"], "ilsik": ["和食・日本料理", "「일（日本）」と「식（食事）」を合わせた言葉で、日本料理を意味します。寿司やラーメン、うどんを出すお店で見かけます。"], "yangsik": ["洋食・西洋料理", "「양（洋）」と「식（食事）」を合わせた言葉で、西洋料理を意味します。パスタ、ステーキ、ピザなどを出すお店で見かけます。"], "gyeongchalseo": ["警察署", "「警察」と「署」を合わせた漢字語で、日本語の「警察署」と同じです。青い看板が目印で、緊急時は112番に電話します。"], "sicheong": ["市役所", "「市」と「庁」を合わせた漢字語で、日本語の「市役所」にあたります。住民登録など公的な手続きをする、市の中心の役所です。"], "hakgyo": ["学校", "日本語と同じ漢字語の「学校」です。「초등학교（小学校）」「중학교（中学校）」「고등학교（高校）」のように学校名の最後に付き、看板の「OO」は学校名が入る場所です。"], "doseogwan": ["図書館", "「図書」と「館」を合わせた漢字語で、日本語の「図書館」と同じです。市立図書館（시립도서관）は誰でも無料で入れて、静かに本を読めます。"], "sobangseo": ["消防署", "「消防」と「署」を合わせた漢字語で、日本語の「消防署」と同じです。看板の119は火事と救急の通報番号です。"], "beoseu": ["バス", "英語のbusをハングルで書いた言葉です。市内バスは路線番号で区別されるので、バスの前面や停留所で番号を確認しましょう。"], "kikbodeu": ["キックボード（電動キックスクーター）", "「킥（キック）」と「보드（ボード）」を合わせた言葉です。シェア電動キックボードはアプリで借りて乗り、韓国ではヘルメットの着用が法律で義務付けられています。"], "jajeongeo": ["自転車", "「自転」と「車」にあたる漢字語で、日本語の「自転車」と同じです。ソウルではアプリで「따릉이」というシェア自転車を借りられます。"], "bihaenggi": ["飛行機", "「飛行」と「機」を合わせた漢字語で、日本語の「飛行機」と同じです。空港の中や搭乗口へ向かう通路の案内表示で、飛行機のマークを探してみましょう。"], "seoul": ["ソウル", "韓国の首都で最大の都市です。全国の地下鉄の路線、バス、乗車券でこの名前を見かけます。"], "incheon": ["仁川（インチョン）", "「仁」と「川」を合わせた漢字語で、日本語では「仁川」と書きます。仁川国際空港があるソウルの西の港町です。"], "busan": ["釜山（プサン）", "「釜」と「山」を合わせた漢字語で、日本語では「釜山」と書きます。ビーチ、水産市場、映画祭で有名な南東部の大きな港町です。"], "gyeongju": ["慶州（キョンジュ）", "「慶」と「州」を合わせた漢字語で、日本語では「慶州」と書きます。新羅の古都で、王陵や寺院が多く「屋根のない博物館」と呼ばれます。"], "jeonju": ["全州（チョンジュ）", "「全」と「州」を合わせた漢字語で、日本語では「全州」と書きます。韓屋村とビビンパで有名な街です。"], "gangwon": ["江原（カンウォン）", "古い都市の江陵（カンヌン）と原州（ウォンジュ）から一文字ずつ取った名前の道（道）です。山、スキー場、東海岸が有名で、2018年に冬季オリンピックが開かれました。"], "suwon": ["水原（スウォン）", "「水」と「原」を合わせた漢字語で、日本語では「水原」と書きます。ユネスコ世界遺産の華城があるソウル南部の街です。"], "daegu": ["大邱（テグ）", "「大」と「邱」を合わせた漢字語で、日本語では「大邱」と書きます。市場、りんご、とても暑い夏で知られる南東部の内陸の大都市です。"], "daejeon": ["大田（テジョン）", "「大」と「田」を合わせた漢字語で、日本語では「大田」と書きます。KTXが停まる韓国中部の街で、科学・研究の拠点です。"]};
+TR.ja={"Languages":"言語","Current time":"現在時刻","Read the signs of Korea": "韓国の看板を読んでみよう", "Home": "ホーム", "Settings": "設定", "Licenses": "ライセンス", "Reset": "リセット", "End session": "学習を終了", "My progress": "マイ記録", "Saved for later": "あとで見る", "Quiz": "クイズ", "Language": "言語", "Save box": "ボックスを保存", "Sign generator": "看板ジェネレーター", "Highlight editor": "ハイライト編集", "Go to Home": "ホームへ", "Close menu": "メニューを閉じる", "Open menu": "メニューを開く", "Play pronunciation": "発音を聞く", "Search signs": "看板を検索", "All decks": "すべてのデッキ", "More signs": "看板をもっと見る", "Remove": "削除", "Don't know": "わからない", "Undo": "元に戻す", "Save for later": "あとで見る", "Know": "わかる", "Close": "閉じる", "Submit": "送信", "Answer": "答え", "Next": "次へ", "Skip": "スキップ", "Learn real Korean signs in minutes. Swipe to learn.": "本物の韓国の看板を数分で学べます。スワイプで学ぼう。", "Swipe right if you know it.": "わかるなら右にスワイプ。", "Left if you don't.": "わからなければ左へ。", "KNOW": "わかる", "REVIEW": "復習", "SAVE": "保存", "REMOVE": "解除", "← Don't know": "← わからない", "↑ Save": "↑ 保存", "Know →": "わかる →", "Swipe up to save for later": "上にスワイプするとあとで見るに保存", "Swipe up to like it": "上にスワイプでいいねに保存", "↑ Like": "↑ いいね", "LIKE": "いいね", "UNLIKE": "いいね解除", "Like": "いいね", "Likes": "いいね", "Public Institutions": "公共機関", "Café & Dessert": "カフェ・デザート", "Restaurants": "飲食店", "Play Facilities": "遊び施設", "Shopping": "ショッピング","Shopping / Services": "ショッピング・生活", "Korean Place Names": "韓国の地名", "Transportation": "交通手段", "Info / Facilities": "案内/施設", "Notices & Directions": "案内表示と方向", "Warning Signs": "警告表示", "Weather & Alerts": "天気・気象特報", "Entrances, exits, restrooms and door stickers you meet every day.": "毎日出会う入口、出口、トイレ、ドアのステッカー。", "No smoking, no entry, caution. Signs that keep you out of trouble.": "禁煙、立入禁止、注意。トラブルを避けるための看板。", "Signs and menu boards at Korea's countless cafés.": "韓国にたくさんあるカフェの看板とメニューボード。", "Types of eateries, from snack bars and BBQ to Chinese, Japanese and Western restaurants.": "軽食店や焼肉店から、中華・和食・洋食のレストランまで、飲食店の種類。", "Cinema, karaoke, saunas, museums and parks.": "映画館、カラオケ、チムジルバン、博物館、公園。", "Marts, markets, department stores and specialty shops.": "マート、市場、デパート、専門店。", "Hospital, bank, post office, police, fire station, city hall, school, library and airport.": "病院、銀行、郵便局、警察署、消防署、市役所、学校、図書館、空港など。", "Names of major Korean cities and regions you see on signs and tickets.": "看板や乗車券で見かける韓国の主要な都市・地域の名前。", "Subway, bus, train, taxi, airplane, kick scooter and bicycle signs.": "地下鉄、バス、電車、タクシー、飛行機、キックボード、自転車の表示。", "Information desks, lockers, nursing rooms and Wi-Fi.": "案内所、ロッカー、授乳室、Wi-Fi。", "Forecast boards and weather warnings on streets and in stations.": "街や駅で見かける天気予報の電光掲示板や気象警報。", "I read a little Hangul": "ハングルを少し読めます", "I read most Hangul": "ハングルはほとんど読めます", "What do you want to read first?": "最初に何を読みたいですか？", "Pick up to 3 topics.": "テーマを最大3つ選んでください。", "Start learning": "学習を始める", "All": "すべて", "Cafés": "カフェ", "Food": "飲食", "Play": "遊び施設", "Public": "公共機関", "Regions": "地域", "Transport": "交通手段", "Info": "案内", "Notices": "案内表示", "Warnings": "警告", "Weather": "天気", "Welcome": "ようこそ", "Today": "今日", "Search signs, e.g. toilet or 카페": "看板を検索（例：トイレ、toilet）", "Korean Learning Hub": "韓国語まなび場", "Let's Learn Sign Words": "看板の言葉を学ぼう", "Pick categories": "カテゴリを選んでください", "Each sign's name is hidden. Type it, pick it from choices, or listen and choose.": "看板の名前は隠れています。入力するか、選択肢から選ぶか、音声を聞いて答えましょう。", "All categories": "すべてのカテゴリ", "Clear": "選択解除", "Questions": "問題数", "Start quiz": "クイズ開始", "Type the name on the sign": "看板の名前を入力", "Pass": "パス", "Hint unlocked": "ヒントが解放されました", "Quiz results": "クイズ結果", "Passed": "パス", "No answer": "未回答", "Retry the wrong ones": "間違えた問題をもう一度", "New quiz": "新しいクイズ", "Perfect score!": "満点です！", "Great job!": "よくできました！", "Keep practicing!": "もう少し練習しましょう！", "No answers yet": "まだ回答がありません", "End this quiz?": "クイズを終了しますか？", "Answers so far are shown in the results.": "ここまでの回答は結果で確認できます。", "End quiz": "クイズを終了", "Pick at least one category": "カテゴリを1つ以上選んでください", "Ranking": "ランキング", "Show more": "もっと見る", "Show less": "閉じる", "Clicked": "クリック", "Correct": "正解", "Missed": "不正解", "Most clicked signs": "最もクリックされた看板", "Most correct signs": "最も正解された看板", "Most missed signs": "最も間違えられた看板", "What learners from around the world click, solve and miss most.": "世界の学習者が最もクリックし、正解し、間違える看板です。", "Sample community data for this prototype, plus your own activity.": "プロトタイプ用のサンプルデータに、あなたの活動が加わっています。", "Full ranking": "ランキング全体", "Can you read the sign?": "この看板、読めますか？", "Names are hidden. Hints after 20 seconds.": "名前は隠れています。20秒後にヒントが出ます。", "New": "新着", "Weather signs are here": "天気の看板が登場", "Rain, snow, fine dust and more.": "雨、雪、微細粉塵など。", "Menu": "メニュー", "App": "アプリ", "Inquiries": "お問い合わせ", "Write": "書く", "Title": "タイトル", "Message": "内容", "Received": "受付済み", "Delete": "削除", "Added to likes": "いいねに追加しました", "Removed from likes": "いいねから外しました", "No likes yet": "いいねしたカードはありません", "Tap the heart on a card, or swipe up on it, to like it.": "カードのハートをタップするか、上にスワイプするといいねに保存されます。", "No inquiries yet": "お問い合わせはありません", "Tap Write to send us a question or idea.": "「書く」をタップして、質問やご意見をお送りください。", "What is your question about?": "どんな内容ですか？", "Write your question or idea here": "質問やご意見をご記入ください", "Inquiry submitted": "お問い合わせを送信しました", "Enter a title and a message": "タイトルと内容を入力してください", "Learn the Korean words you see on real signs.": "街で出会う看板の韓国語を学びましょう。", "Swipe cards": "カードのスワイプ", "Categories": "カテゴリ", "Search words, pick a category and browse sign cards. Tap a card to see its meaning and hear it.": "単語を検索し、カテゴリを選んで看板カードを見てみましょう。カードをタップすると意味が分かり、発音も聞けます。", "Swipe right if you know a sign, left if you do not, and up to like it. Tap a card to flip it and read the meaning.": "わかる看板は右、わからない看板は左、気に入ったら上にスワイプします。カードをタップすると裏返って意味が表示されます。", "The sign's name is hidden. Type what you read. After 20 seconds you get the initial consonants as a hint, and answers are revealed at the end.": "看板の名前は隠れています。読めた文字を入力してください。20秒たつと初声（最初の子音）のヒントが出て、答えは最後に公開されます。", "See which signs learners click, solve and miss the most.": "学習者が最もクリックし、正解し、間違える看板を見られます。", "Cards you hearted are saved here so you can study them again.": "ハートを付けたカードがここに保存され、もう一度学べます。", "Notices, warnings, weather, cafés, restaurants, entertainment, shopping, services, place names, transport and facilities: nearly 100 real sign words.": "案内表示、警告、天気、カフェ、飲食、エンタメ、ショッピング、サービス、地名、交通、施設まで、100近くの実際の看板の言葉があります。", "Switch between English, 한국어 and 日本語 with the globe button.": "地球儀ボタンで English・한국어・日本語 を切り替えられます。", "Write to us with questions or ideas.": "ご質問やご意見をお寄せください。", "Announcements": "お知らせ", "Announcements will appear here.": "お知らせがあるとここに表示されます。", "Events": "イベント", "No events right now": "開催中のイベントはありません", "Events will appear here.": "イベントが開かれるとここに表示されます。", "Ongoing": "開催中", "Upcoming": "開催予定", "Ended": "終了", "No announcements yet": "お知らせはありません", "Tap an image to browse this category.": "画像をタップして、このカテゴリの看板を1つずつ見てみましょう。", "You've seen every sign in this category.": "このカテゴリの看板をすべて見ました。", "Start over": "最初からやり直す", "Back to deck": "デッキに戻る", "Retry the ✕ ones": "✕を付けたものをもう一度", "Back": "戻る", "Mark X": "✕を付ける", "Mark check": "✓を付ける", "Study": "学習", "No signs found.": "看板が見つかりません。", "All done for today!": "今日の分はすべて完了！", "Signs": "看板", "Study this deck": "このデッキを学ぶ", "Review this deck": "このデッキを復習", "Signs learned": "覚えた看板", "Learning": "学習中", "Day streak": "連続学習日数", "Best streak": "最長記録", "Last 7 days": "直近7日", "Start learning to see your progress.": "学習を始めると記録が表示されます。", "Decks": "デッキ", "Study all": "すべて学習", "Daily goal": "1日の目標", "New cards per day": "1日の新規カード", "Quiz check frequency": "クイズ確認の頻度", "Off": "オフ", "Sometimes": "ときどき", "Often": "よく", "Sound & feel": "サウンドと操作感", "Auto-play pronunciation": "発音を自動再生", "Haptics": "触覚フィードバック", "Appearance": "表示", "Theme": "テーマ", "System": "システム", "Light": "ライト", "Dark": "ダーク", "Replay intro": "紹介をもう一度見る", "Data": "データ", "Reset progress": "進捗をリセット", "About": "情報", "Licenses & credits": "ライセンスとクレジット", "Version": "バージョン", "0.2 prototype": "0.2 プロトタイプ", "Prototype tools": "プロトタイプツール", "(content tool)": "（コンテンツツール）", "Skip to next day": "翌日へ進む", "Fonts": "フォント", "Icons": "アイコン", "Photo credits": "写真クレジット", "Prototype uses reference photos supplied by the product owner (watermarks visible) and drawn illustrations. AI-generated or licensed photos saved in img/real/ replace them automatically. Credits will be listed here per card.": "プロトタイプは、制作担当者から提供された参考写真（透かしあり）と描いたイラストを使っています。img/real/ に保存したAI生成写真やライセンス写真が自動的に置き換わります。クレジットはカードごとにここに表示されます。", "What does this say?": "何と書いてありますか？", "Pick the right meaning.": "正しい意味を選んでください。", "Let's review this one again.": "このカードはもう一度復習しましょう。", "End this session?": "学習を終了しますか？", "Your progress is saved.": "進捗は保存されています。", "Keep going": "続ける", "You're all caught up": "今日の分はすべて終わりました", "Nothing is due. Practice a deck anyway?": "復習するカードはありません。それでもデッキを練習しますか？", "Not now": "今はしない", "Reset progress?": "進捗をリセットしますか？", "This will erase all your learning progress and saved cards. This can't be undone.": "すべての学習進捗と保存したカードが消え、元に戻せません。", "Reset all": "すべてリセット", "Reset one deck…": "デッキを1つだけリセット…", "Cancel": "キャンセル", "Reset which deck?": "どのデッキをリセットしますか？", "Nice work!": "お疲れさま！", "Perfect!": "パーフェクト！", "Reviewed": "学習したカード", "Review again": "もう一度復習", "Back to home": "ホームへ", "Daily goal reached 🎉": "今日の目標を達成 🎉", "Find the highlight · Tap to flip": "ハイライトされた文字を探そう · タップで裏返す", "Tap to flip": "タップで裏返す", "Added to saved": "保存しました", "Removed from saved": "保存を解除しました", "Undone": "元に戻しました", "Progress reset": "進捗をリセットしました", "Pick up to 3 topics": "テーマは最大3つまで選べます", "No saved cards": "保存したカードはありません", "Box saved": "ボックスを保存しました", "JSON copied": "JSONをコピーしました", "boxes.json copied": "boxes.jsonをコピーしました", "Copy not available": "コピーできません", "Preview loaded": "プレビューを読み込みました", "Sun": "日", "Mon": "月", "Tue": "火", "Wed": "水", "Thu": "木", "Fri": "金", "Sat": "土"};
+CARDS.forEach(c=>{const k=CARD_JA[c.id];if(k){TR.ja[c.en]=k[0];TR.ja[c.note]=k[1]}});
+Object.assign(TR.ko,{'Did you check in today?':'오늘 출석체크 하셨나요?','Checked in today!':'오늘 출석 완료!','Tap the button to check in and start your streak':'버튼을 눌러 출석하고 연속 기록을 시작해 보세요','View calendar':'달력 보기','Attendance':'출석체크','Check in today':'오늘 출석하기','✓ Checked in today':'✓ 오늘 출석 완료','Previous month':'이전 달','Next month':'다음 달','Pick the correct spelling':'맞는 글자를 고르세요','Listen and pick the word you hear':'소리를 듣고 알맞은 단어를 고르세요','Listen':'듣기','Play pronunciation':'발음 듣기','Pronunciation is not available on this device':'이 기기에서는 발음을 들을 수 없어요','Find the highlighted word':'강조된 글자를 찾아보세요','Tap the screen once more to flip the card and see its meaning!':'화면을 한번 더 클릭시 카드를 돌려 카드의 뜻을 알 수 있어요!','Shuffle signs':'표지판 다시 뽑기','Highlight on/off':'강조 표시 켜기/끄기','Highlight on':'강조 표시를 켰어요','Highlight off':'강조 표시를 껐어요'});
+Object.assign(TR.ja,{'Did you check in today?':'今日の出席チェックはしましたか？','Checked in today!':'今日の出席完了！','Tap the button to check in and start your streak':'ボタンを押して出席し、連続記録を始めましょう','View calendar':'カレンダーを見る','Attendance':'出席チェック','Check in today':'今日の出席をする','✓ Checked in today':'✓ 今日は出席済み','Previous month':'前の月','Next month':'次の月','Pick the correct spelling':'正しい表記を選んでください','Listen and pick the word you hear':'音声を聞いて、聞こえた単語を選んでください','Listen':'聞く','Pronunciation is not available on this device':'この端末では発音を再生できません','Find the highlighted word':'ハイライトされた文字を探そう','Tap the screen once more to flip the card and see its meaning!':'もう一度タップするとカードが回り、意味がわかります！','Shuffle signs':'看板をシャッフル','Highlight on/off':'ハイライトのオン/オフ','Highlight on':'ハイライトをオンにしました','Highlight off':'ハイライトをオフにしました'});
+TRP.ja=[
+ [/^(\d+) signs · Level (\d)$/,'看板$1枚 · レベル$2'],[/^New (\d+)$/,'新規 $1'],[/^Learning (\d+)$/,'学習中 $1'],[/^Known (\d+)$/,'覚えた $1'],
+ [/^Learn your first (\d+) signs$/,'最初の看板$1枚を覚えよう'],[/^(\d+) signs are waiting for you$/,'看板$1枚があなたを待っています'],
+ [/^(\d+)\/(\d+) today · 🔥 (\d+)-day streak$/,'今日 $1/$2 · 🔥 $3日連続'],[/^Saved for later \((\d+)\)$/,'あとで見る ($1)'],[/^★ (\d+) saved$/,'★ $1件保存'],
+ [/^(\d+)\/(\d+) cards today$/,'今日 $1/$2枚'],[/^🔥 (\d+) day streak!$/,'🔥 $1日連続！'],[/^\(day (\d+) → (\d+)\)$/,'($1日目 → $2日目)'],[/^Day (\d+) — reviews are due$/,'$1日目 — 復習するカードが増えました'],
+ [/^Start quiz · (\d+) questions$/,'クイズ開始 · $1問'],[/^Hint in (\d+)s$/,'ヒントまで$1秒'],[/^(\d+) \/ (\d+) correct$/,'$1 / $2 正解'],[/^(\d+) signs$/,'$1枚'],
+ [/^([\d,]+) clicks$/,'$1回クリック'],[/^([\d,]+) correct$/,'$1回正解'],[/^([\d,]+) misses · (\d+)% missed$/,'$1回不正解 · 不正解率$2%'],[/^Slide (\d)$/,'スライド$1'],
+ [/^Likes \((\d+)\)$/,'いいね ($1)'],[/^Like (.+)$/,(m,x)=>'いいね：'+(TR.ja[x]||x)],[/^Save (.+)$/,(m,x)=>'保存：'+(TR.ja[x]||x)]
+];
 const TR_ATTRS=['placeholder','aria-label','title','alt'];
 function trStr(str){
   if(LANG==='en'||!TR[LANG])return str;
@@ -1545,11 +1777,11 @@ function trNode(n){
 }
 new MutationObserver(ms=>{if(LANG==='en')return;ms.forEach(m=>{if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trNode)})}).observe(phone,{childList:true,subtree:true,characterData:true});
 document.documentElement.lang=LANG;
-function relabelStatic(){['langbtn','homebtn','menubtn'].forEach(id=>{const e=document.getElementById(id);if(!e)return;if(!e.dataset.aria)e.dataset.aria=e.getAttribute('aria-label');e.setAttribute('aria-label',trStr(e.dataset.aria))})}
+function relabelStatic(){['langbtn','hlbtn','homebtn','menubtn','clock','langmenu'].forEach(id=>{const e=document.getElementById(id);if(!e)return;if(!e.dataset.aria)e.dataset.aria=e.getAttribute('aria-label');e.setAttribute('aria-label',trStr(e.dataset.aria))})}
 relabelStatic();
 function buildLang(){
   const m=$('#langmenu');
-  m.innerHTML=`<div class="lm-h">Language · 언어</div>`+LANGS.map(l=>`<button class="lm-i ${l.code===LANG?'on':''}" role="menuitemradio" aria-checked="${l.code===LANG}" data-lang="${l.code}"><span>${l.native}</span><small>${l.en}</small><b>${l.code===LANG?'✓':''}</b></button>`).join('');
+  m.innerHTML=`<div class="lm-h">Language · 언어 · 言語</div>`+LANGS.map(l=>`<button class="lm-i ${l.code===LANG?'on':''}" role="menuitemradio" aria-checked="${l.code===LANG}" data-lang="${l.code}"><span>${l.native}</span><small>${l.en}</small><b>${l.code===LANG?'✓':''}</b></button>`).join('');
 }
 function langOpen(o){const m=$('#langmenu');if(o){buildLang();menuOpen(false)}m.classList.toggle('open',o);$('#langbtn').setAttribute('aria-expanded',o?'true':'false')}
 function setLang(code){
@@ -1559,6 +1791,9 @@ function setLang(code){
   if(cur)go(cur.name,Object.assign({},cur.p,{noHist:true,anim:false}),true);
   $('#toast').textContent='';
 }
+function applyHl(){const on=S.set.hl!==false;document.documentElement.classList.toggle('nohl',!on);const b=$('#hlbtn');b.classList.toggle('off',!on);b.setAttribute('aria-pressed',on?'true':'false')}
+$('#hlbtn').addEventListener('click',()=>{S.set.hl=S.set.hl===false;save();applyHl();toast(S.set.hl?'Highlight on':'Highlight off')});
+applyHl();
 $('#langbtn').addEventListener('click',e=>{e.stopPropagation();langOpen(!$('#langmenu').classList.contains('open'))});
 $('#langmenu').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
 document.addEventListener('click',e=>{if($('#langmenu').classList.contains('open')&&!e.target.closest('#langmenu')&&!e.target.closest('#langbtn')&&!e.target.closest('[data-act=lang]'))langOpen(false)});
@@ -1619,7 +1854,7 @@ function inPhone(e){const r=phone.getBoundingClientRect();return e.clientX>=r.le
 /* ============ STATUS-BAR CLOCK: shows the real local time of the device ============ */
 function clockText(){
   const d=new Date(),h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0'),h12=(h%12)||12;
-  return (LANG==='ko'?(h<12?'오전 ':'오후 '):'')+h12+':'+m;
+  return (LANG==='ko'?(h<12?'오전 ':'오후 '):LANG==='ja'?(h<12?'午前 ':'午後 '):'')+h12+':'+m;
 }
 function tickClock(){const el=document.getElementById('clock');if(!el)return;const t=clockText();if(el.textContent!==t)el.textContent=t}
 tickClock();setInterval(tickClock,1000);
@@ -1629,7 +1864,7 @@ const JUMPS=[['Flow',null],['S-01 Splash',()=>go('splash')],['S-02 Onboarding 1'
  ['Main',null],['S-10 Home',()=>go('home')],['S-11 Deck detail',()=>go('deck',{id:'door'})],['S-20 Study (swipe)',()=>startSession({practice:true,deck:'door'})],
  ['S-21 Quiz sheet',()=>{S.set.quiz='often';startSession({practice:true,deck:'rule'});setTimeout(()=>{ses.q.length&&(ses.shown=9);openQuiz(ses.q.shift())},350)}],['S-22 Result',()=>{ses=null;go('result')}],
  ['S-23 Quiz',()=>go('quizsel')],['S-24 Ranking',()=>go('rank')],['S-30 My progress',()=>go('progress')],['S-31 Saved for later',()=>go('bookmarks')],['S-32 Settings',()=>go('settings')],['S-33 Licenses',()=>go('licenses')],['Tools',null],['Sign generator',()=>go('gen')],['Highlight editor',()=>go('hl')],
- ['Dialogs',null],['D-01 Reset',()=>{go('settings');setTimeout(resetDlg,350)}],['D-02 End session',()=>{startSession({practice:true,deck:'shop'});setTimeout(endDlg,350)}],['Caught up sheet',()=>{go('home');setTimeout(caughtUp,350)}]];
+ ['Dialogs',null],['D-01 Reset',()=>{go('settings');setTimeout(resetDlg,350)}],['D-02 End session',()=>{startSession({practice:true,deck:'door'});setTimeout(endDlg,350)}],['Caught up sheet',()=>{go('home');setTimeout(caughtUp,350)}]];
 /* ☰ MENU — to add an item, add one line here: [icon, label, action]. The sheet leaves room for more and scrolls when the list gets long.
    (For a Korean label also add the English text to TR.ko.) */
 const MENU=[

@@ -1,4 +1,4 @@
-# 실사 간판 이미지 프롬프트 (카드 102장)
+# 실사 간판 이미지 프롬프트 (카드 99장)
 
 사용법: 아래 프롬프트를 이미지 생성 AI(ChatGPT 이미지, Gemini, Midjourney 등)에 붙여 넣고 **세로 3:5 (예: 1024x1700)** 로 만든 뒤,
 `design/img/real/<파일명>` 으로 저장합니다. 앱을 새로고침하면 자동으로 카드에 연결됩니다.
@@ -100,6 +100,18 @@
   Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. an orange under-construction sign with text on a barricade on a Seoul sidewalk, daytime. The sign reads exactly "공사중" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
+- [ ] **안전제일** (anjeon-jeil, Safety first) → `img/real/anjeonjeil.jpg`
+
+  ```
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a wall-mounted white sign plate with a green cross in a circle and the safety slogan, on a concrete pillar at a Korean construction site entrance, daytime. The sign reads exactly "안전제일" in Korean Hangul: 4 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  ```
+
+- [ ] **추락주의** (churak-juui, Beware of falling) → `img/real/churak.jpg`
+
+  ```
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a wall-mounted white sign plate with a falling-person pictogram and a warning triangle, on a concrete pillar next to an open stair edge in a Korean parking garage. The sign reads exactly "추락주의" in Korean Hangul: 4 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  ```
+
 ## 🌤️ Weather & Alerts
 
 - [ ] **맑음** (malgeum, Clear / sunny) → `img/real/malgeum.jpg`
@@ -126,10 +138,10 @@
   Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a snowy Korean street with a forecast board showing a snow icon, light snowfall, evening. The sign reads exactly "눈" in Korean Hangul: 1 character, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **바람** (baram, Wind) → `img/real/baram.jpg`
+- [ ] **강풍** (gangpung, Strong wind) → `img/real/baram.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a windy street in Korea with a forecast board showing a wind icon, trees bending, daytime. The sign reads exactly "바람" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a windy street in Korea with a forecast board showing a wind icon, trees bending, daytime. The sign reads exactly "강풍" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
 - [ ] **안개** (angae, Fog) → `img/real/angae.jpg`
@@ -170,16 +182,16 @@
   Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a small Korean cafe storefront at dusk, a large signboard above a glass door, warm interior lights, wet pavement. The sign reads exactly "카페" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **커피** (keopi, Coffee) → `img/real/keopi.jpg`
+- [ ] **아이스아메리카노** (aiseu-amerikano, Iced Americano) → `img/real/aiseu-amerikano.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. an LED neon sign on a Korean coffee specialty shop window at night, barista behind the counter. The sign reads exactly "커피" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a chalkboard A-frame menu standing outside a Korean cafe with iced Americano written in chalk, plants and window behind. The sign reads exactly "아이스아메리카노" in Korean Hangul: 8 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **아메리카노** (amerikano, Americano) → `img/real/amerikano.jpg`
+- [ ] **오렌지 주스** (orenji-juseu, Orange juice) → `img/real/orenji-juseu.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a chalkboard A-frame menu standing outside a Korean cafe, hand-written chalk lettering, plants and window behind. The sign reads exactly "아메리카노" in Korean Hangul: 5 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a chalkboard A-frame menu outside a Korean cafe with fresh orange juice written in chalk, oranges on a shelf behind. The sign reads exactly "오렌지 주스" in Korean Hangul: 6 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
 - [ ] **라떼** (latte, Latte) → `img/real/latte.jpg`
@@ -188,48 +200,36 @@
   Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a menu board on the wall inside a Korean cafe, hand-written chalk lettering, espresso machine nearby. The sign reads exactly "라떼" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **아이스** (aiseu, Iced) → `img/real/aiseu.jpg`
+- [ ] **디저트집** (dijeoteu-jip, Dessert shop) → `img/real/dijeoteu.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a hand-painted ice-coffee sign on the window of a Korean cafe on a hot summer day, iced drinks inside. The sign reads exactly "아이스" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a pastel dessert cafe storefront in Seoul with a neat signboard, cakes in the window, afternoon light. The sign reads exactly "디저트집" in Korean Hangul: 4 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **디저트** (dijeoteu, Dessert) → `img/real/dijeoteu.jpg`
+- [ ] **빙수집** (bingsu-jip, Shaved ice shop) → `img/real/bingsu.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a pastel dessert cafe storefront in Seoul with a neat signboard, cakes in the window, afternoon light. The sign reads exactly "디저트" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a bright summer dessert shop storefront with a sign, a bowl of shaved ice with red beans on a table outside. The sign reads exactly "빙수집" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **빙수** (bingsu, Shaved ice dessert) → `img/real/bingsu.jpg`
+- [ ] **빵집** (ppangjip, Bakery) → `img/real/ppangjip.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a bright summer dessert shop storefront with a sign, a bowl of shaved ice with red beans on a table outside. The sign reads exactly "빙수" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean bakery storefront with a wooden signboard, bread displayed in the window, morning light. The sign reads exactly "빵집" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **베이커리** (beikeori, Bakery) → `img/real/beikeori.jpg`
+- [ ] **케이크가게** (keikeu-gage, Cake shop) → `img/real/keikeu.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean bakery storefront with a wooden signboard, bread displayed in the window, morning light. The sign reads exactly "베이커리" in Korean Hangul: 4 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a chalkboard sign on the counter of a Korean bakery next to a cake display case. The sign reads exactly "케이크가게" in Korean Hangul: 5 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **케이크** (keikeu, Cake) → `img/real/keikeu.jpg`
-
-  ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a chalkboard sign on the counter of a Korean bakery next to a cake display case. The sign reads exactly "케이크" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
-  ```
-
-## 🍚 Restaurants & Pubs
+## 🍚 Restaurants
 
 - [ ] **식당** (sikdang, Restaurant) → `img/real/sikdang.jpg` *(이미 사진 카드가 있음. 선택)*
 
   ```
   Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a traditional neighborhood Korean restaurant with a wooden signboard above the door and an outdoor menu board, evening. The sign reads exactly "식당" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
-  ```
-
-- [ ] **맛집** (matjip, Must-try restaurant) → `img/real/matjip.jpg`
-
-  ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a popular local Korean restaurant with a hand-painted signboard and a queue of people, evening. The sign reads exactly "맛집" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
 - [ ] **한식** (hansik, Korean food) → `img/real/hansik.jpg`
@@ -238,16 +238,34 @@
   Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a traditional Korean restaurant with a tiled roof edge and a wooden signboard, wooden lattice door, afternoon light. The sign reads exactly "한식" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **분식** (bunsik, Snack bar) → `img/real/bunsik.jpg`
+- [ ] **중식집** (jungsikjip, Chinese restaurant) → `img/real/jungsikjip.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean snack bar with a bright signboard, tteokbokki pot and fish cakes visible in the window. The sign reads exactly "분식" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean-Chinese restaurant storefront with red lanterns and a bold signboard, jajangmyeon on a table by the window. The sign reads exactly "중식집" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **치킨** (chikin, Fried chicken) → `img/real/chikin.jpg`
+- [ ] **일식** (ilsik, Japanese food) → `img/real/ilsik.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean fried chicken restaurant with a bright red signboard at night, delivery scooter outside. The sign reads exactly "치킨" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Japanese-style restaurant in Seoul with a wooden sliding door and a noren curtain, a neat signboard above, evening light. The sign reads exactly "일식" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  ```
+
+- [ ] **양식** (yangsik, Western food) → `img/real/yangsik.jpg`
+
+  ```
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a cozy Western-style restaurant in Seoul with a chalkboard menu, wine bottles in the window and warm lights, signboard above the door. The sign reads exactly "양식" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  ```
+
+- [ ] **분식집** (bunsikjip, Snack bar) → `img/real/bunsik.jpg`
+
+  ```
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean snack bar with a bright signboard, tteokbokki pot and fish cakes visible in the window. The sign reads exactly "분식집" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  ```
+
+- [ ] **치킨가게** (chikin-gage, Fried chicken shop) → `img/real/chikin.jpg`
+
+  ```
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean fried chicken restaurant with a bright red signboard at night, delivery scooter outside. The sign reads exactly "치킨가게" in Korean Hangul: 4 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
 - [ ] **고깃집** (gogitjip, BBQ restaurant) → `img/real/gogitjip.jpg`
@@ -256,31 +274,13 @@
   Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean BBQ restaurant at night with a lacquered signboard, red paper lanterns, grills and diners seen through the window. The sign reads exactly "고깃집" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **국밥** (gukbap, Rice soup) → `img/real/gukbap.jpg`
-
-  ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean soup rice restaurant with a plain signboard, steam rising from a large cauldron at the entrance, morning. The sign reads exactly "국밥" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
-  ```
-
 - [ ] **횟집** (hoetjip, Raw fish restaurant) → `img/real/hoetjip.jpg`
 
   ```
   Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean raw fish restaurant with a blue signboard, a fish tank full of fish in the window, evening. The sign reads exactly "횟집" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **포장마차** (pojangmacha, Street tent bar) → `img/real/pocha.jpg`
-
-  ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean street tent bar at night with an orange tent, string lights, steaming pots, plastic stools, wet street. The sign reads exactly "포장마차" in Korean Hangul: 4 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
-  ```
-
-- [ ] **호프** (hopeu, Pub (beer hall)) → `img/real/hopeu.jpg`
-
-  ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean beer pub entrance at night with a glowing signboard, beer mugs on the window ledge. The sign reads exactly "호프" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
-  ```
-
-## 🎬 Entertainment & Sights
+## 🎬 Play Facilities
 
 - [ ] **영화관** (yeonghwagwan, Cinema) → `img/real/yeonghwagwan.jpg`
 
@@ -330,7 +330,13 @@
   Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean park entrance with a wooden signpost, trees and a walking path, soft daylight. The sign reads exactly "공원" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-## 🛍️ Shopping
+- [ ] **놀이공원** (nori-gongwon, Amusement park) → `img/real/norigongwon.jpg`
+
+  ```
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. the main gate of a Korean amusement park with a castle behind it and a crowd of visitors walking in, bright daytime. The sign reads exactly "놀이공원" in Korean Hangul: 4 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  ```
+
+## 🛍️ Shopping / Services
 
 - [ ] **편의점** (pyeonuijeom, Convenience store) → `img/real/pyeonuijeom.jpg` *(이미 사진 카드가 있음. 선택)*
 
@@ -386,19 +392,19 @@
   Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a small Korean flower shop on a street corner with a signboard, buckets of flowers outside, morning. The sign reads exactly "꽃집" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-## 💊 Health & Services
-
-- [ ] **약국** (yakguk, Pharmacy) → `img/real/yakguk.jpg` *(이미 사진 카드가 있음. 선택)*
+- [ ] **미용실** (miyongsil, Hair salon) → `img/real/miyongsil.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean pharmacy storefront at dusk with a bright signboard above the entrance and a green cross. The sign reads exactly "약국" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean hair salon storefront with a signboard and scissors logo, stylists visible through the window, afternoon. The sign reads exactly "미용실" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **약** (yak, Medicine) → `img/real/yak.jpg` *(이미 사진 카드가 있음. 선택)*
+- [ ] **안경점** (angyeongjeom, Optical shop) → `img/real/angyeongjeom.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a red hanging pharmacy sign on a Korean street corner, pharmacy storefront behind, evening. The sign reads exactly "약" in Korean Hangul: 1 character, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean optical shop storefront with a signboard, glasses displays in the window, daytime. The sign reads exactly "안경점" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
+
+## 🏛️ Public Institutions
 
 - [ ] **병원** (byeongwon, Hospital) → `img/real/byeongwon.jpg`
 
@@ -418,125 +424,99 @@
   Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean post office entrance with a red signboard, red post box outside, daytime. The sign reads exactly "우체국" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **환전** (hwanjeon, Currency exchange) → `img/real/hwanjeon.jpg`
+- [ ] **경찰서** (gyeongchalseo, Police station) → `img/real/gyeongchalseo.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a small currency exchange booth in Myeongdong with a bright signboard and rate board, evening. The sign reads exactly "환전" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. the front of a Korean police station with a blue signboard, a police car parked outside, daytime. The sign reads exactly "경찰서" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **미용실** (miyongsil, Hair salon) → `img/real/miyongsil.jpg`
+- [ ] **시청** (sicheong, City hall) → `img/real/sicheong.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean hair salon storefront with a signboard and scissors logo, stylists visible through the window, afternoon. The sign reads exactly "미용실" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean city hall building with a large signboard above the entrance, flags and a wide plaza, daytime. The sign reads exactly "시청" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **안경점** (angyeongjeom, Optical shop) → `img/real/angyeongjeom.jpg`
+- [ ] **학교** (hakgyo, School) → `img/real/hakgyo.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean optical shop storefront with a signboard, glasses displays in the window, daytime. The sign reads exactly "안경점" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. the gate of a Korean school with a school name signboard on the wall, a playground behind, bright morning. The sign reads exactly "학교" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-## 🏷️ Open, Closed & Deals
-
-- [ ] **영업중** (yeongeopjung, Open (for business)) → `img/real/yeongeopjung.jpg`
+- [ ] **공항** (gonghang, Airport) → `img/real/gonghang.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a wooden hanging sign on the glass door of a small Korean shop, shop interior visible through the glass, warm light. The sign reads exactly "영업중" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a large hanging airport sign in a Korean airport terminal with glass walls and a plane outside, sunset. The sign reads exactly "공항" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **준비중** (junbijung, Preparing (not open yet)) → `img/real/junbijung.jpg`
+- [ ] **도서관** (doseogwan, Library) → `img/real/doseogwan.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a hanging sign on a shop door with the shutters half open early in the morning, quiet street. The sign reads exactly "준비중" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. the entrance of a Korean public library with a signboard above the glass door, shelves of books visible inside, daytime. The sign reads exactly "도서관" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **휴무** (hyumu, Day off (closed)) → `img/real/hyumu.jpg`
+- [ ] **소방서** (sobangseo, Fire station) → `img/real/sobangseo.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a handwritten-style closed sign taped to a roll-down shutter of a small Korean shop on a day off. The sign reads exactly "휴무" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. the front of a Korean fire station with a signboard, a red fire truck and an ambulance in the bays, daytime. The sign reads exactly "소방서" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **24시** (isipsasi, Open 24 hours) → `img/real/isipsasi.jpg`
+## 🗺️ Korean Place Names
+
+- [ ] **서울** (seoul, Seoul) → `img/real/seoul.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. an LED sign glowing red above the entrance of a late-night Korean diner, night, wet street. The sign reads exactly "24시" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a green welcome sign for the city of Seoul at the edge of a Korean city, hills and trees behind, daytime. The sign reads exactly "서울" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **포장** (pojang, Takeout (packaging)) → `img/real/pojang.jpg`
+- [ ] **인천** (incheon, Incheon) → `img/real/incheon.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a lit takeout sign on the window of a small Korean cafe at dusk, paper cups visible inside. The sign reads exactly "포장" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a green welcome sign for the city of Incheon at the edge of a Korean city, hills and trees behind, daytime. The sign reads exactly "인천" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **배달** (baedal, Delivery) → `img/real/baedal.jpg`
+- [ ] **부산** (busan, Busan) → `img/real/busan.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a delivery sign on the front window of a Korean fried chicken restaurant at night, a delivery scooter parked outside. The sign reads exactly "배달" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a green welcome sign for the city of Busan at the edge of a Korean city, hills and trees behind, daytime. The sign reads exactly "부산" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **할인** (harin, Discount) → `img/real/harin.jpg`
+- [ ] **경주** (gyeongju, Gyeongju) → `img/real/gyeongju.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a large red and yellow sale banner hanging on a Korean clothing shop front, daytime shopping street. The sign reads exactly "할인" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a green welcome sign for the city of Gyeongju at the edge of a Korean city, hills and trees behind, daytime. The sign reads exactly "경주" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **세일** (seil, Sale) → `img/real/seil.jpg`
+- [ ] **전주** (jeonju, Jeonju) → `img/real/jeonju.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a red and white sale banner and window stickers on a Korean cosmetics shop, bright daytime. The sign reads exactly "세일" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a green welcome sign for the city of Jeonju at the edge of a Korean city, hills and trees behind, daytime. The sign reads exactly "전주" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **무료** (muryo, Free (of charge)) → `img/real/muryo.jpg`
+- [ ] **강원** (gangwon, Gangwon) → `img/real/gangwon.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a free-of-charge sign on a table at a Korean market stall, sample plates, daytime. The sign reads exactly "무료" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a green welcome sign for the city of Gangwon at the edge of a Korean city, hills and trees behind, daytime. The sign reads exactly "강원" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-## 🏨 Places to Stay
-
-- [ ] **호텔** (hotel, Hotel) → `img/real/hotel.jpg`
+- [ ] **수원** (suwon, Suwon) → `img/real/suwon.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. the facade of a Korean business hotel at night with an illuminated sign band, entrance canopy, doorman. The sign reads exactly "호텔" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a green welcome sign for the city of Suwon at the edge of a Korean city, hills and trees behind, daytime. The sign reads exactly "수원" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **모텔** (motel, Motel) → `img/real/motel.jpg`
+- [ ] **대구** (daegu, Daegu) → `img/real/daegu.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean motel entrance at night with a glowing neon signboard, curtained garage entrance. The sign reads exactly "모텔" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a green welcome sign for the city of Daegu at the edge of a Korean city, hills and trees behind, daytime. The sign reads exactly "대구" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **게스트하우스** (geseuteuhauseu, Guesthouse) → `img/real/geseuteuhauseu.jpg`
+- [ ] **대전** (daejeon, Daejeon) → `img/real/daejeon.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean guesthouse entrance in a small alley with a wooden signboard and bicycles, afternoon. The sign reads exactly "게스트하우스" in Korean Hangul: 6 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a green welcome sign for the city of Daejeon at the edge of a Korean city, hills and trees behind, daytime. The sign reads exactly "대전" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **한옥** (hanok, Traditional Korean house) → `img/real/hanok.jpg`
-
-  ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a traditional Korean hanok guesthouse gate with a tiled roof and a wooden nameplate, courtyard visible, soft evening light. The sign reads exactly "한옥" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
-  ```
-
-- [ ] **펜션** (pension, Pension (holiday house)) → `img/real/pension.jpg`
-
-  ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean countryside pension house with a wooden signpost at the gate, trees and mountains behind, daytime. The sign reads exactly "펜션" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
-  ```
-
-- [ ] **리조트** (rijoteu, Resort) → `img/real/risoteu.jpg`
-
-  ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. the entrance of a Korean seaside resort with a large signboard, palm trees, bright daytime. The sign reads exactly "리조트" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
-  ```
-
-## 🚇 Getting Around
-
-- [ ] **환승** (hwanseung, Transfer (between lines)) → `img/real/hwanseung.jpg`
-
-  ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a subway transfer direction sign hanging from the ceiling in a Seoul subway station with line number circles. The sign reads exactly "환승" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
-  ```
+## 🚇 Transportation
 
 - [ ] **지하철** (jihacheol, Subway) → `img/real/jihacheol.jpg`
 
@@ -544,10 +524,22 @@
   Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Seoul subway station entrance with a blue subway sign pole, stairs going down, daytime. The sign reads exactly "지하철" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **역** (yeok, Station) → `img/real/yeok.jpg`
+- [ ] **버스** (beoseu, Bus) → `img/real/beoseu.jpg`
 
   ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean train station exterior with a large station name sign on the building, evening. The sign reads exactly "역" in Korean Hangul: 1 character, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean city bus stopping at a bus stop with the route number and a green bus sign visible, daytime street. The sign reads exactly "버스" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  ```
+
+- [ ] **킥보드** (kikbodeu, Kick scooter) → `img/real/kikbodeu.jpg`
+
+  ```
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a row of shared electric kick scooters parked on a Seoul sidewalk with a sign saying kick scooter parking, daytime. The sign reads exactly "킥보드" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  ```
+
+- [ ] **자전거** (jajeongeo, Bicycle) → `img/real/jajeongeo.jpg`
+
+  ```
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a bicycle rental dock on a Seoul street with shared bicycles and a bicycle sign, daytime. The sign reads exactly "자전거" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
 - [ ] **정류장** (jeongnyujang, Bus stop) → `img/real/jeongnyujang.jpg`
@@ -562,24 +554,6 @@
   Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a taxi stand sign with taxis lined up at the curb in front of a Korean station, evening. The sign reads exactly "택시" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-- [ ] **승강장** (seunggangjang, Platform) → `img/real/seunggangjang.jpg`
-
-  ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a subway platform sign hanging above the platform with a screen door, trains arriving, fluorescent light. The sign reads exactly "승강장" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
-  ```
-
-- [ ] **공항** (gonghang, Airport) → `img/real/gonghang.jpg`
-
-  ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a large hanging airport sign in a Korean airport terminal with glass walls and a plane outside, sunset. The sign reads exactly "공항" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
-  ```
-
-- [ ] **터미널** (teomineol, Bus terminal) → `img/real/teomineol.jpg`
-
-  ```
-  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. the entrance of a Korean express bus terminal with a large signboard and buses at the gates, daytime. The sign reads exactly "터미널" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
-  ```
-
 - [ ] **고속버스** (gosokbeoseu, Express bus) → `img/real/gosokbeoseu.jpg`
 
   ```
@@ -592,7 +566,13 @@
   Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a Korean high-speed train platform with a train sign hanging overhead and a KTX train beside it, daytime. The sign reads exactly "기차" in Korean Hangul: 2 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
   ```
 
-## ℹ️ Info & Facilities
+- [ ] **비행기** (bihaenggi, Airplane) → `img/real/bihaenggi.jpg`
+
+  ```
+  Photorealistic documentary photograph, shot on a 35mm lens at eye level, in Seoul, South Korea. a sign inside a Korean airport terminal pointing to the airplane gates, a plane visible through the glass wall, daytime. The sign reads exactly "비행기" in Korean Hangul: 3 characters, spelled correctly, large, sharp and fully legible, centered in the upper half of the frame and photographed straight-on. No other text, no English, no extra characters, no watermark. Natural lighting, realistic materials and wear, authentic Korean street details, subtle depth of field. Vertical 3:5 portrait composition.
+  ```
+
+## ℹ️ Info / Facilities
 
 - [ ] **안내** (annae, Information) → `img/real/annae.jpg`
 
