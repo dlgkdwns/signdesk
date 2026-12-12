@@ -2,6 +2,7 @@
 
 사용법: 아래 프롬프트를 이미지 생성 AI(ChatGPT 이미지, Gemini, Midjourney 등)에 붙여 넣고 **세로 3:5 (예: 1024x1700)** 로 만든 뒤,
 `design/img/real/<파일명>` 으로 저장합니다. 앱을 새로고침하면 자동으로 카드에 연결됩니다.
+(참고: 완성된 카드 이미지는 `design/img/`에 `카테고리_이름.jpg` 형태(예: `cafe_kape.jpg`)로 들어 있고, 위 `img/real/` 경로는 이미지 제작 과정에서 쓴 저장 위치입니다.)
 한글이 틀리게 나오면 같은 프롬프트로 다시 생성하세요. 강조 박스는 앱의 **Highlight editor** 에서 끌어서 지정합니다.
 
 공통 네거티브(지원하는 도구에서): `garbled letters, misspelled Hangul, Chinese or Japanese characters, extra signs or text, English words, watermark, logo, people looking at the camera`

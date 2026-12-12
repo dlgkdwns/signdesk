@@ -10,7 +10,7 @@
 | 항목 | 내용 |
 |---|---|
 | 기기 | Android 에뮬레이터 `Pixel_API35` (화면 1080×1920, 420dpi, CSS 뷰포트 412×684, DPR 2.625) |
-| 빌드 | `design/index.html` 현재 상태(커밋 `bb2a22f` 이후 미커밋 변경 포함)를 Capacitor 8.5.3으로 다시 빌드한 debug APK |
+| 빌드 | `design/index.html` 점검 시점의 작업본(이력을 정리하면서 커밋 번호가 바뀌어 번호는 적지 않음)을 Capacitor 8.5.3으로 다시 빌드한 debug APK |
 | 언어 | English / 한국어 / 日本語 |
 | 입력 | adb 터치·스와이프·키 이벤트. 한글 입력은 WebView 텍스트 삽입으로 대체 |
 
