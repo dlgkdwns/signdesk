@@ -35,11 +35,13 @@
 ## 실행 방법
 
 ### 1) 웹으로 바로 보기
-`design/index.html`을 브라우저로 엽니다. (`img/` 폴더와 같은 위치에 있어야 이미지가 보입니다.)
+**https://dlgkdwns.github.io/signdesk/** 에서 바로 실행해 볼 수 있습니다. (휴대폰 화면 크기로 보면 가장 잘 보입니다.)
+
+내려받아 실행하려면 `design/index.html`을 브라우저로 엽니다. (`img/` 폴더와 같은 위치에 있어야 이미지가 보입니다.)
 발음 듣기는 브라우저의 음성 기능을 사용합니다.
 
 ### 2) Android 앱 설치하기
-[Releases](../../releases)에서 `app-debug.apk`를 내려받아 Android 휴대폰에 설치합니다.
+[Releases](../../releases)에서 `SignDesk-v1.0-debug.apk`를 내려받아 Android 휴대폰에 설치합니다.
 ("출처를 알 수 없는 앱" 설치 허용이 필요하고, 디버그용이라 스토어에는 등록하지 않았습니다.)
 
 ### 3) Android 앱 직접 빌드하기
