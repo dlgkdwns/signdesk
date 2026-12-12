@@ -14,7 +14,7 @@
 - 카드를 눌러 뜻과 설명 보기, 한국어 발음 듣기(TTS)
 - 체크 / 엑스 버튼으로 아는 단어와 모르는 단어 나눠 학습, 하트로 저장
 - 퀴즈 3유형(직접 입력, 철자 고르기, 소리 듣고 고르기), 20초 후 초성 힌트, 틀린 문제 다시 풀기
-- 공지사항, 이벤트, 문의사항
+- 공지사항, 이벤트, 문의사항 화면. 문의사항은 글쓰기와 목록이 동작하고, 공지사항·이벤트는 `design/notices.json`, `design/events.json`에 항목을 넣으면 표시됩니다. (서버가 없는 과제용 앱이라 현재는 내용이 비어 있고 안내 문구가 나옵니다.)
 
 **신규 기능 5가지**
 1. 첫 실행 화면: 언어 선택 → 앱 소개
@@ -46,6 +46,8 @@
 
 ### 3) Android 앱 직접 빌드하기
 필요한 것: Node.js, JDK 21, Android SDK
+
+Gradle이 Android SDK를 찾을 수 있어야 합니다. 환경 변수 `ANDROID_HOME`에 SDK 경로를 지정하거나, `android-app/android/local.properties` 파일에 `sdk.dir=SDK경로`를 적어 둡니다. (Android Studio로 폴더를 열면 `local.properties`가 자동으로 만들어집니다.)
 
 ```bash
 cd android-app
