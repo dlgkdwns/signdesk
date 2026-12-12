@@ -1,0 +1,32 @@
+# 의존성 / 빌드 결과
+node_modules/
+android-app/www/
+android-app/android/app/src/main/assets/public/
+android-app/android/build/
+android-app/android/app/build/
+android-app/android/.gradle/
+android-app/android/capacitor-cordova-android-plugins/build/
+*.apk
+*.aab
+
+# 내 컴퓨터 전용 설정 (경로 등)
+android-app/android/local.properties
+android-app/rebuild.cmd
+android-app/build.log
+.claude/
+
+# QA 근거 스크린샷 (용량 때문에 아직 올리지 않음)
+qa/screenshots/
+qa/screenshots_r2/
+qa/screenshots_r3/
+
+# 비밀 정보가 실수로 올라가지 않게
+.env
+.env.*
+*.keystore
+*.jks
+*.pem
+
+# 운영체제 파일
+.DS_Store
+Thumbs.db

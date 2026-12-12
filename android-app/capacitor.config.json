@@ -1,0 +1,6 @@
+{
+  "appId": "com.gantan.app",
+  "appName": "SignDesk",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
